@@ -1,0 +1,44 @@
+{
+  "common": {
+    "appName": "VORTEX",
+    "tagline": "THE ULTIMATE GAMING MARKETPLACE",
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "empty": "Nothing here yet",
+    "search": "Search",
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "edit": "Edit",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "close": "Close",
+    "currency": "EGP"
+  },
+  "nav": {
+    "home": "Home",
+    "marketplace": "Marketplace",
+    "games": "Games",
+    "community": "Community",
+    "login": "Login",
+    "register": "Register",
+    "dashboard": "Dashboard",
+    "becomeSeller": "Become a Seller"
+  },
+  "home": {
+    "heroTitle": "The Ultimate Gaming Marketplace",
+    "heroSubtitle": "Buy and sell everything gaming in one place",
+    "browseMarketplace": "Browse Marketplace",
+    "becomeSeller": "Start Selling"
+  },
+  "auth": {
+    "login": "Login",
+    "register": "Register",
+    "email": "Email",
+    "password": "Password",
+    "username": "Username",
+    "forgotPassword": "Forgot password?"
+  }
+}

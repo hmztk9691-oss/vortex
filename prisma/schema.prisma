@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ============================================
+// VORTEX — Phase 01 Foundation Schema
+// ============================================
+// Minimal User model for Phase 01.
+// Phase 02 (Auth) will expand with Supabase integration,
+// Phase 03 will add Seller/Product/etc.
+// ============================================
+
+enum Role {
+  BUYER
+  SELLER
+  ADMIN
+}
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  username      String   @unique
+  name          String?
+  avatarUrl     String?
+  role          Role     @default(BUYER)
+  emailVerified Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([role])
+  @@map("users")
+}

@@ -1,0 +1,44 @@
+{
+  "common": {
+    "appName": "VORTEX",
+    "tagline": "THE ULTIMATE GAMING MARKETPLACE",
+    "loading": "جاري التحميل...",
+    "error": "حدث خطأ",
+    "empty": "لا يوجد شيء هنا بعد",
+    "search": "بحث",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "confirm": "تأكيد",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "back": "رجوع",
+    "next": "التالي",
+    "previous": "السابق",
+    "close": "إغلاق",
+    "currency": "ج.م"
+  },
+  "nav": {
+    "home": "الرئيسية",
+    "marketplace": "السوق",
+    "games": "الألعاب",
+    "community": "المجتمع",
+    "login": "تسجيل الدخول",
+    "register": "إنشاء حساب",
+    "dashboard": "لوحة التحكم",
+    "becomeSeller": "كن بائعاً"
+  },
+  "home": {
+    "heroTitle": "سوق الألعاب النهائي",
+    "heroSubtitle": "اشترِ وبِع كل ما يتعلق بالألعاب في مكان واحد",
+    "browseMarketplace": "تصفح السوق",
+    "becomeSeller": "ابدأ البيع الآن"
+  },
+  "auth": {
+    "login": "تسجيل الدخول",
+    "register": "إنشاء حساب",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "username": "اسم المستخدم",
+    "forgotPassword": "نسيت كلمة المرور؟"
+  }
+}
