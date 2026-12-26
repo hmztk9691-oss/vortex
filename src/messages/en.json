@@ -15,7 +15,9 @@
     "next": "Next",
     "previous": "Previous",
     "close": "Close",
-    "currency": "EGP"
+    "currency": "EGP",
+    "viewAll": "View All",
+    "learnMore": "Learn More"
   },
   "nav": {
     "home": "Home",
@@ -25,13 +27,95 @@
     "login": "Login",
     "register": "Register",
     "dashboard": "Dashboard",
-    "becomeSeller": "Become a Seller"
+    "becomeSeller": "Become a Seller",
+    "searchPlaceholder": "Search games, products, sellers...",
+    "language": "Language",
+    "arabic": "العربية",
+    "english": "English"
   },
   "home": {
+    "heroBadge": "10,000+ digital products",
     "heroTitle": "The Ultimate Gaming Marketplace",
     "heroSubtitle": "Buy and sell everything gaming in one place",
+    "heroSearchPlaceholder": "Search games, top-ups, accounts...",
     "browseMarketplace": "Browse Marketplace",
-    "becomeSeller": "Start Selling"
+    "becomeSeller": "Start Selling",
+    "popularGames": {
+      "title": "Popular Games",
+      "subtitle": "Most searched games on VORTEX",
+      "viewAll": "View All Games"
+    },
+    "latestProducts": {
+      "title": "Latest Products",
+      "subtitle": "Fresh listings from our sellers",
+      "viewAll": "View All"
+    },
+    "topSellers": {
+      "title": "Top Sellers",
+      "subtitle": "Highest rated sellers this month",
+      "viewAll": "View All Sellers"
+    },
+    "featuredOffers": {
+      "title": "Featured Offers",
+      "subtitle": "Best deals available now",
+      "viewAll": "View All Offers"
+    },
+    "categories": {
+      "title": "Browse by Category",
+      "subtitle": "Find exactly what you need",
+      "viewAll": "View All Categories"
+    },
+    "popularServices": {
+      "title": "Most Requested Services",
+      "subtitle": "Boosting, coaching, and more",
+      "viewAll": "View All Services"
+    },
+    "community": {
+      "title": "Community Activity",
+      "subtitle": "See what's happening in VORTEX",
+      "viewAll": "Visit Community"
+    },
+    "trust": {
+      "title": "Why Choose VORTEX?",
+      "subtitle": "Built for gamers, by gamers",
+      "secure": {
+        "title": "Secure Transactions",
+        "description": "Every payment is protected"
+      },
+      "verified": {
+        "title": "Verified Sellers",
+        "description": "All sellers are reviewed before selling"
+      },
+      "fast": {
+        "title": "Fast Delivery",
+        "description": "Instant digital delivery"
+      },
+      "support": {
+        "title": "24/7 Support",
+        "description": "We're here whenever you need us"
+      }
+    },
+    "stats": {
+      "products": "Products",
+      "sellers": "Sellers",
+      "transactions": "Transactions",
+      "rating": "Rating"
+    }
+  },
+  "footer": {
+    "tagline": "Buy and sell everything gaming in one place.",
+    "marketplace": "Marketplace",
+    "company": "Company",
+    "legal": "Legal",
+    "about": "About Us",
+    "contact": "Contact",
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy",
+    "games": "Games",
+    "categories": "Categories",
+    "offers": "Offers",
+    "becomeSeller": "Become a Seller",
+    "copyright": "© {year} VORTEX. All rights reserved."
   },
   "auth": {
     "login": "Login",
@@ -40,5 +124,75 @@
     "password": "Password",
     "username": "Username",
     "forgotPassword": "Forgot password?"
+  },
+  "notFound": {
+    "title": "Page Not Found",
+    "description": "The page you're looking for doesn't exist or has been moved.",
+    "backHome": "Back to Home"
+  },
+  "admin": {
+    "title": "Admin Dashboard",
+    "badge": "ADMIN",
+    "nav": {
+      "overview": "Overview",
+      "users": "Users",
+      "sellers": "Sellers",
+      "applications": "Seller Applications",
+      "products": "Products",
+      "categories": "Categories",
+      "games": "Games",
+      "orders": "Orders",
+      "payments": "Payments",
+      "refunds": "Refunds",
+      "disputes": "Disputes",
+      "commissions": "Commissions",
+      "payouts": "Payouts",
+      "coupons": "Coupons",
+      "kyc": "KYC",
+      "support": "Support",
+      "audit": "Audit Logs",
+      "reports": "Reports",
+      "settings": "Settings"
+    },
+    "stats": {
+      "users": "Total Users",
+      "sellers": "Sellers",
+      "products": "Products",
+      "orders": "Orders",
+      "revenue": "Revenue",
+      "commission": "Commissions",
+      "vsLastMonth": "vs last month"
+    },
+    "revenueChart": {
+      "title": "Revenue — Last 7 Days",
+      "subtitle": "in EGP"
+    },
+    "recentOrders": {
+      "title": "Recent Orders",
+      "subtitle": "Latest 5 orders",
+      "viewAll": "View All"
+    },
+    "pending": {
+      "title": "Pending Actions",
+      "applications": "Seller Applications",
+      "disputes": "Open Disputes",
+      "refunds": "Refunds",
+      "kyc": "KYC Requests"
+    },
+    "activity": {
+      "title": "Recent Activity"
+    },
+    "table": {
+      "order": "Order",
+      "buyer": "Buyer",
+      "seller": "Seller",
+      "amount": "Amount",
+      "status": "Status"
+    },
+    "status": {
+      "completed": "Completed",
+      "pending": "Pending",
+      "processing": "Processing"
+    }
   }
 }

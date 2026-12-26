@@ -15,7 +15,9 @@
     "next": "التالي",
     "previous": "السابق",
     "close": "إغلاق",
-    "currency": "ج.م"
+    "currency": "ج.م",
+    "viewAll": "عرض الكل",
+    "learnMore": "اعرف أكثر"
   },
   "nav": {
     "home": "الرئيسية",
@@ -25,13 +27,95 @@
     "login": "تسجيل الدخول",
     "register": "إنشاء حساب",
     "dashboard": "لوحة التحكم",
-    "becomeSeller": "كن بائعاً"
+    "becomeSeller": "كن بائعاً",
+    "searchPlaceholder": "ابحث عن ألعاب، منتجات، بائعين...",
+    "language": "اللغة",
+    "arabic": "العربية",
+    "english": "English"
   },
   "home": {
+    "heroBadge": "أكثر من 10,000 منتج رقمي",
     "heroTitle": "سوق الألعاب النهائي",
     "heroSubtitle": "اشترِ وبِع كل ما يتعلق بالألعاب في مكان واحد",
+    "heroSearchPlaceholder": "ابحث عن ألعاب، شحن، حسابات...",
     "browseMarketplace": "تصفح السوق",
-    "becomeSeller": "ابدأ البيع الآن"
+    "becomeSeller": "ابدأ البيع الآن",
+    "popularGames": {
+      "title": "الألعاب الأكثر شعبية",
+      "subtitle": "الأكثر بحثاً على VORTEX",
+      "viewAll": "كل الألعاب"
+    },
+    "latestProducts": {
+      "title": "أحدث المنتجات",
+      "subtitle": "أحدث الإضافات من بائعي المنصة",
+      "viewAll": "عرض الكل"
+    },
+    "topSellers": {
+      "title": "أفضل البائعين",
+      "subtitle": "الأعلى تقييماً هذا الشهر",
+      "viewAll": "كل البائعين"
+    },
+    "featuredOffers": {
+      "title": "العروض المميزة",
+      "subtitle": "أفضل الصفقات المتاحة الآن",
+      "viewAll": "كل العروض"
+    },
+    "categories": {
+      "title": "تصفح حسب التصنيف",
+      "subtitle": "اعثر على ما تحتاجه بالضبط",
+      "viewAll": "كل التصنيفات"
+    },
+    "popularServices": {
+      "title": "الخدمات الأكثر طلباً",
+      "subtitle": "بوستينج، تدريب، وأكثر",
+      "viewAll": "كل الخدمات"
+    },
+    "community": {
+      "title": "نشاط المجتمع",
+      "subtitle": "شاهد ما يحدث الآن في VORTEX",
+      "viewAll": "زيارة المجتمع"
+    },
+    "trust": {
+      "title": "لماذا VORTEX؟",
+      "subtitle": "مبني للاعبين، من اللاعبين",
+      "secure": {
+        "title": "معاملات آمنة",
+        "description": "كل عملية دفع محمية"
+      },
+      "verified": {
+        "title": "بائعون موثقون",
+        "description": "كل بائع يخضع للمراجعة قبل البيع"
+      },
+      "fast": {
+        "title": "تسليم فوري",
+        "description": "تسليم رقمي مباشر"
+      },
+      "support": {
+        "title": "دعم 24/7",
+        "description": "معك دائماً وقت ما تحتاج"
+      }
+    },
+    "stats": {
+      "products": "منتج",
+      "sellers": "بائع",
+      "transactions": "معاملة",
+      "rating": "تقييم"
+    }
+  },
+  "footer": {
+    "tagline": "اشترِ وبِع كل ما يتعلق بالألعاب في مكان واحد.",
+    "marketplace": "السوق",
+    "company": "الشركة",
+    "legal": "قانوني",
+    "about": "من نحن",
+    "contact": "اتصل بنا",
+    "terms": "شروط الاستخدام",
+    "privacy": "سياسة الخصوصية",
+    "games": "الألعاب",
+    "categories": "التصنيفات",
+    "offers": "العروض",
+    "becomeSeller": "كن بائعاً",
+    "copyright": "© {year} VORTEX. جميع الحقوق محفوظة."
   },
   "auth": {
     "login": "تسجيل الدخول",
@@ -40,5 +124,75 @@
     "password": "كلمة المرور",
     "username": "اسم المستخدم",
     "forgotPassword": "نسيت كلمة المرور؟"
+  },
+  "notFound": {
+    "title": "الصفحة غير موجودة",
+    "description": "الصفحة التي تبحث عنها غير موجودة أو تم نقلها.",
+    "backHome": "العودة للرئيسية"
+  },
+  "admin": {
+    "title": "لوحة التحكم",
+    "badge": "ADMIN",
+    "nav": {
+      "overview": "نظرة عامة",
+      "users": "المستخدمون",
+      "sellers": "البائعون",
+      "applications": "طلبات البائعين",
+      "products": "المنتجات",
+      "categories": "التصنيفات",
+      "games": "الألعاب",
+      "orders": "الطلبات",
+      "payments": "المدفوعات",
+      "refunds": "الاسترجاعات",
+      "disputes": "النزاعات",
+      "commissions": "العمولات",
+      "payouts": "السحوبات",
+      "coupons": "الكوبونات",
+      "kyc": "التحقق",
+      "support": "الدعم",
+      "audit": "سجل العمليات",
+      "reports": "التقارير",
+      "settings": "الإعدادات"
+    },
+    "stats": {
+      "users": "إجمالي المستخدمين",
+      "sellers": "البائعين",
+      "products": "المنتجات",
+      "orders": "الطلبات",
+      "revenue": "الإيرادات",
+      "commission": "العمولات",
+      "vsLastMonth": "مقارنة بالشهر الماضي"
+    },
+    "revenueChart": {
+      "title": "الإيرادات آخر 7 أيام",
+      "subtitle": "بالجنيه المصري"
+    },
+    "recentOrders": {
+      "title": "أحدث الطلبات",
+      "subtitle": "آخر 5 طلبات",
+      "viewAll": "عرض الكل"
+    },
+    "pending": {
+      "title": "معلّقات تحتاج إجراء",
+      "applications": "طلبات بائعين",
+      "disputes": "نزاعات مفتوحة",
+      "refunds": "استرجاعات",
+      "kyc": "طلبات تحقق"
+    },
+    "activity": {
+      "title": "النشاط الأخير"
+    },
+    "table": {
+      "order": "الطلب",
+      "buyer": "المشتري",
+      "seller": "البائع",
+      "amount": "المبلغ",
+      "status": "الحالة"
+    },
+    "status": {
+      "completed": "مكتمل",
+      "pending": "قيد الانتظار",
+      "processing": "قيد التنفيذ"
+    }
   }
 }
