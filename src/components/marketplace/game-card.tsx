@@ -9,14 +9,22 @@ export function GameCard({ game, label }: { game: GameSeed; label: string }) {
       className="group vortex-card overflow-hidden block card-hover"
     >
       <div className="relative aspect-[16/9] overflow-hidden bg-vortex-black-3">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={game.imageUrl}
-          alt={game.name}
-          className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
-          loading="lazy"
-          decoding="async"
-        />
+        {game.imageUrl ? (
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img
+            src={game.imageUrl}
+            alt={game.name}
+            className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
+            loading="lazy"
+            decoding="async"
+          />
+        ) : (
+          <div className="flex h-full items-center justify-center bg-[#10090b]">
+            <div className="flex h-20 w-20 items-center justify-center rounded-2xl border border-vortex-red/30 bg-black/40 font-display text-3xl font-black text-vortex-red">
+              {game.name.split(/\\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase()}
+            </div>
+          </div>
+        )}
 
       </div>
       <div className="p-3.5">
