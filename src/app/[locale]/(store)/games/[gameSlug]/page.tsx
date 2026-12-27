@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight, Layers3, ShieldCheck } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
-import { games, type GameSeed } from '@/lib/mock-data';
+import { games, popularGameSlugs, type GameSeed } from '@/lib/mock-data';
 import { attachGameArtwork } from '@/lib/game-artwork';
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/supabase/config';
@@ -33,6 +33,7 @@ export default async function GameDetailPage({
   const { locale, gameSlug } = await params;
   const lang = locale === 'ar' ? 'ar' : 'en';
   const ar = lang === 'ar';
+  if (!popularGameSlugs.includes(gameSlug as (typeof popularGameSlugs)[number])) notFound();
 
   if (!isSupabaseConfigured()) {
     return (
