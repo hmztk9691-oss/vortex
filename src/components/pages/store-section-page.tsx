@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation';
 import { StorePageExperience } from '@/components/pages/store-page-experience';
 import { Link } from '@/i18n/navigation';
 import { games, type GameSeed } from '@/lib/mock-data';
@@ -186,7 +187,8 @@ export async function StoreSectionPage({locale,segments,searchQuery = ''}:Props)
   const ar = lang === 'ar';
   const tr = (en:string, arabic:string) => ar ? arabic : en;
   const key = segments[0] ?? 'notFound';
-  const data = pageCopy[lang][key as keyof typeof pageCopy.en] ?? pageCopy[lang].notFound;
+  if (!Object.prototype.hasOwnProperty.call(pageCopy.en, key)) notFound();
+  const data = pageCopy[lang][key as keyof typeof pageCopy.en];
   const sub = segments[1] ?? '';
   const isGames = key === 'games' && !sub;
   const isSearch = key === 'search';
@@ -195,6 +197,7 @@ export async function StoreSectionPage({locale,segments,searchQuery = ''}:Props)
 
   let publicGames: GameSeed[] = [];
   let publicListings: PublicListing[] = [];
+  let catalogFailed = false;
   if (isSupabaseConfigured() && (isCollection || isSearch || isGames || (key === 'categories' && Boolean(sub)))) {
     try {
       const supabase = await createClient();
@@ -210,6 +213,7 @@ export async function StoreSectionPage({locale,segments,searchQuery = ''}:Props)
             imageUrl: games.find(item => item.slug === game.slug)?.imageUrl ?? '',
           }));
         } else if (gamesError) {
+          catalogFailed = true;
           console.error('[catalog.read] games query failed', { code: gamesError.code });
         }
       }
@@ -228,13 +232,17 @@ export async function StoreSectionPage({locale,segments,searchQuery = ''}:Props)
 
       const { data, error } = await query;
       if (!error && data) publicListings = data as unknown as PublicListing[];
-      if (error) console.error('[catalog.read] listings query failed', { code: error.code });
+      if (error) {
+        catalogFailed = true;
+        console.error('[catalog.read] listings query failed', { code: error.code });
+      }
     } catch (error) {
+      catalogFailed = true;
       console.error('[catalog.read] request failed', { name: error instanceof Error ? error.name : 'UnknownError' });
     }
   }
 
-  const gameDirectory = publicGames.length > 0 ? publicGames : games;
+  const gameDirectory = catalogFailed ? [] : (isSupabaseConfigured() ? publicGames : games);
   const matchingGames = normalizedQuery
     ? gameDirectory.filter((game) => `${game.name} ${game.slug}`.toLocaleLowerCase(lang).includes(normalizedQuery.toLocaleLowerCase(lang)))
     : [];
@@ -341,7 +349,7 @@ export async function StoreSectionPage({locale,segments,searchQuery = ''}:Props)
       {isDetail && <div className="grid gap-4 lg:grid-cols-3"><article className="vortex-card p-6 lg:col-span-2"><p className="tech-label text-vortex-yellow">{tr('DETAIL PAGE','تفاصيل العنصر')}</p><h2 className="mt-3 text-xl font-bold text-white">{title}</h2><p className="mt-3 text-sm leading-7 text-vortex-muted">{tr('This route is prepared for a validated database record. Published content, seller identity, availability and purchase terms will be loaded from the server.','هذه الصفحة مجهزة لعرض سجل موثوق من قاعدة البيانات. سيتم تحميل المحتوى المنشور وهوية البائع والتوفر وشروط الشراء من الخادم.')}</p><div className="mt-6 grid gap-3 sm:grid-cols-2">{(ar?['نظرة عامة','تفاصيل العرض','بيانات البائع','الشروط والتنفيذ']:['Overview','Listing details','Seller information','Terms and fulfilment']).map(label=><div key={label} className="rounded-lg border border-white/10 p-4"><p className="text-sm font-semibold text-white">{label}</p><p className="mt-2 text-xs text-vortex-muted">{tr('Content section reserved','هذا القسم مخصص لبيانات العنصر')}</p></div>)}</div></article><aside className="vortex-card h-fit p-6"><ShieldCheck className="h-5 w-5 text-vortex-red"/><h3 className="mt-3 font-semibold text-white">{tr('Marketplace safeguards','ضوابط حماية السوق')}</h3><ul className="mt-4 space-y-3 text-xs leading-5 text-vortex-muted">{(ar?['العروض المنشورة فقط','التحقق من ملكية البائع','التحقق من الطلب على الخادم','تسجيل تغييرات الحالة']:['Published records only','Seller ownership checks','Server-side order validation','Audited status changes']).map(item=><li key={item}>— {item}</li>)}</ul></aside></div>}
 
       {!isGames && !isCollection && !isAuth && !isCart && !isCheckout && !isBuyerArea && !isDetail && !isSellerArea && <div className="grid gap-3 md:grid-cols-3">{[[tr('Secure by design','مصمم مع مراعاة الأمان'),ShieldCheck],[tr('Built for gamers','صُمم للاعبين'),Users],[tr('Focused performance','أداء سريع'),Zap]].map(([label,Icon])=>{const Glyph=Icon as typeof ShieldCheck;return <div key={String(label)} className="vortex-card p-5"><Glyph className="h-5 w-5 text-vortex-red"/><h2 className="mt-4 font-semibold text-white">{String(label)}</h2><p className="mt-2 text-sm leading-6 text-vortex-muted">{tr('This section is prepared for its future data and authenticated workflow.','هذا القسم مجهز لبياناته المستقبلية وإجراءاته التي تتطلب تسجيل الدخول.')}</p></div>})}</div>}
-      <div className="rounded-lg border border-white/[0.07] p-4 text-xs leading-5 text-vortex-muted">{tr('PREVIEW MODE · No real inventory, payment verification, seller balance or financial transaction is performed here.','وضع المعاينة · لا يتم تنفيذ عمليات بيع أو تحقق من الدفع أو تحديث أرصدة البائعين أو معاملات مالية حقيقية هنا.')}</div>
+
     </div>
   </div>;
 }
