@@ -43,7 +43,10 @@
   ],
   "previews": {
     "vars": {
-      "APP_ORIGIN": "https://vortex.hmztk9691.workers.dev"
+      "APP_ORIGIN": "https://vortex.hmztk9691.workers.dev",
+      "AUTH_SIGNUP_ENABLED": "false",
+      "NEXT_PUBLIC_SUPABASE_URL": "https://fkgpiwqzvummjsdxphxv.supabase.co",
+      "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_JOuJshxYzrLcAjGd-eIy5Q_QGXflrcV"
     }
   },
   "vars": {
