@@ -81,9 +81,10 @@ export default async function GameDetailPage({
 
   const { data: listingRows, error: listingError } = await supabase
     .from('listings')
-    .select('id, title, description, price_minor, currency, listing_type, category_id')
+    .select('id, title, description, price_minor, currency, listing_type, category_id, categories!inner(is_active)')
     .eq('game_id', gameRow.id)
     .eq('status', 'ACTIVE')
+    .eq('categories.is_active', true)
     .order('created_at', { ascending: false })
     .limit(48);
 
