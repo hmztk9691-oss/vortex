@@ -28,6 +28,10 @@
 - `POST /api/auth/sign-in`: strict Zod, exact origin, body cap, Cloudflare auth limiter.
 - `POST /api/auth/sign-out`: verified session, exact origin, Cloudflare auth limiter.
 - `GET /api/auth/me`: verified user ID and trusted role claim.
+- `GET /api/listings`: active public listings, strict query validation, API rate limit.
+- `POST /api/listings`: seller/admin only; creates DRAFT listings with seller ID derived from JWT.
+- `GET /api/orders`: authenticated; results restricted by participant RLS.
+- `POST /api/orders`: authenticated; calls atomic `create_order` RPC; direct order INSERT is denied.
 
 ## Security baseline
 
@@ -45,7 +49,7 @@
 - Existing `public.users` is empty, uses text/CUID IDs, and has RLS enabled with no policies.
 - `supabase/sql/marketplace-rls-draft.sql` contains proposed Auth UUID mapping, marketplace tables, and table-specific RLS policies. It is review-only and NOT applied.
 - Do not add Preview database bindings to production.
-- Marketplace write endpoints are not implemented until schema/RLS tests pass in staging.
+- Listings and orders handlers are present but remain inactive until the SQL/RLS draft is applied and verified in a separate staging project.
 
 ## Remaining gates
 

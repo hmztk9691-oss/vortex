@@ -82,6 +82,7 @@ create table if not exists public.listings (
   category_id uuid not null,
   title text not null check (length(title) between 4 and 140),
   description text not null check (length(description) between 10 and 5000),
+  listing_type text not null default 'GAME_TOPUP' check (listing_type in ('GAME_TOPUP', 'DIGITAL_ITEM', 'SERVICE')),
   price_minor bigint not null check (price_minor > 0),
   currency text not null default 'EGP' check (currency = 'EGP'),
   status text not null default 'DRAFT'

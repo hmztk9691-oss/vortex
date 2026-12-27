@@ -24,8 +24,8 @@ VORTEX is a Next.js 16 App Router application deployed to Cloudflare Workers, wi
 | POST | `/api/auth/sign-in` | Public; same-origin; rate-limited | Implemented |
 | POST | `/api/auth/sign-out` | Verified session; same-origin; rate-limited | Implemented |
 | GET | `/api/auth/me` | Verified session and trusted role claim | Implemented |
-| GET/POST | `/api/listings` | Public active listings / seller-owned writes | Not implemented |
-| GET/POST | `/api/orders` | Buyer/seller participant; creation through atomic RPC | Not implemented |
+| GET/POST | `/api/listings` | Public active listings / seller-only draft creation | Implemented; requires RLS draft in staging |
+| GET/POST | `/api/orders` | Authenticated participants; creation through atomic RPC | Implemented; requires RLS/RPC draft in staging |
 | POST | `/api/payments/webhook` | Provider signature; no browser session | Not implemented; provider not selected |
 | POST | `/api/uploads` | Authenticated seller; content sniffing, size limit, random key | Not implemented; storage policy not selected |
 
@@ -48,7 +48,7 @@ The current hosted Supabase project is production and no separate free staging p
 7. **Rate limiting:** Cloudflare Worker rate-limit bindings enforce 5 auth requests/minute and 60 API requests/minute per IP per Cloudflare location. They are a first layer, not globally atomic.
 8. **HTTP hardening:** set nosniff, frame denial, strict referrer policy, and restrictive permissions policy. No permissive CORS headers are emitted.
 9. **Errors:** clients receive generic errors; server logs contain only limited error identifiers, not passwords or request bodies.
-10. **IDOR:** future marketplace routes must scope every query to verified `auth.uid()` and retain RLS. The SQL draft denies direct order writes and uses an atomic, constrained function.
+10. **IDOR:** order queries rely on participant-scoped RLS; listing writes derive seller_id from verified claims; order creation uses an atomic RPC that derives price and seller from the database.
 11. **Payments:** no webhook exists yet. Paymob/Fawry must be selected before implementation; verify provider HMAC/signature in constant time, correlate amount/currency/order, enforce idempotency, and only then update payment/order state.
 12. **Uploads:** no upload endpoint exists yet. Before enabling it, sniff actual file content, enforce byte limits, use random object keys, and define Storage RLS.
 13. **Secrets:** only publishable Supabase key may use NEXT_PUBLIC_. Payment and service-role secrets stay server-only and out of Git.
