@@ -45,3 +45,7 @@ dist/
 
 /src/generated/prisma
 !.env.example
+
+# Cloudflare / OpenNext build artifacts
+.open-next/
+.wrangler/
