@@ -168,7 +168,7 @@ export function SellerListingsManager({ locale, games, categories, listings, lis
           </label>
         </div>
 
-        <div className="rounded-lg border border-vortex-yellow/20 bg-vortex-yellow/[0.04] p-3 text-xs leading-5 text-vortex-muted">
+        <div className="rounded-lg border border-white/10 bg-white/[0.025] p-3 text-xs leading-5 text-vortex-muted">
           {ar ? 'العرض يُحفظ كمسودة للمراجعة. لن يظهر في السوق إلا بعد اعتماد الإدارة. السعر الذي تحدده يُحفظ مع الطلب عند إنشائه ولا يتغير بأثر رجعي.' : 'The listing is saved as a draft for review. It will only appear in the marketplace after admin approval. Each order keeps the price captured when it was created.'}
         </div>
         {message && <p role="status" className="rounded-lg border border-white/10 p-3 text-xs leading-5 text-white">{message}</p>}
