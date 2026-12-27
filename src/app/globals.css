@@ -282,3 +282,120 @@ html[lang="ar"] .brand-wordmark {
   direction: ltr;
   unicode-bidi: isolate;
 }
+
+
+/* VORTEX refresh — stronger hierarchy, calmer surfaces, consistent cards. */
+:root {
+  --vortex-black: #080A0F;
+  --vortex-black-2: #10141C;
+  --vortex-black-3: #171D28;
+  --vortex-black-4: #222B39;
+  --vortex-red: #B31335;
+  --vortex-red-hover: #D21D45;
+  --vortex-white: #F6F7FA;
+  --vortex-platinum: #C7CED9;
+  --vortex-yellow: #E9BF68;
+  --vortex-muted: #9AA5B5;
+  --vortex-border: rgba(199, 206, 217, 0.12);
+  --vortex-border-strong: rgba(199, 206, 217, 0.22);
+  --background: var(--vortex-black);
+  --foreground: var(--vortex-white);
+  --card: var(--vortex-black-2);
+  --card-foreground: var(--vortex-white);
+  --popover: var(--vortex-black-2);
+  --popover-foreground: var(--vortex-white);
+  --primary: var(--vortex-red);
+  --primary-foreground: var(--vortex-white);
+  --secondary: var(--vortex-black-3);
+  --secondary-foreground: var(--vortex-white);
+  --muted: var(--vortex-black-3);
+  --muted-foreground: var(--vortex-muted);
+  --accent: var(--vortex-black-3);
+  --accent-foreground: var(--vortex-white);
+  --border: var(--vortex-border);
+  --input: var(--vortex-border);
+  --ring: var(--vortex-red);
+}
+
+html, body { min-height: 100%; }
+body {
+  background:
+    radial-gradient(ellipse at 88% 0%, rgba(179, 19, 53, 0.075), transparent 34rem),
+    var(--vortex-black);
+  color: var(--vortex-white);
+  font-size: 15px;
+  line-height: 1.65;
+}
+main { isolation: isolate; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+.vortex-section-title {
+  font-family: var(--font-display);
+  font-weight: 850;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+html[lang="ar"] .vortex-section-title {
+  font-family: var(--font-arabic), var(--font-inter), sans-serif;
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+.vortex-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--vortex-border);
+  border-radius: 1.1rem;
+  background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012) 58%), var(--vortex-black-2);
+  box-shadow: 0 12px 34px rgba(0,0,0,.12);
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .vortex-card:hover {
+    border-color: rgba(179, 19, 53, .48);
+    box-shadow: 0 16px 38px rgba(0,0,0,.2);
+  }
+}
+.vortex-button-primary {
+  border-radius: .85rem;
+  font-weight: 800;
+  letter-spacing: .005em;
+}
+input, textarea, select {
+  color: var(--vortex-white);
+}
+input::placeholder, textarea::placeholder {
+  color: var(--vortex-muted);
+  opacity: .78;
+}
+::selection { background: var(--vortex-red); color: #fff; }
+
+.page-intro {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--vortex-border);
+  background: linear-gradient(120deg, rgba(179,19,53,.075), transparent 48%), var(--vortex-black-2);
+}
+.page-intro h1 {
+  font-size: clamp(2rem, 4.8vw, 3.65rem);
+  line-height: 1.12;
+}
+.page-section {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+.page-section-heading {
+  margin-bottom: 1.5rem;
+}
+.page-section-heading h2 {
+  font-size: clamp(1.35rem, 2.8vw, 2rem);
+  line-height: 1.2;
+  font-weight: 850;
+}
+.page-section-heading p {
+  margin-top: .65rem;
+  max-width: 48rem;
+  color: var(--vortex-muted);
+  line-height: 1.8;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vortex-card, .vortex-button-primary { transition: none; }
+}
