@@ -30,6 +30,7 @@ function statusLabel(status: string, ar: boolean) {
     COMPLETED: ['Completed', 'مكتمل'],
     CANCELLED: ['Cancelled', 'ملغي'],
     REFUNDED: ['Refunded', 'مسترد'],
+    DISPUTED: ['Under dispute', 'قيد النزاع'],
   };
   const value = labels[status];
   return value ? value[ar ? 1 : 0] : status.replaceAll('_', ' ').toLowerCase();
