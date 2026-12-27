@@ -18,7 +18,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
-      NODE_ENV: production
       DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/vortex
       NEXT_PUBLIC_APP_URL: https://example.invalid
     steps:
