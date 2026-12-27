@@ -24,8 +24,8 @@ export async function POST(request: NextRequest) {
 
   if (!isSupabaseConfigured()) return authUnavailableResponse();
 
-  // Prevent orphaned Auth accounts until the Auth UUID/profile migration and
-  // ownership RLS policies have been applied and verified in staging.
+  // Keep public signup disabled until production email confirmation, SMTP,
+  // redirect URLs, and the complete signup/session flow have been verified.
   if (process.env.AUTH_SIGNUP_ENABLED !== 'true') {
     return NextResponse.json(
       { error: 'Account registration is not enabled yet.' },
