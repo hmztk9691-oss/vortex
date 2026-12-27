@@ -4,7 +4,8 @@
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-27",
   "compatibility_flags": [
-    "nodejs_compat"
+    "nodejs_compat",
+    "nodejs_compat_populate_process_env"
   ],
   "assets": {
     "directory": ".open-next/assets",
@@ -44,5 +45,11 @@
     "vars": {
       "APP_ORIGIN": "https://fix-phase-01-stabilization-vortex.hmztk9691.workers.dev"
     }
+  },
+  "vars": {
+    "APP_ORIGIN": "https://vortex.hmztk9691.workers.dev",
+    "AUTH_SIGNUP_ENABLED": "false",
+    "NEXT_PUBLIC_SUPABASE_URL": "https://fkgpiwqzvummjsdxphxv.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_JOuJshxYzrLcAjGd-eIy5Q_QGXflrcV"
   }
 }
