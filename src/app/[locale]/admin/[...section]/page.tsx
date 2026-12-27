@@ -1,6 +1,6 @@
 import { getLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import { ShieldCheck, ClipboardList, ArrowUpRight } from 'lucide-react';
+import { ShieldCheck, ClipboardList } from 'lucide-react';
 
 const sections = ['users','sellers','seller-applications','products','categories','games','coupons','orders','payments','refunds','disputes','commissions','payouts','kyc','support','audit-logs','reports','settings'];
 
