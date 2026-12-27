@@ -21,12 +21,5 @@
       "localConnectionString": "postgresql://build:build@127.0.0.1:5432/vortex"
     }
   ],
-  "previews": {
-    "hyperdrive": [
-      {
-        "binding": "HYPERDRIVE",
-        "id": "c337fa6b8dfe4513818c8b24fbb000bc"
-      }
-    ]
-  }
+  "previews": {}
 }
