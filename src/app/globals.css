@@ -114,6 +114,13 @@ html, body {
   background-color: var(--vortex-black);
   color: var(--vortex-white);
 }
+html[lang="ar"] {
+  --font-sans: var(--font-arabic), var(--font-inter), sans-serif;
+  --font-display: var(--font-arabic), var(--font-inter), sans-serif;
+}
+html[lang="ar"] body {
+  font-family: var(--font-arabic), var(--font-inter), sans-serif;
+}
 body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -262,4 +269,14 @@ html { scroll-behavior: auto; }
 .vortex-section-title { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.025em; }
 @media (prefers-reduced-motion: reduce) {
   .vortex-card, .vortex-button-primary { transition: none; }
+}
+
+html[lang="ar"] .tech-label {
+  font-family: var(--font-arabic), sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+html[lang="ar"] .brand-wordmark {
+  direction: ltr;
+  unicode-bidi: isolate;
 }
