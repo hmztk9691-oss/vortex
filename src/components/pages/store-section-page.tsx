@@ -320,7 +320,7 @@ export async function StoreSectionPage({locale,segments,searchQuery = ''}:Props)
           ? <div role="alert" className="vortex-card p-7 text-center text-sm leading-6 text-vortex-muted">{tr('Marketplace listings could not be loaded. Please try again later.','تعذر تحميل عروض السوق. حاول مرة أخرى لاحقاً.')}</div>
           : publicListings.length > 0
             ? <section><SectionHeading eyebrow={tr('LIVE CATALOGUE','الكتالوج الفعلي')} title={tr('Published listings','المنتجات المنشورة')} description={tr('These offers are loaded directly from the VORTEX marketplace database.','يتم تحميل هذه العروض مباشرة من قاعدة بيانات سوق VORTEX.')}/><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{publicListings.map(listing => <ListingCard key={listing.id} listing={listing} lang={lang}/>)}</div></section>
-            : <EmptyPanel title={tr('No published listings yet','لا توجد منتجات منشورة حالياً')} description={tr('Approved sellers’ active listings will appear here automatically. No sample products or prices are shown.','ستظهر هنا تلقائياً المنتجات النشطة للبائعين المعتمدين. لن نعرض منتجات أو أسعاراً تجريبية.')}/ >}
+            : <EmptyPanel title={tr('No published listings yet','لا توجد منتجات منشورة حالياً')} description={tr('Approved sellers’ active listings will appear here automatically. No sample products or prices are shown.','ستظهر هنا تلقائياً المنتجات النشطة للبائعين المعتمدين. لن نعرض منتجات أو أسعاراً تجريبية.')}/>}
 
       </>}
 
