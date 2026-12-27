@@ -497,7 +497,7 @@ begin
     if p_action = 'OPEN_DISPUTE' and v_order.status in ('PENDING_PAYMENT', 'CANCELLED', 'REFUNDED') then
       raise exception 'invalid dispute state' using errcode = '22023';
     end if;
-    if p_action = 'CANCEL' and v_order.status not in ('PENDING_PAYMENT', 'PAID') then
+    if p_action = 'CANCEL' and v_order.status <> 'PENDING_PAYMENT' then
       raise exception 'invalid cancellation state' using errcode = '22023';
     end if;
     if p_action = 'START_WORK' and v_order.status <> 'PAID' then
