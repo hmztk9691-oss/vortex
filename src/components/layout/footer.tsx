@@ -58,12 +58,11 @@ export async function Footer() {
             <h3 className="text-white font-semibold text-sm mb-4">
               {t('contact')}
             </h3>
-            <a
-              href={`mailto:${siteConfig.contact.email}`}
-              className="text-sm text-vortex-muted hover:text-white transition-colors break-all"
-            >
-              {siteConfig.contact.email}
-            </a>
+            <ul className="space-y-3 text-sm text-vortex-muted">
+              <li><a href={'mailto:' + siteConfig.contact.email} className="break-all transition-colors hover:text-white">{siteConfig.contact.email}</a></li>
+              <li><a href={'tel:' + siteConfig.contact.phone} className="transition-colors hover:text-white">{locale === 'ar' ? 'اتصالات كاش' : 'Etisalat Cash'} · {siteConfig.contact.phone}</a></li>
+              <li><a href={siteConfig.contact.instapayUrl} target="_blank" rel="noreferrer" className="transition-colors hover:text-white">InstaPay</a></li>
+            </ul>
           </div>
         </div>
 
