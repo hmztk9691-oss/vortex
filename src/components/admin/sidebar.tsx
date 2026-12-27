@@ -108,8 +108,7 @@ export function AdminSidebar() {
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'flex min-w-[4.5rem] flex-col items-center gap-1 rounded-xl border px-2 py-2 text-[10px] transition-colors', active ? 'border-vortex-red/30 bg-vortex-red/15 text-white' : 'border-transparent text-vortex-muted',
-                    active ? 'bg-vortex-red/15 text-white' : 'text-vortex-muted'
+                    'flex min-w-[4.5rem] flex-col items-center gap-1 rounded-xl border px-2 py-2 text-[10px] transition-colors' , active ? 'border-vortex-red/30 bg-vortex-red/15 text-white' : 'border-transparent text-vortex-muted'
                   )}
                 >
                   <Icon className="h-4 w-4" />
