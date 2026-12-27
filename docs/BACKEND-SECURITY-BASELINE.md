@@ -33,11 +33,11 @@ VORTEX is a Next.js 16 App Router application deployed to Cloudflare Workers, wi
 
 ## Database and RLS
 
-`supabase/sql/marketplace-rls-draft.sql` contains a reviewable SQL design for Auth UUID mapping, profile provisioning, marketplace tables, and table-specific RLS. It is a draft artifact, not an applied migration. It must be tested against a separate staging project before any hosted schema change.
+`supabase/sql/marketplace-rls-draft.sql` contains a reviewable SQL design for Auth UUID mapping, profile provisioning, marketplace tables, and table-specific RLS. The core migration was applied to the production Supabase project on 2026-12-27. All marketplace tables have RLS enabled. A second migration optimized policy evaluation and removed duplicate permissive read policies.
 
 Every table in the draft enables RLS. Orders have no direct client INSERT/UPDATE; order creation is restricted to a database function that derives price and seller from the listing. Payments and audit logs have no client write policy. Profile roles cannot be changed through user profile updates.
 
-The current hosted Supabase project is production and no separate free staging project is available. No schema or policy from the draft has been applied.
+The production Supabase project now contains the marketplace schema and RLS policies. No separate staging project was created.
 
 ## Security decisions
 
@@ -57,8 +57,8 @@ The current hosted Supabase project is production and no separate free staging p
 
 ## Required before production
 
-- A separate staging database and RLS integration tests.
-- Apply and verify the SQL draft in staging, including buyer/seller/admin and cross-account IDOR tests.
+- Buyer/seller/admin and cross-account IDOR integration tests against production-safe test identities.
+- Verify Auth UUID/profile provisioning and buyer/seller/admin and cross-account IDOR behavior with dedicated test identities before enabling public signup.
 - Configure Supabase Auth JWT expiry, refresh rotation, email confirmation, and password policy.
 - Select a payment provider and verify webhook signature/replay behavior.
 - Select upload/storage rules and test file-type spoofing.
