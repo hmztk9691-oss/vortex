@@ -125,7 +125,9 @@ export async function SellerCenterPage({ locale, section = 'dashboard' }: { loca
               {sections.map((item) => <Link key={item} href={`/seller/${item}`} className={`shrink-0 rounded-lg border px-3 py-2 text-xs ${current === item ? 'border-vortex-red/50 bg-vortex-red/10 text-white' : 'border-white/10 text-vortex-muted'}`}>{labels[lang][item]}</Link>)}
             </nav>
             {current === 'products' && <SellerListingsManager locale={lang} games={games} categories={categories} listings={listings} />}
-            {current === 'dashboard' && (
+            {current === 'dashboard' && (dataUnavailable ? (
+              <div role="alert" className="vortex-card p-7 text-center text-sm text-vortex-muted">{tr('Seller overview could not be loaded. Retry later to avoid showing incomplete totals.', 'تعذر تحميل ملخص البائع. أعد المحاولة لاحقاً حتى لا نعرض أرقاماً غير مكتملة.')}</div>
+            ) : (
               <section className="space-y-5">
                 <div className="grid gap-3 sm:grid-cols-3">
                   {[
@@ -152,7 +154,7 @@ export async function SellerCenterPage({ locale, section = 'dashboard' }: { loca
                   </Link>
                 </div>
               </section>
-            )}
+            ))}
             {current === 'orders' && !dataUnavailable && (sellerOrders.length === 0 ? (
               <div className="vortex-card p-8 text-center">
                 <ClipboardList className="mx-auto h-8 w-8 text-vortex-red" />
