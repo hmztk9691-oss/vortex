@@ -1,8 +1,7 @@
 import { getTranslations } from 'next-intl/server';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import {
-  CreditCard, Wallet, ReceiptText, ShieldCheck, ClipboardCheck,
-  Clock3, AlertTriangle, ArrowUpRight, Users, Package, FileSearch
+  CreditCard, Wallet, ReceiptText, ShieldCheck, FileSearch
 } from 'lucide-react';
 
 const sections = ['users','sellers','seller-applications','products','categories','games','coupons','orders','payments','refunds','disputes','commissions','payouts','kyc','support','audit-logs','reports','settings'];
