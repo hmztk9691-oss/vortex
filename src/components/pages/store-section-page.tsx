@@ -1,6 +1,6 @@
 import { StorePageExperience } from '@/components/pages/store-page-experience';
 import { Link } from '@/i18n/navigation';
-import { games } from '@/lib/mock-data';
+import { games, type GameSeed } from '@/lib/mock-data';
 import { GameCard } from '@/components/marketplace/game-card';
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/supabase/config';
@@ -193,10 +193,26 @@ export async function StoreSectionPage({locale,segments,searchQuery = ''}:Props)
   const isCollection = ['marketplace','offers'].includes(key) || (key === 'categories' && !sub);
   const normalizedQuery = searchQuery.trim().slice(0, 80);
 
+  let publicGames: GameSeed[] = [];
   let publicListings: PublicListing[] = [];
-  if (isSupabaseConfigured() && (isCollection || isSearch || (key === 'categories' && Boolean(sub)))) {
+  if (isSupabaseConfigured() && (isCollection || isSearch || isGames || (key === 'categories' && Boolean(sub)))) {
     try {
       const supabase = await createClient();
+      if (isGames || isSearch) {
+        const { data: gameRows, error: gamesError } = await supabase
+          .from('games')
+          .select('id, slug, name')
+          .eq('is_active', true)
+          .order('name', { ascending: true });
+        if (!gamesError && gameRows) {
+          publicGames = gameRows.map(game => ({
+            ...game,
+            imageUrl: games.find(item => item.slug === game.slug)?.imageUrl ?? '',
+          }));
+        } else if (gamesError) {
+          console.error('[catalog.read] games query failed', { code: gamesError.code });
+        }
+      }
       let query = supabase
         .from('listings')
         .select('id, title, description, price_minor, currency, listing_type, games!inner(name, slug), categories!inner(name, slug)')
@@ -218,8 +234,9 @@ export async function StoreSectionPage({locale,segments,searchQuery = ''}:Props)
     }
   }
 
+  const gameDirectory = publicGames.length > 0 ? publicGames : games;
   const matchingGames = normalizedQuery
-    ? games.filter((game) => `${game.name} ${game.slug}`.toLocaleLowerCase(lang).includes(normalizedQuery.toLocaleLowerCase(lang)))
+    ? gameDirectory.filter((game) => `${game.name} ${game.slug}`.toLocaleLowerCase(lang).includes(normalizedQuery.toLocaleLowerCase(lang)))
     : [];
   const isAuth = ['login','register','forgot-password'].includes(key);
   const isCart = key === 'cart';
@@ -257,7 +274,7 @@ export async function StoreSectionPage({locale,segments,searchQuery = ''}:Props)
     </section>
 
     <div className="mx-auto max-w-7xl space-y-9 px-4 py-9 sm:px-6 lg:px-8">
-      {isGames && <section><SectionHeading eyebrow={tr('DISCOVER','اكتشف')} title={tr('Explore games','استكشف الألعاب')} description={tr('Choose a title to view its available marketplace categories and listings.','اختر لعبة لعرض التصنيفات والمنتجات المتاحة لها في السوق.')}/><div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">{games.map(game=><GameCard key={game.id} game={game} label={tr('Explore game','اكتشف اللعبة')}/>)}</div></section>}
+      {isGames && <section><SectionHeading eyebrow={tr('DISCOVER','اكتشف')} title={tr('Explore games','استكشف الألعاب')} description={tr('Choose a title to view its available marketplace categories and listings.','اختر لعبة لعرض التصنيفات والمنتجات المتاحة لها في السوق.')}/><div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">{gameDirectory.map(game=><GameCard key={game.id} game={game} label={tr('Explore game','اكتشف اللعبة')}/>)}</div></section>}
 
       {isCollection && <>
         <div className="flex flex-wrap gap-2">{(ar ? [['الكل','/marketplace'],['الحسابات','/categories/digital-accounts'],['الشحن','/categories/top-ups'],['العناصر','/categories/items'],['الخدمات','/categories/gaming-services']] : [['All','/marketplace'],['Accounts','/categories/digital-accounts'],['Top-ups','/categories/top-ups'],['Items','/categories/items'],['Services','/categories/gaming-services']]).map(([item,href],index)=><Link key={href} href={href} className={`rounded-full border px-4 py-2 text-xs transition-colors ${index===0?'border-vortex-red/50 bg-vortex-red/10 text-white':'border-white/10 text-vortex-muted hover:border-vortex-yellow/40 hover:text-white'}`}>{item}</Link>)}</div>
