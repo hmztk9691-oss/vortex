@@ -291,10 +291,10 @@ export async function StoreSectionPage({locale,segments,searchQuery = ''}:Props)
   }
 
   return <div className="min-h-[70vh]">
-    <section className="border-b border-white/[0.06] bg-grid-dots">
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 md:py-14 lg:px-8">
+    <section className="page-intro bg-grid-dots">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
         <p className="tech-label mb-3 text-vortex-red">{pageEyebrow}</p>
-        <h1 className="vortex-section-title font-display text-3xl font-black text-white md:text-5xl">{title}</h1>
+        <h1 className="vortex-section-title font-display text-4xl font-black text-white md:text-6xl">{title}</h1>
         <p className="mt-4 max-w-2xl text-sm leading-7 text-vortex-muted md:text-base">{description}</p>
         {['marketplace','search'].includes(key) && <form action={`/${lang}/search`} method="get" className="mt-7 flex max-w-xl gap-2">
           <input name="q" defaultValue={isSearch ? normalizedQuery : undefined} maxLength={80} aria-label={tr('Search games, products or sellers','ابحث عن الألعاب أو المنتجات أو البائعين')} placeholder={tr('Search games, products or sellers','ابحث عن الألعاب أو المنتجات أو البائعين')} className="h-12 min-w-0 flex-1 rounded-lg border border-white/10 bg-black/40 px-4 text-sm text-white outline-none focus:border-vortex-red"/>
