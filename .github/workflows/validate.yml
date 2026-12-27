@@ -2,7 +2,7 @@ name: Application Validation
 
 on:
   push:
-    branches: [main, fix/phase-01-stabilization]
+    branches: [main, fix/phase-01-stabilization, preview/site-refresh]
   pull_request:
     branches: [main]
 
