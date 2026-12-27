@@ -45,7 +45,7 @@ export async function Hero() {
           </form>
 
           <div className="flex flex-col gap-3 sm:flex-row">
-            <Link href="/marketplace" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-vortex-yellow bg-vortex-yellow px-6 text-sm font-extrabold text-vortex-black transition-colors hover:bg-[#FFE04A]">
+            <Link href="/marketplace" className="vortex-button-primary h-12 px-6">
               {t('browseMarketplace')}
               <ArrowRight className="h-4 w-4 rtl:rotate-180" />
             </Link>
@@ -56,7 +56,7 @@ export async function Hero() {
         </div>
 
         <div className="lg:col-span-5">
-          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-vortex-black-2 p-5 sm:p-6">
+          <div className="vortex-card relative overflow-hidden p-5 sm:p-6">
             <div className="mb-8 flex items-center justify-between">
               <div>
                 <span className="tech-label text-vortex-yellow">{t("heroCardEyebrow")}</span>
@@ -84,7 +84,7 @@ export async function Hero() {
             </div>
 
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl border border-white/[0.08] bg-white/[0.025] p-3">
+              <div className="vortex-card rounded-xl p-3">
                 <ShieldCheck className="mb-2 h-5 w-5 text-vortex-yellow" />
                 <p className="text-xs font-bold text-white">{t("heroTrustTitle")}</p>
                 <p className="mt-1 text-[11px] leading-5 text-vortex-muted">{t("heroTrustDescription")}</p>
