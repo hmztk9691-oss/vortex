@@ -135,9 +135,9 @@ export async function SellerCenterPage({ locale, section = 'dashboard' }: { loca
               <section className="space-y-5">
                 <div className="grid gap-3 sm:grid-cols-3">
                   {[
-                    { label: tr('Total listings', 'إجمالي العروض'), value: listings.length, icon: Package },
-                    { label: tr('Published', 'منشور'), value: listings.filter((item) => item.status === 'ACTIVE').length, icon: Store },
-                    { label: tr('Awaiting review', 'بانتظار المراجعة'), value: listings.filter((item) => item.status === 'DRAFT').length, icon: Clock3 },
+                    { label: tr('Latest listings loaded', 'العروض المحمّلة مؤخراً'), value: listings.length, icon: Package },
+                    { label: tr('Published in latest 100', 'منشور ضمن آخر 100'), value: listings.filter((item) => item.status === 'ACTIVE').length, icon: Store },
+                    { label: tr('Drafts in latest 100', 'مسودات ضمن آخر 100'), value: listings.filter((item) => item.status === 'DRAFT').length, icon: Clock3 },
                   ].map(({ label, value, icon: Icon }) => (
                     <div key={label} className="vortex-card p-4">
                       <div className="flex items-center justify-between gap-3"><p className="text-xs text-vortex-muted">{label}</p><Icon className="h-4 w-4 text-vortex-red" /></div>
