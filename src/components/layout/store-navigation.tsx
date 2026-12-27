@@ -29,6 +29,16 @@ const groups = [
       { href: '/help', en: 'Help center', ar: 'مركز المساعدة', icon: Headset },
     ],
   },
+  {
+    en: 'SELLER CENTER', ar: 'مركز البائع',
+    items: [
+      { href: '/seller/dashboard', en: 'Seller dashboard', ar: 'لوحة البائع', icon: Store },
+      { href: '/seller/products', en: 'My listings', ar: 'منتجاتي', icon: Grid2X2 },
+      { href: '/seller/orders', en: 'Seller orders', ar: 'طلبات البيع', icon: ShoppingBag },
+      { href: '/seller/earnings', en: 'Earnings', ar: 'الأرباح', icon: BadgePercent },
+      { href: '/seller/payouts', en: 'Payouts', ar: 'المستحقات', icon: UserRound },
+    ],
+  },
 ];
 
 const mobileItems = [
