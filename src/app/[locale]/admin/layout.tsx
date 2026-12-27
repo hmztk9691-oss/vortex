@@ -19,7 +19,7 @@ export default async function AdminLayout({
     <div className="min-h-screen bg-vortex-black">
       <Header />
       <AdminSidebar />
-      <div className="lg:ps-64 pt-6">
+      <div className="pb-24 pt-6 lg:pb-0 lg:ps-64">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-12">
           <div className="flex items-center gap-2 mb-6">
             <span className="px-2 py-0.5 bg-vortex-red text-white text-[10px] font-bold tracking-wider rounded">
