@@ -1,6 +1,6 @@
 import { Search, Gamepad2 } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
-import { games, type GameSeed } from '@/lib/mock-data';
+import { games, popularGameSlugs, type GameSeed } from '@/lib/mock-data';
 import { attachGameArtwork } from '@/lib/game-artwork';
 import { GameCard } from '@/components/marketplace/game-card';
 import { createClient } from '@/lib/supabase/server';
@@ -38,7 +38,11 @@ export default async function GamesDirectoryPage({ params }: { params: Promise<{
     }
   }
 
-  const gamesWithArtwork = await attachGameArtwork(directory);
+  const gamesBySlug = new Map(directory.map((game) => [game.slug, game]));
+  const curatedDirectory = popularGameSlugs
+    .map((slug) => gamesBySlug.get(slug))
+    .filter((game): game is GameSeed => Boolean(game));
+  const gamesWithArtwork = failed ? [] : await attachGameArtwork(curatedDirectory);
 
   return (
     <main className="min-h-[70vh]">
@@ -51,12 +55,12 @@ export default async function GamesDirectoryPage({ params }: { params: Promise<{
                 <Gamepad2 className="h-5 w-5 text-vortex-red" />
               </div>
               <h1 className="vortex-section-title font-display text-3xl font-black text-white md:text-5xl">
-                {ar ? 'كل الألعاب' : 'Explore all games'}
+                {ar ? 'أشهر الألعاب' : 'Most popular games'}
               </h1>
               <p className="mt-4 text-sm leading-7 text-vortex-muted md:text-base">
                 {ar
-                  ? 'اختر لعبتك للوصول إلى التصنيفات والعروض المنشورة الخاصة بها. كل غلاف مرتبط بعنوان اللعبة نفسه.'
-                  : 'Choose a game to explore its categories and published offers. Each cover is matched to its game title.'}
+                  ? 'اختر من أشهر الألعاب للوصول إلى التصنيفات والعروض المنشورة الخاصة بها. نعرض مجموعة مختارة بعناية بدل قائمة طويلة.'
+                  : 'Explore a focused selection of the most popular games and open each game to see its categories and published offers.'}
               </p>
               <p className="mt-3 text-xs text-vortex-muted">
                 {ar ? `${gamesWithArtwork.length} لعبة في الدليل` : `${gamesWithArtwork.length} games in the directory`}
@@ -85,7 +89,7 @@ export default async function GamesDirectoryPage({ params }: { params: Promise<{
         <div className="mb-6 flex items-center justify-between gap-4">
           <div>
             <h2 className="text-lg font-bold text-white">{ar ? 'تصفح حسب اللعبة' : 'Browse by game'}</h2>
-            <p className="mt-1 text-xs text-vortex-muted">{ar ? 'الألعاب النشطة في السوق' : 'Active games in the marketplace'}</p>
+            <p className="mt-1 text-xs text-vortex-muted">{ar ? 'مجموعة مختارة من 30 لعبة مشهورة' : 'A curated selection of 30 popular games'}</p>
           </div>
           <Link href="/marketplace" className="text-xs font-semibold text-vortex-red hover:text-white">
             {ar ? 'العودة للسوق' : 'Back to marketplace'}
