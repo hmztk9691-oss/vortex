@@ -50,11 +50,11 @@ export async function PopularGames() {
     : await attachGameArtwork(featuredGames);
 
   return (
-    <section className="border-t border-white/[0.06] py-16 md:py-20">
+    <section className="page-section border-t border-white/[0.06]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-8 flex items-end justify-between">
+        <div className="page-section-heading flex items-end justify-between gap-4">
           <div>
-            <h2 className="vortex-section-title font-display text-2xl text-white md:text-3xl">
+            <h2 className="vortex-section-title font-display text-3xl text-white md:text-4xl">
               {t('title')}
             </h2>
             <p className="mt-1.5 text-sm text-vortex-muted">{t('subtitle')}</p>
@@ -79,7 +79,7 @@ export async function PopularGames() {
           </div>
         ) : (
           /* No per-card Reveal — keep scrolling smooth on mobile. */
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3.5 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
             {gamesWithArtwork.map((game) => (
               <GameCard key={game.id} game={game} label={t('exploreGame')} />
             ))}
