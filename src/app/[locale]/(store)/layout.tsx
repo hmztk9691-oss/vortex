@@ -14,7 +14,7 @@ export default function StoreLayout({
       <main className="min-w-0 flex-1 pb-24 lg:pb-0 lg:ps-60">
         {children}
       </main>
-      <div className="lg:ps-60">
+      <div className="pb-24 lg:pb-0 lg:ps-60">
         <Footer />
       </div>
     </div>
