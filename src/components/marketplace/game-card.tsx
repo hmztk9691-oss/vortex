@@ -2,7 +2,17 @@ import { Link } from '@/i18n/navigation';
 import { ArrowUpRight, Gamepad2 } from 'lucide-react';
 import type { GameSeed } from '@/lib/mock-data';
 
-const gameAccent: Record<string, string> = {\n  'pubg-mobile': '#D12D4B', 'free-fire': '#F2A65A', 'mobile-legends': '#A78BFA',\n  'call-of-duty-mobile': '#6F9CFF', roblox: '#D5DCE7', fortnite: '#45C6C0',\n  minecraft: '#55C58A', 'ea-sports-fc-mobile': '#55C58A', efootball: '#45C6C0',\n  'clash-of-clans': '#F2A65A', 'clash-royale': '#F2C66D', 'brawl-stars': '#F2A65A',\n  'stumble-guys': '#A78BFA', '8-ball-pool': '#45C6C0', valorant: '#D12D4B',\n  'league-of-legends': '#F2C66D', 'counter-strike-2': '#F2A65A',\n};\n\nexport function GameCard({ game, label }: { game: GameSeed; label: string }) {\n  const accent = gameAccent[game.slug] ?? '#6F9CFF';
+const gameAccent: Record<string, string> = {
+  'pubg-mobile': '#D12D4B', 'free-fire': '#F2A65A', 'mobile-legends': '#A78BFA',
+  'call-of-duty-mobile': '#6F9CFF', roblox: '#D5DCE7', fortnite: '#45C6C0',
+  minecraft: '#55C58A', 'ea-sports-fc-mobile': '#55C58A', efootball: '#45C6C0',
+  'clash-of-clans': '#F2A65A', 'clash-royale': '#F2C66D', 'brawl-stars': '#F2A65A',
+  'stumble-guys': '#A78BFA', '8-ball-pool': '#45C6C0', valorant: '#D12D4B',
+  'league-of-legends': '#F2C66D', 'counter-strike-2': '#F2A65A',
+};
+
+export function GameCard({ game, label }: { game: GameSeed; label: string }) {
+  const accent = gameAccent[game.slug] ?? '#6F9CFF';
   return (
     <Link
       href={`/games/${game.slug}`}
