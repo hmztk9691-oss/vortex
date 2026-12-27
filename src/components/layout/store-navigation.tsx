@@ -52,7 +52,7 @@ export function StoreNavigation() {
 
   return (
     <>
-      <aside className="fixed inset-y-16 start-0 z-40 hidden w-60 border-e border-white/[0.07] bg-vortex-black lg:block">
+      <aside className="vortex-desktop-nav fixed inset-y-16 start-0 z-40 hidden w-60 border-e lg:block">
         <nav aria-label={isArabic ? 'التنقل الرئيسي' : 'Main navigation'} className="h-full overflow-y-auto px-3 py-6">
           {groups.map((group) => (
             <section key={group.en} className="mb-7">
@@ -85,7 +85,7 @@ export function StoreNavigation() {
 
       <nav
         aria-label={isArabic ? 'التنقل الرئيسي' : 'Main navigation'}
-        className="fixed inset-x-0 bottom-0 z-50 border-t border-white/[0.09] bg-[#0A0A0A] px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:hidden"
+        className="vortex-mobile-nav fixed inset-x-0 bottom-0 z-50 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:hidden"
       >
         <ul className="mx-auto grid max-w-lg grid-cols-5 gap-1">
           {mobileItems.map((item) => {
@@ -96,10 +96,10 @@ export function StoreNavigation() {
                 <Link
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
-                  className={`flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl text-[10px] font-medium transition-colors ${active ? 'text-white' : 'text-vortex-muted'}`}
+                  className={`flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl text-[10px] font-medium transition-colors ${active ? 'text-white' : 'text-vortex-muted hover:text-vortex-white'}`}
                 >
-                  <span className={`flex h-8 w-10 items-center justify-center rounded-xl ${active ? 'bg-vortex-red/20' : ''}`}>
-                    <Icon className={`h-[19px] w-[19px] ${active ? 'text-vortex-red' : ''}`} />
+                  <span className={`flex h-8 w-10 items-center justify-center rounded-xl ${active ? 'bg-[#3B1924]' : 'bg-transparent'}`}>
+                    <Icon className={`h-[19px] w-[19px] ${active ? 'text-[#FF6B85]' : ''}`} />
                   </span>
                   <span>{isArabic ? item.ar : item.en}</span>
                 </Link>
