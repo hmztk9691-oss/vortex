@@ -171,7 +171,7 @@ export function StoreSectionPage({locale,segments}:Props) {
         <p className="tech-label mb-3 text-vortex-red">{pageEyebrow}</p>
         <h1 className="vortex-section-title font-display text-3xl font-black text-white md:text-5xl">{title}</h1>
         <p className="mt-4 max-w-2xl text-sm leading-7 text-vortex-muted md:text-base">{description}</p>
-        {['marketplace','search'].includes(key) && <form action="/search" className="mt-7 flex max-w-xl gap-2">
+        {['marketplace','search'].includes(key) && <form action={`/${lang}/search`} method="get" className="mt-7 flex max-w-xl gap-2">
           <input name="q" aria-label={tr('Search games, products or sellers','ابحث عن الألعاب أو المنتجات أو البائعين')} placeholder={tr('Search games, products or sellers','ابحث عن الألعاب أو المنتجات أو البائعين')} className="h-12 min-w-0 flex-1 rounded-lg border border-white/10 bg-black/40 px-4 text-sm text-white outline-none focus:border-vortex-red"/>
           <button className="vortex-button-primary h-12"><Search className="me-2 inline h-4 w-4"/>{tr('Search','بحث')}</button>
         </form>}
