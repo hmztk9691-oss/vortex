@@ -143,16 +143,16 @@ export default async function GameDetailPage({
           {categoryList.length ? (
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {categoryList.map((category, index) => (
-                <article key={category.id} className="vortex-card p-4">
+                <Link key={category.id} href={`/games/${game.slug}/${category.slug}`} className="vortex-card group block p-4 transition-colors hover:border-vortex-red/40">
                   <div className="flex items-center justify-between">
                     <span className="font-display text-xs font-bold text-vortex-red">{String(index + 1).padStart(2, '0')}</span>
                     <Layers3 className="h-4 w-4 text-vortex-muted" />
                   </div>
-                  <h3 className="mt-5 text-sm font-bold text-white">{category.name}</h3>
+                  <h3 className="mt-5 text-sm font-bold text-white group-hover:text-vortex-red">{category.name}</h3>
                   <p className="mt-2 text-xs text-vortex-muted">
                     {ar ? `${categoryCounts.get(category.id) ?? 0} عروض منشورة` : `${categoryCounts.get(category.id) ?? 0} published offers`}
                   </p>
-                </article>
+                </Link>
               ))}
             </div>
           ) : (
