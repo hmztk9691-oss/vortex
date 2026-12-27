@@ -395,6 +395,10 @@ begin
     raise exception 'authentication required' using errcode = '42501';
   end if;
 
+  if coalesce(auth.jwt() -> 'app_metadata' ->> 'role', 'buyer') <> 'buyer' then
+    raise exception 'buyer role required' using errcode = '42501';
+  end if;
+
   if p_quantity is null or p_quantity < 1 or p_quantity > 10 or p_idempotency_key is null then
     raise exception 'invalid order request' using errcode = '22023';
   end if;
