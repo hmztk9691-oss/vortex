@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, Alexandria, Orbitron } from 'next/font/google';
+import { Inter, IBM_Plex_Sans_Arabic, Orbitron } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -8,7 +8,7 @@ import { getDirection } from '@/i18n/config';
 import '../globals.css';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
-const arabic = Alexandria({ subsets: ['arabic', 'latin'], variable: '--font-arabic', display: 'swap' });
+const arabic = IBM_Plex_Sans_Arabic({ subsets: ['arabic', 'latin'], weight: ['400', '500', '600', '700'], variable: '--font-arabic', display: 'swap' });
 const orbitron = Orbitron({ subsets: ['latin'], variable: '--font-orbitron', display: 'swap' });
 
 export function generateStaticParams() {
