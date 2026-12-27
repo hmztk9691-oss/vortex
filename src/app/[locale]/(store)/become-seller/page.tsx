@@ -28,7 +28,7 @@ export default async function BecomeSellerPage({
       <section className="relative overflow-hidden border-b border-white/[0.07] bg-vortex-black">
         <div aria-hidden="true" className="pointer-events-none absolute -end-24 -top-24 h-80 w-80 rounded-full border border-vortex-red/20" />
         <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
-          <p className="tech-label text-vortex-yellow">{ar ? 'مركز البائعين / ابدأ' : 'SELLER CENTER / GET STARTED'}</p>
+          <p className="tech-label text-vortex-red">{ar ? 'مركز البائعين / ابدأ' : 'SELLER CENTER / GET STARTED'}</p>
           <h1 className="vortex-section-title mt-5 max-w-3xl text-4xl leading-tight text-white sm:text-5xl md:text-6xl">
             {ar ? 'حوّل خبرتك في الألعاب إلى متجر منظم.' : 'Turn your gaming expertise into a focused store.'}
           </h1>
@@ -38,7 +38,7 @@ export default async function BecomeSellerPage({
               : 'Prepare your seller profile, listings and fulfilment approach. Applications and publishing will open after the seller review workflow and isolated test environment are ready.'}
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <a href="#seller-requirements" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-vortex-yellow bg-vortex-yellow px-6 text-sm font-extrabold text-vortex-black hover:bg-[#FFE04A]">
+            <a href="#seller-requirements" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-vortex-red bg-vortex-red px-6 text-sm font-extrabold text-white transition-colors hover:bg-vortex-red-hover">
               {ar ? 'متطلبات البائع' : 'Seller requirements'} <ArrowRight className="h-4 w-4 rtl:rotate-180" />
             </a>
             <Link href="/seller/dashboard" className="inline-flex h-12 items-center justify-center rounded-xl border border-white/15 px-6 text-sm font-semibold text-white hover:bg-white/[0.04]">
