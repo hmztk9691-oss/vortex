@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { ArrowRight, Gamepad2 } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
-import { games, type GameSeed } from '@/lib/mock-data';
+import { games, popularGameSlugs, type GameSeed } from '@/lib/mock-data';
 import { attachGameArtwork } from '@/lib/game-artwork';
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/supabase/config';
@@ -10,7 +10,9 @@ import { GameCard } from './game-card';
 export async function PopularGames() {
   const t = await getTranslations('home.popularGames');
   const databaseConfigured = isSupabaseConfigured();
-  let featuredGames: GameSeed[] = databaseConfigured ? [] : games.slice(0, 8);
+  let featuredGames: GameSeed[] = databaseConfigured
+    ? []
+    : popularGameSlugs.slice(0, 8).map((slug) => games.find((game) => game.slug === slug)).filter((game): game is GameSeed => Boolean(game));
   let failed = false;
 
   if (databaseConfigured) {
@@ -20,18 +22,19 @@ export async function PopularGames() {
         .from('games')
         .select('id, slug, name')
         .eq('is_active', true)
-        .order('name', { ascending: true })
-        .limit(8);
+        .in('slug', [...popularGameSlugs.slice(0, 8)]);
 
       if (error) {
         failed = true;
         console.error('[home.games] query failed', { code: error.code });
       } else {
         const imageBySlug = new Map(games.map((game) => [game.slug, game.imageUrl]));
-        featuredGames = (data ?? []).map((game) => ({
-          ...game,
-          imageUrl: imageBySlug.get(game.slug) ?? '',
-        }));
+        const activeBySlug = new Map((data ?? []).map((game) => [game.slug, game]));
+        featuredGames = popularGameSlugs
+          .slice(0, 8)
+          .map((slug) => activeBySlug.get(slug))
+          .filter((game): game is NonNullable<typeof game> => Boolean(game))
+          .map((game) => ({ ...game, imageUrl: imageBySlug.get(game.slug) ?? '' }));
       }
     } catch (error) {
       failed = true;
