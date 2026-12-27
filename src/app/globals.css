@@ -10,17 +10,17 @@
      black · red · white · yellow
      yellow is reserved for: PRICE + RATING only
      ============================================ */
-  --vortex-black: #0A0A0A;
-  --vortex-black-2: #111111;
-  --vortex-black-3: #181818;
-  --vortex-black-4: #222222;
-  --vortex-red: #A40018;
-  --vortex-red-hover: #C4001C;
-  --vortex-white: #FFFFFF;
-  --vortex-yellow: #FFD400;
-  --vortex-muted: #8A8A8A;
-  --vortex-border: rgba(255, 255, 255, 0.08);
-  --vortex-border-strong: rgba(255, 255, 255, 0.14);
+  --vortex-black: #08090B;
+  --vortex-black-2: #111318;
+  --vortex-black-3: #191C23;
+  --vortex-black-4: #242832;
+  --vortex-red: #A30F2D;
+  --vortex-red-hover: #C51C3D;
+  --vortex-white: #F7F8FA;
+  --vortex-yellow: #F3C969;
+  --vortex-muted: #969DA9;
+  --vortex-border: rgba(205, 213, 225, 0.10);
+  --vortex-border-strong: rgba(205, 213, 225, 0.18);
 
   /* backward-compat aliases (shadcn components) */
   --vortex-bg: var(--vortex-black);
@@ -39,8 +39,8 @@
   --card-foreground: var(--vortex-white);
   --popover: var(--vortex-black-2);
   --popover-foreground: var(--vortex-white);
-  --primary: var(--vortex-yellow);
-  --primary-foreground: #0A0A0A;
+  --primary: var(--vortex-red);
+  --primary-foreground: var(--vortex-white);
   --secondary: var(--vortex-black-3);
   --secondary-foreground: var(--vortex-white);
   --muted: var(--vortex-black-3);
@@ -51,7 +51,7 @@
   --destructive-foreground: var(--vortex-white);
   --border: var(--vortex-border);
   --input: var(--vortex-border);
-  --ring: var(--vortex-yellow);
+  --ring: var(--vortex-red);
   --radius: 0.5rem;
   color-scheme: dark;
 }
@@ -111,7 +111,7 @@
 }
 
 html, body {
-  background-color: var(--vortex-black);
+  background-color: var(--vortex-white);
   color: var(--vortex-white);
 }
 html[lang="ar"] {
@@ -182,11 +182,11 @@ body {
 }
 .card-hover:hover {
   transform: translateY(-2px);
-  border-color: rgba(164, 0, 24, 0.5);
+  border-color: rgba(163, 15, 45, 0.5);
 }
 
 @layer base {
-  * { @apply border-border outline-ring/50; }
+  * { @apply border-border outline-ring/40; }
   body { @apply bg-background text-foreground; }
   html { @apply font-sans; }
 }
@@ -243,7 +243,7 @@ html { scroll-behavior: auto; }
 }
 @media (hover: hover) and (pointer: fine) {
   .vortex-card:hover {
-    border-color: rgba(255, 212, 0, 0.28);
+    border-color: rgba(163, 15, 45, 0.42);
     background: rgba(255, 255, 255, 0.04);
   }
 }
@@ -253,19 +253,19 @@ html { scroll-behavior: auto; }
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border: 1px solid var(--vortex-yellow);
+  border: 1px solid var(--vortex-red);
   border-radius: 0.75rem;
-  background: var(--vortex-yellow);
+  background: var(--vortex-red);
   padding-inline: 1.25rem;
   color: var(--vortex-black);
   font-size: 0.875rem;
   font-weight: 800;
   transition: background-color 160ms ease, border-color 160ms ease;
 }
-.vortex-button-primary:hover { background: #FFE04A; border-color: #FFE04A; }
+.vortex-button-primary:hover { background: var(--vortex-red-hover); border-color: var(--vortex-red-hover); }
 .vortex-button-primary:disabled { cursor: not-allowed; opacity: 0.48; }
 .vortex-button-primary:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-.vortex-card:focus-visible { outline: 2px solid var(--vortex-yellow); outline-offset: 3px; }
+.vortex-card:focus-visible { outline: 2px solid var(--vortex-red); outline-offset: 3px; }
 .vortex-section-title { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.025em; }
 @media (prefers-reduced-motion: reduce) {
   .vortex-card, .vortex-button-primary { transition: none; }
