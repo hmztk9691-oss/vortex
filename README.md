@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VORTEX
 
-## Getting Started
+VORTEX is a gaming marketplace foundation built with Next.js, TypeScript, Tailwind CSS, Prisma, Supabase Postgres, and Cloudflare Workers via OpenNext.
 
-First, run the development server:
+## Current state
+
+- The active stabilization branch is `fix/phase-01-stabilization`; production remains `main`.
+- Cloudflare's connected Git build for the stabilization branch completed successfully and published a branch preview.
+- Preview URL: https://fix-phase-01-stabilization-vortex.hmztk9691.workers.dev
+- Health endpoint: https://fix-phase-01-stabilization-vortex.hmztk9691.workers.dev/api/health
+- The homepage game catalog and the admin overview currently use local mock data. They are demonstration UI, not live marketplace data.
+- The preview has no Hyperdrive binding by design. Any future route that calls the database must fail closed; never point Preview at the production Supabase database.
+- No production deployment or PR merge is part of this stabilization work.
+
+## Stack and requirements
+
+- Node.js 22.18 or newer
+- pnpm 9.15.9 (Corepack)
+- Next.js 16.5.3
+- Cloudflare Workers + OpenNext
+- Supabase PostgreSQL 17 and Prisma 7
+
+## Local development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+corepack enable
+pnpm install --frozen-lockfile
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Validation
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+pnpm lint
+pnpm build
+pnpm cf:build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The GitHub Application Validation workflow runs TypeScript, ESLint, and the Cloudflare build. The dependency audit runs separately. CodeQL is configured, but its latest run on the private repository failed; do not treat it as a passing security check until the failure is diagnosed.
 
-## Learn More
+## Database safety
 
-To learn more about Next.js, take a look at the following resources:
+- Production database access is through the Cloudflare Hyperdrive binding.
+- Local development requires a local `DATABASE_URL`.
+- Cloudflare branch previews intentionally do not receive the production Hyperdrive binding.
+- Do not add production database credentials to Preview variables.
+- Keep RLS enabled and fail-closed. Do not add broad policies or expose privileged Supabase keys to browser code.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See [Phase 01 readiness](docs/PHASE-01-READINESS.md) for the audited infrastructure status and remaining gates.
