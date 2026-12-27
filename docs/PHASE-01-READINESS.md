@@ -1,7 +1,5 @@
 # VORTEX — Phase 01 Readiness
 
-This document records the verified foundation state before feature development.
-
 ## Repository and CI
 
 - Work branch: `fix/phase-01-stabilization`
@@ -9,70 +7,60 @@ This document records the verified foundation state before feature development.
 - Open draft PR: #1
 - Dependency management: pnpm 9.15.9
 - Supported Node.js: 22.18+
-- Dependabot checks npm dependencies and GitHub Actions weekly.
-- Latest Application Validation and Dependency Security Audit results must be checked against the current head commit before merge.
-- CodeQL is configured; a previous run failed during analysis and the root cause remains under investigation.
+- Application Validation, Dependency Security Audit, and CodeQL must be checked against the current head commit before merge.
 
-## Cloudflare preview
+## Cloudflare Preview
 
 - Worker: `vortex`
-- Cloudflare Git build trigger: `fix/phase-01-stabilization`
 - Preview URL: https://fix-phase-01-stabilization-vortex.hmztk9691.workers.dev
-- User confirmed the homepage opened and rendered normally on mobile.
-- Preview must remain disconnected from the production database.
-- Production `workers.dev` remains disabled; preview URLs are enabled.
-- A successful build and homepage render do not verify database-backed routes, authentication, or marketplace transactions.
-- No production deploy was made as part of this phase.
+- User confirmed the homepage renders normally on mobile.
+- Preview must remain disconnected from production database.
+- Production `workers.dev` remains disabled; Preview URLs are enabled.
+- Homepage rendering does not verify Auth, database access, or transactions.
+- No production deployment or PR merge has occurred.
 
-## Free preview data strategy
+## Current routes
 
-- Supabase organization currently contains two active projects: `vortex` and `HANA`.
-- No third free project or paid Branching resource has been created.
-- The homepage and admin overview use mock datasets only.
-- Keep Preview on mock data until a separate free staging database is available.
-- Do not add a Preview Hyperdrive binding to the production Supabase database.
-
-## Current application routes
-
-- `/[locale]`: marketplace landing page (mock data).
-- `/[locale]/admin/overview`: mock dashboard; requires a verified Supabase JWT with trusted `app_metadata.role=admin`.
-- `/api/health`: lightweight runtime health response; no database access.
-- `POST /api/auth/sign-in`: strict input, origin check, Cloudflare rate limit, Supabase Auth.
-- `POST /api/auth/sign-out`: verified session, origin check, Cloudflare rate limit.
-- `GET /api/auth/me`: verified identity and role.
-- `POST /api/auth/sign-up`: disabled by default until identity mapping and RLS are deployed.
+- `/[locale]`: marketplace landing page, mock data.
+- `/[locale]/admin/overview`: mock data; requires verified JWT with `app_metadata.role=admin`.
+- `GET /api/health`: public, no database access.
+- `POST /api/auth/sign-up`: gated off until identity migration/RLS verification.
+- `POST /api/auth/sign-in`: strict Zod, exact origin, body cap, Cloudflare auth limiter.
+- `POST /api/auth/sign-out`: verified session, exact origin, Cloudflare auth limiter.
+- `GET /api/auth/me`: verified user ID and trusted role claim.
 
 ## Security baseline
 
-- Supabase Auth manages password hashing and JWT/refresh-token lifecycle; application code never stores plaintext passwords.
-- Server auth cookies are HttpOnly, Secure in production, SameSite=Lax, and Path=/.
-- JWT claims are verified with `auth.getClaims()`; roles come only from trusted `app_metadata`.
-- Auth POST routes use strict Zod schemas, bounded JSON request bodies, exact configured `APP_ORIGIN`, and Cloudflare rate-limit bindings.
-- Next.js adds security response headers; no wildcard CORS is enabled.
-- Cloudflare rate-limit counters are per-location and are a first layer, not a global anti-abuse system.
+- Supabase Auth handles password hashing and JWT/refresh lifecycle.
+- Server sessions use HttpOnly cookies; Secure in production; SameSite=Lax.
+- JWT claims verified by `auth.getClaims()`; roles trusted only from `app_metadata`.
+- Strict Zod schemas reject unknown properties; JSON request bodies are byte-limited.
+- Cloudflare auth rate limiter: 5 requests/60s/IP/location. General API limiter: 60 requests/60s/IP/location. Counters are per Cloudflare location, not globally atomic.
+- Next.js sets security headers; no wildcard CORS is enabled.
+- See `docs/BACKEND-SECURITY-BASELINE.md` and `docs/AUTH-SECURITY.md`.
 
-## Database security
+## Database and RLS
 
-- Supabase project `vortex` is the production project; no separate staging project is currently available.
-- Existing `public.users` is empty, uses a text/CUID ID, and has RLS enabled without policies.
-- No hosted schema or RLS policy was modified by this work.
-- Marketplace APIs remain disabled until Auth UUID mapping and table-specific ownership RLS policies are implemented and tested.
-- Never expose Supabase service-role credentials to browser code.
+- Current Supabase project `vortex` is production; no separate free staging project is available.
+- Existing `public.users` is empty, uses text/CUID IDs, and has RLS enabled with no policies.
+- `supabase/sql/marketplace-rls-draft.sql` contains proposed Auth UUID mapping, marketplace tables, and table-specific RLS policies. It is review-only and NOT applied.
+- Do not add Preview database bindings to production.
+- Marketplace write endpoints are not implemented until schema/RLS tests pass in staging.
 
-## Remaining gates before real marketplace data
+## Remaining gates
 
-1. Create and review the Auth UUID/profile mapping and marketplace schema in a separate staging database.
-2. Add RLS to every exposed table with ownership-aware SELECT/INSERT/UPDATE/DELETE policies.
-3. Add an atomic order/stock state machine and idempotency.
-4. Select Paymob or Fawry before implementing signed webhook verification.
-5. Select Supabase Storage policies before adding uploads.
-6. Implement password recovery, email confirmation, MFA, seller approval, and admin audit logging.
-7. Run integration tests for buyer/seller/admin and cross-account IDOR attempts.
-8. Verify Cloudflare Preview build and runtime checks.
-9. Do not merge the draft PR or deploy production without explicit approval.
+1. Review and test SQL draft against a separate staging database.
+2. Implement and test listings, orders, messaging, seller applications, and admin APIs against RLS.
+3. Add order/payment idempotency and state transitions.
+4. Select Paymob or Fawry and implement signed webhook verification.
+5. Select storage policy and implement secure uploads.
+6. Add password recovery, email confirmation, MFA, seller approval, and audit logging.
+7. Run buyer/seller/admin and cross-account IDOR integration tests.
+8. Verify current Preview build and runtime before merge.
+9. Do not merge PR #1 or deploy production without explicit approval.
 
 ## Data safety
 
-- No customer data has been inserted.
+- No customer data inserted.
+- No hosted database schema or RLS policy changed.
 - Keep Preview isolated from production data.
-- Do not store real payments, listings, or orders until RLS and staging tests pass.
