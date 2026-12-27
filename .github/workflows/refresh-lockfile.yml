@@ -3,6 +3,8 @@ name: Refresh pnpm lockfile
 on:
   push:
     branches: [fix/phase-01-stabilization]
+    paths:
+      - "package.json"
 
 permissions:
   contents: write
