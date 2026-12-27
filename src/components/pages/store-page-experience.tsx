@@ -5,7 +5,7 @@ import { GameCard } from '@/components/marketplace/game-card';
 import {
   ArrowUpRight, ShieldCheck, CreditCard, Package, Headphones, Users,
   Search, LockKeyhole, MessageCircle, ChevronDown, FileText, Mail,
-  Layers3, Sparkles, Clock3, Zap
+  Layers3, Sparkles, Clock3, Zap, Gamepad2
 } from 'lucide-react';
 
 type Props = { locale: string; segments: string[] };
