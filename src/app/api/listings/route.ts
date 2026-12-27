@@ -63,10 +63,12 @@ export async function GET(request: NextRequest) {
     let query = supabase
       .from('listings')
       .select(
-        'id, game_id, category_id, listing_type, title, description, price_minor, currency, status, created_at',
+        'id, game_id, category_id, listing_type, title, description, price_minor, currency, status, created_at, games!inner(is_active), categories!inner(is_active)',
         { count: 'exact' },
       )
       .eq('status', 'ACTIVE')
+      .eq('games.is_active', true)
+      .eq('categories.is_active', true)
       .order('created_at', { ascending: false });
 
     if (gameId) query = query.eq('game_id', gameId);
