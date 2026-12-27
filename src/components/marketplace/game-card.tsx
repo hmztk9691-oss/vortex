@@ -8,19 +8,18 @@ export function GameCard({ game, label }: { game: GameSeed; label: string }) {
       href={`/games/${game.slug}`}
       className="group vortex-card overflow-hidden block card-hover"
     >
-      <div className="relative aspect-[16/9] overflow-hidden bg-vortex-black-3">
-        {game.imageUrl ? (
-          /* eslint-disable-next-line @next/next/no-img-element */
+      {game.imageUrl ? (
+        <div className="relative aspect-[16/9] overflow-hidden bg-vortex-black-3">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={game.imageUrl}
             alt={game.name}
-            className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
+            className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
             loading="lazy"
             decoding="async"
           />
-        ) : null}
-
-      </div>
+        </div>
+      ) : null}
       <div className="p-3.5">
         <h3 className="font-display text-sm font-bold text-white truncate">
           {game.name}
