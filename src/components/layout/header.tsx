@@ -1,9 +1,10 @@
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { LocaleSwitcher } from './locale-switcher';
 import { Search, ShoppingCart } from 'lucide-react';
 
 export async function Header() {
+  const locale = await getLocale();
   const t = await getTranslations('nav');
   const tc = await getTranslations('common');
 
@@ -28,7 +29,7 @@ export async function Header() {
               {t('login')}
             </Link>
             <Link href="/become-seller" className="vortex-button-primary inline-flex h-9 items-center px-3 text-xs sm:px-4 sm:text-sm">
-              {tc('search') === 'Search' ? 'Sell on VORTEX' : 'ابدأ البيع'}
+              {locale === 'ar' ? 'ابدأ البيع' : 'Sell on VORTEX'}
             </Link>
           </div>
         </div>
