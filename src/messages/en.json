@@ -42,8 +42,9 @@
     "becomeSeller": "Start Selling",
     "popularGames": {
       "title": "Popular Games",
-      "subtitle": "Most searched games on VORTEX",
-      "viewAll": "View All Games"
+      "subtitle": "Explore the games listed on VORTEX",
+      "viewAll": "View All Games",
+      "exploreGame": "Explore game"
     },
     "latestProducts": {
       "title": "Latest Products",
