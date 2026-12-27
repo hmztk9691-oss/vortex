@@ -2,6 +2,8 @@ import { StorePageExperience } from '@/components/pages/store-page-experience';
 import { Link } from '@/i18n/navigation';
 import { games } from '@/lib/mock-data';
 import { GameCard } from '@/components/marketplace/game-card';
+import { createClient } from '@/lib/supabase/server';
+import { isSupabaseConfigured } from '@/lib/supabase/config';
 import {
   Search, ShieldCheck, Zap, Users, ArrowUpRight, LockKeyhole,
   Package, Clock3, ClipboardList, UserRound, Settings, Heart, Bell, MapPin
@@ -129,6 +131,46 @@ const categories = {
   ]
 };
 
+
+type PublicListing = {
+  id: string;
+  title: string;
+  description: string;
+  price_minor: number;
+  currency: string;
+  listing_type: string;
+  games: { name: string; slug: string } | null;
+  categories: { name: string; slug: string } | null;
+};
+
+function ListingCard({ listing, lang }: { listing: PublicListing; lang: 'ar' | 'en' }) {
+  const price = new Intl.NumberFormat(lang === 'ar' ? 'ar-EG' : 'en-EG', {
+    style: 'currency',
+    currency: listing.currency,
+    maximumFractionDigits: 2,
+  }).format(listing.price_minor / 100);
+  const typeLabel = listing.listing_type === 'GAME_TOPUP'
+    ? (lang === 'ar' ? 'شحن ألعاب' : 'Game top-up')
+    : listing.listing_type === 'DIGITAL_ITEM'
+      ? (lang === 'ar' ? 'عنصر رقمي' : 'Digital item')
+      : (lang === 'ar' ? 'خدمة ألعاب' : 'Gaming service');
+
+  return (
+    <Link href={`/products/${listing.id}`} className="vortex-card group block p-4 transition-colors hover:border-vortex-red/40">
+      <div className="flex items-center justify-between gap-3">
+        <span className="rounded-full border border-white/10 px-2.5 py-1 text-[10px] text-vortex-muted">{typeLabel}</span>
+        <span className="text-xs text-vortex-muted">{listing.games?.name ?? listing.categories?.name ?? 'VORTEX'}</span>
+      </div>
+      <h3 className="mt-4 line-clamp-2 text-sm font-bold text-white group-hover:text-vortex-red">{listing.title}</h3>
+      <p className="mt-2 line-clamp-2 min-h-10 text-xs leading-5 text-vortex-muted">{listing.description}</p>
+      <div className="mt-4 flex items-center justify-between border-t border-white/[0.07] pt-3">
+        <span className="text-sm font-bold text-white">{price}</span>
+        <span className="text-[11px] font-semibold text-vortex-red">{lang === 'ar' ? 'عرض التفاصيل' : 'View details'}</span>
+      </div>
+    </Link>
+  );
+}
+
 function SectionHeading({eyebrow,title,description}:{eyebrow:string;title:string;description:string}) {
   return <div className="mb-5"><p className="tech-label text-vortex-yellow">{eyebrow}</p><h2 className="vortex-section-title mt-3 text-xl font-bold text-white">{title}</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-vortex-muted">{description}</p></div>;
 }
@@ -139,7 +181,7 @@ function Metric({label,help}:{label:string;help:string}) {
   return <div className="vortex-card p-4"><p className="text-xs text-vortex-muted">{label}</p><p className="mt-3 font-display text-2xl font-black text-white">—</p><p className="mt-2 text-[11px] leading-4 text-vortex-muted">{help}</p></div>;
 }
 
-export function StoreSectionPage({locale,segments,searchQuery = ''}:Props) {
+export async function StoreSectionPage({locale,segments,searchQuery = ''}:Props) {
   const lang = locale === 'ar' ? 'ar' : 'en';
   const ar = lang === 'ar';
   const tr = (en:string, arabic:string) => ar ? arabic : en;
@@ -149,6 +191,32 @@ export function StoreSectionPage({locale,segments,searchQuery = ''}:Props) {
   const isGames = key === 'games' && !sub;
   const isSearch = key === 'search';
   const normalizedQuery = searchQuery.trim().slice(0, 80);
+
+  let publicListings: PublicListing[] = [];
+  if (isSupabaseConfigured() && (isCollection || isSearch || (key === 'categories' && Boolean(sub)))) {
+    try {
+      const supabase = await createClient();
+      let query = supabase
+        .from('listings')
+        .select('id, title, description, price_minor, currency, listing_type, games(name, slug), categories(name, slug)')
+        .eq('status', 'ACTIVE')
+        .order('created_at', { ascending: false })
+        .limit(24);
+
+      if (key === 'categories' && sub) query = query.eq('categories.slug', sub);
+      if (isSearch && normalizedQuery) {
+        const safeQuery = normalizedQuery.replace(/[,%()\\]/g, ' ').replace(/\\s+/g, ' ').trim();
+        if (safeQuery) query = query.or(`title.ilike.%${safeQuery}%,description.ilike.%${safeQuery}%`);
+      }
+
+      const { data, error } = await query;
+      if (!error && data) publicListings = data as unknown as PublicListing[];
+      if (error) console.error('[catalog.read] listings query failed', { code: error.code });
+    } catch (error) {
+      console.error('[catalog.read] request failed', { name: error instanceof Error ? error.name : 'UnknownError' });
+    }
+  }
+
   const matchingGames = normalizedQuery
     ? games.filter((game) => `${game.name} ${game.slug}`.toLocaleLowerCase(lang).includes(normalizedQuery.toLocaleLowerCase(lang)))
     : [];
@@ -194,22 +262,24 @@ export function StoreSectionPage({locale,segments,searchQuery = ''}:Props) {
       {isCollection && <>
         <div className="flex flex-wrap gap-2">{(ar ? [['الكل','/marketplace'],['الحسابات','/categories/digital-accounts'],['الشحن','/categories/top-ups'],['العناصر','/categories/items'],['الخدمات','/categories/gaming-services']] : [['All','/marketplace'],['Accounts','/categories/digital-accounts'],['Top-ups','/categories/top-ups'],['Items','/categories/items'],['Services','/categories/gaming-services']]).map(([item,href],index)=><Link key={href} href={href} className={`rounded-full border px-4 py-2 text-xs transition-colors ${index===0?'border-vortex-red/50 bg-vortex-red/10 text-white':'border-white/10 text-vortex-muted hover:border-vortex-yellow/40 hover:text-white'}`}>{item}</Link>)}</div>
         <section><SectionHeading eyebrow={tr('BROWSE MARKETPLACE','تصفح السوق')} title={tr('Explore categories','استكشف التصنيفات')} description={tr('Category cards are structural placeholders until real catalogue records are connected.','هذه التصنيفات جاهزة من ناحية التصميم، وستظهر المنتجات الفعلية بعد ربط قاعدة البيانات.')}/><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{categories[lang].map(([name,desc,slug],i)=><Link key={slug} href={`/categories/${slug}`} className="vortex-card group p-5"><span className="font-display text-sm font-bold text-vortex-yellow">0{i+1}</span><h2 className="mt-5 font-semibold text-white group-hover:text-vortex-yellow">{name}</h2><p className="mt-2 text-sm leading-6 text-vortex-muted">{desc}</p><p className="mt-5 tech-label text-vortex-muted">{tr('EXPLORE CATEGORY →','استكشف التصنيف ←')}</p></Link>)}</div></section>
-        <EmptyPanel title={tr('Listings will appear here','ستظهر المنتجات هنا')} description={tr('Published listings will be loaded from the marketplace API. No sample stock or prices are presented as real inventory.','سيتم تحميل العروض المنشورة من واجهة السوق. لن نعرض مخزوناً أو أسعاراً تجريبية باعتبارها بيانات حقيقية.')}/>
+        {publicListings.length > 0
+          ? <section><SectionHeading eyebrow={tr('LIVE CATALOGUE','الكتالوج الفعلي')} title={tr('Published listings','المنتجات المنشورة')} description={tr('These offers are loaded directly from the VORTEX marketplace database.','يتم تحميل هذه العروض مباشرة من قاعدة بيانات سوق VORTEX.')}/><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{publicListings.map(listing => <ListingCard key={listing.id} listing={listing} lang={lang}/>)}</div></section>
+          : <EmptyPanel title={tr('No published listings yet','لا توجد منتجات منشورة حالياً')} description={tr('Approved sellers’ active listings will appear here automatically. No sample products or prices are shown.','ستظهر هنا تلقائياً المنتجات النشطة للبائعين المعتمدين. لن نعرض منتجات أو أسعاراً تجريبية.')}/>
       </>}
 
       {isSearch && <section>
         <SectionHeading
           eyebrow={tr('SEARCH RESULTS','نتائج البحث')}
-          title={normalizedQuery ? tr(`Games matching “${normalizedQuery}”`, `الألعاب المطابقة لـ “${normalizedQuery}”`) : tr('Find your next game','ابحث عن لعبتك القادمة')}
-          description={normalizedQuery
-            ? tr('These matches are based on the current game directory. Product and seller search will appear when the live catalogue is connected.','تعتمد النتائج على قائمة الألعاب الحالية. سيصبح البحث في المنتجات والبائعين متاحاً بعد ربط كتالوج السوق الفعلي.')
-            : tr('Enter a game, product or seller name to start searching.','اكتب اسم لعبة أو منتج أو بائع لبدء البحث.')}
+          title={normalizedQuery ? tr(`Results for “${normalizedQuery}”`, `نتائج البحث عن “${normalizedQuery}”`) : tr('Find games and products','ابحث عن الألعاب والمنتجات')}
+          description={tr('Search covers the current game directory and active published marketplace listings.','يشمل البحث دليل الألعاب الحالي والمنتجات المنشورة والنشطة في السوق.')}
         />
         {!normalizedQuery
-          ? <EmptyPanel title={tr('Start with a search','ابدأ بالبحث')} description={tr('Use the search field above. Results currently cover the available game directory only.','استخدم حقل البحث بالأعلى. النتائج الحالية تقتصر على قائمة الألعاب المتاحة.')}/>
-          : matchingGames.length > 0
-            ? <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">{matchingGames.map(game=><GameCard key={game.id} game={game} label={tr('Explore game','اكتشف اللعبة')}/>)}</div>
-            : <EmptyPanel title={tr('No matching games found','لم يتم العثور على ألعاب مطابقة')} description={tr('Try another game title. Product and seller records are not searchable until the live catalogue is connected.','جرّب اسم لعبة آخر. لا يمكن البحث في المنتجات والبائعين قبل ربط كتالوج السوق الفعلي.')}/>}
+          ? <EmptyPanel title={tr('Start with a search','ابدأ بالبحث')} description={tr('Use the search field above to find games and published products.','استخدم مربع البحث بالأعلى للعثور على الألعاب والمنتجات المنشورة.')}/>
+          : <div className="space-y-8">
+              {matchingGames.length > 0 && <div><h3 className="mb-3 text-sm font-bold text-white">{tr('Games','الألعاب')}</h3><div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">{matchingGames.map(game=><GameCard key={game.id} game={game} label={tr('Explore game','اكتشف اللعبة')}/>)}</div></div>}
+              {publicListings.length > 0 && <div><h3 className="mb-3 text-sm font-bold text-white">{tr('Products','المنتجات')}</h3><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{publicListings.map(listing=><ListingCard key={listing.id} listing={listing} lang={lang}/>)}</div></div>}
+              {matchingGames.length === 0 && publicListings.length === 0 && <EmptyPanel title={tr('No matching results','لا توجد نتائج مطابقة')} description={tr('Try a different name or search term.','جرّب اسماً أو عبارة بحث مختلفة.')}/>}
+            </div>}
       </section>}
 
       {isAuth && <div className="vortex-card mx-auto max-w-md p-6 md:p-8"><div className="mb-6 flex items-center gap-3"><LockKeyhole className="text-vortex-red"/><span className="text-xs text-vortex-muted">{key==='forgot-password'?tr('PASSWORD RECOVERY PREVIEW','معاينة استعادة كلمة المرور'):tr('ACCOUNT ACCESS PREVIEW','معاينة تسجيل الدخول')}</span></div><label className="mb-2 block text-xs text-vortex-muted">{tr('Email address','البريد الإلكتروني')}</label><input type="email" disabled placeholder={tr('name@example.com','أدخل بريدك الإلكتروني')} aria-label={tr('Email address','البريد الإلكتروني')} className="h-11 w-full rounded-lg border border-white/10 bg-black/30 px-3 text-sm opacity-60"/>{key!=='forgot-password' && <><label className="mb-2 mt-4 block text-xs text-vortex-muted">{tr('Password','كلمة المرور')}</label><input type="password" disabled placeholder="••••••••" aria-label={tr('Password','كلمة المرور')} className="h-11 w-full rounded-lg border border-white/10 bg-black/30 px-3 text-sm opacity-60"/></>}<p className="mt-5 rounded-lg border border-vortex-red/30 bg-vortex-red/10 p-3 text-xs leading-5 text-vortex-muted">{key==='forgot-password'?tr('Password recovery is not connected in this preview. No email will be sent and no account data will be changed.','استعادة كلمة المرور غير متصلة في هذه المعاينة. لن يتم إرسال بريد إلكتروني أو تغيير بيانات أي حساب.'):tr('Account access is not active in this preview. Public signup remains gated until the isolated test environment is ready.','تسجيل الدخول غير مفعّل في هذه المعاينة. سيظل إنشاء الحسابات العامة متوقفاً حتى تجهيز بيئة اختبار مستقلة.')}</p><Link href={key==='register'?'/login':key==='forgot-password'?'/login':'/forgot-password'} className="mt-5 block text-center text-sm text-white underline underline-offset-4">{key==='register'?tr('Back to login','العودة إلى تسجيل الدخول'):key==='forgot-password'?tr('Back to login','العودة إلى تسجيل الدخول'):tr('Forgot your password?','نسيت كلمة المرور؟')}</Link>{key==='login' && <Link href="/register" className="mt-3 block text-center text-sm text-vortex-muted underline underline-offset-4">{tr('Create an account','إنشاء حساب')}</Link>}</div>}
