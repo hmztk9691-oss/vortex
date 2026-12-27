@@ -1,12 +1,18 @@
 import { getTranslations } from 'next-intl/server';
 import { AdminSidebar } from '@/components/admin/sidebar';
 import { Header } from '@/components/layout/header';
+import { requireAdmin } from '@/lib/auth/authorization';
 
 export default async function AdminLayout({
   children,
+  params,
 }: {
   children: React.ReactNode;
+  params: Promise<{ locale: string }>;
 }) {
+  const { locale } = await params;
+  await requireAdmin(locale);
+
   const t = await getTranslations('admin');
 
   return (
