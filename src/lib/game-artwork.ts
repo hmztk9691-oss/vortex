@@ -5,6 +5,11 @@ const steamAppIds: Record<string, string> = {
   'grand-theft-auto-v': '271590', 'pubg-battlegrounds': '578080', 'among-us': '945360',
   'apex-legends': '1172470', 'rocket-league': '252950', 'dota-2': '570', 'marvel-rivals': '2767030',
 };
+const staticArtwork: Record<string, string> = {
+  'fortnite': 'https://cdn1.epicgames.com/offer/fn/FNBR_37-00_C6S4_EGS_Launcher_KeyArt_FNLogo_Carousel_PDP_2560x1440_logo_2560x1440-04348f5d3d52391f572e8c1050ddc737',
+  'valorant': 'https://www.hindustantimes.com/ht-img/img/2025/09/18/original/Valorant_1758181427481_1758181427684.jpg',
+  'league-of-legends': 'https://s.yimg.com/ny/api/res/1.2/_ejQynA6qHMkHEfIKs13rA--/YXBwaWQ9aGlnaGxhbmRlcjt3PTI0MDA7aD0xMzUw/https%3A/s.yimg.com/os/creatr-uploaded-images/2022-12/da9f9030-772c-11ed-bfaf-dbbb847c8b31',
+};
 const googlePlayPackages: Record<string, string> = {
   'pubg-mobile': 'com.tencent.ig', 'free-fire': 'com.dts.freefireth',
   'mobile-legends': 'com.mobile.legends', 'call-of-duty-mobile': 'com.activision.callofduty.shooter',
@@ -37,7 +42,7 @@ export async function attachGameArtwork(items: GameSeed[]): Promise<GameSeed[]> 
       const image = await fetchGooglePlayArtwork(packageName);
       if (image) return [game.slug, image] as const;
     }
-    const appId = steamAppIds[game.slug];
+    const curatedImage = staticArtwork[game.slug];\n    if (curatedImage) return [game.slug, curatedImage] as const;\n    const appId = steamAppIds[game.slug];
     if (appId) return [game.slug, "https://cdn.cloudflare.steamstatic.com/steam/apps/" + appId + "/library_hero.jpg"] as const;
     return [game.slug, game.imageUrl || ''] as const;
   }));
