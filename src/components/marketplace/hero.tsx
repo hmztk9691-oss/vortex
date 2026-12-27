@@ -1,8 +1,9 @@
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { Search, ArrowRight, ShieldCheck, Zap, Gamepad2 } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 
 export async function Hero() {
+  const locale = await getLocale();
   const t = await getTranslations('home');
   const tc = await getTranslations('common');
 
@@ -71,7 +72,7 @@ export async function Hero() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg"
-                alt="Counter-Strike 2 game artwork"
+                alt={locale === 'ar' ? 'صورة لعبة كاونتر سترايك ٢' : 'Counter-Strike 2 game artwork'}
                 className="aspect-[16/8] w-full object-cover"
                 loading="eager"
                 decoding="async"
