@@ -38,7 +38,7 @@ export async function attachGameArtwork(items: GameSeed[]): Promise<GameSeed[]> 
       if (image) return [game.slug, image] as const;
     }
     const appId = steamAppIds[game.slug];
-    if (appId) return [game.slug, "https://cdn.cloudflare.steamstatic.com/steam/apps/" + appId + "/library_600x900.jpg"] as const;
+    if (appId) return [game.slug, "https://cdn.cloudflare.steamstatic.com/steam/apps/" + appId + "/library_hero.jpg"] as const;
     return [game.slug, game.imageUrl || ''] as const;
   }));
   const imageBySlug = new Map(lookups);

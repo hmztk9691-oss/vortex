@@ -18,7 +18,7 @@ export async function Header() {
             <Link href="/search" aria-label={tc('search')} className="vortex-topbar-action"><Search className="h-[18px] w-[18px]" /></Link>
             <Link href="/cart" aria-label={tc('cart')} className="vortex-topbar-action"><ShoppingCart className="h-[18px] w-[18px]" /></Link>
             <span className="mx-0.5 hidden h-6 w-px bg-white/10 sm:block" />
-            <LocaleSwitcher className="vortex-topbar-language" />
+            <LocaleSwitcher className="vortex-topbar-language [&>span]:hidden sm:[&>span]:inline" />
             <Link href="/login" aria-label={t('login')} className="vortex-topbar-action sm:w-auto sm:px-3">
               <UserRound className="h-[18px] w-[18px] sm:hidden" />
               <span className="hidden text-sm font-semibold sm:inline">{t('login')}</span>
