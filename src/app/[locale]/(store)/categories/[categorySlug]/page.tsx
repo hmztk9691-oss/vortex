@@ -60,7 +60,7 @@ export default async function CategoryListingsPage({ params }: { params: Promise
 
   return (
     <main className="min-h-[70vh]">
-      <section className="border-b border-white/[0.06] bg-grid-dots">
+      <section className="page-intro bg-grid-dots">
         <div className="mx-auto max-w-7xl px-4 py-9 sm:px-6 md:py-12 lg:px-8">
           <Link href="/categories" className="mb-7 inline-flex items-center gap-2 text-xs font-semibold text-vortex-muted hover:text-white"><ArrowLeft className="h-4 w-4 rtl:rotate-180"/>{ar ? 'كل التصنيفات' : 'All categories'}</Link>
           <p className="tech-label text-vortex-red">VORTEX / {ar ? 'نتائج التصنيف' : 'CATEGORY RESULTS'}</p>
