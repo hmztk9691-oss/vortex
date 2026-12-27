@@ -5,6 +5,7 @@ import { games, type GameSeed } from '@/lib/mock-data';
 import { GameCard } from '@/components/marketplace/game-card';
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/supabase/config';
+import { getAuthorizationContext } from '@/lib/auth/authorization';
 import {
   Search, ShieldCheck, Zap, Users, ArrowUpRight, LockKeyhole,
   Package, Clock3, ClipboardList, UserRound, Settings, Heart, Bell, MapPin
@@ -251,6 +252,19 @@ export async function StoreSectionPage({locale,segments,searchQuery = ''}:Props)
   const isCheckout = key === 'checkout';
   const isCheckoutResult = key === 'checkout-success' || key === 'checkout-cancel';
   const isBuyerArea = ['dashboard','profile','orders','wishlist','settings','notifications','addresses'].includes(key);
+  const buyerAuth = isBuyerArea ? await getAuthorizationContext() : null;
+  let accountEmail: string | null = null;
+  let accountDataFailed = false;
+  if (buyerAuth && key === 'profile') {
+    try {
+      const supabase = await createClient();
+      const { data, error } = await supabase.auth.getUser();
+      if (error) accountDataFailed = true;
+      else accountEmail = data.user?.email ?? null;
+    } catch {
+      accountDataFailed = true;
+    }
+  }
   const isSellerArea = key === 'seller';
   const sellerSection = isSellerArea && sellerTabs.includes(sub) ? sub : 'dashboard';
   const isDetail = ['games','products','product','sellers','categories','community'].includes(key) && Boolean(sub);
@@ -336,7 +350,38 @@ export async function StoreSectionPage({locale,segments,searchQuery = ''}:Props)
         </div>
       </section>}
 
-      {isBuyerArea && <><section><SectionHeading eyebrow={tr('ACCOUNT','الحساب')} title={tr('Account workspace','مساحة حسابك')} description={tr('Your account pages are ready for authenticated profile, order and preference data.','صفحات حسابك جاهزة لعرض بيانات الملف الشخصي والطلبات والتفضيلات بعد تفعيل تسجيل الدخول.')}/><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{tiles.map(tile=>{const Icon=tile.icon;return <Link key={tile.href} href={tile.href} className="vortex-card p-5"><Icon className="h-5 w-5 text-vortex-yellow"/><h2 className="mt-4 font-semibold text-white">{tile.title}</h2><p className="mt-2 text-sm leading-6 text-vortex-muted">{tile.description}</p><ArrowUpRight className="mt-5 h-4 w-4 text-vortex-red"/></Link>})}</div></section>{key==='orders'?<EmptyPanel title={tr('No orders to show','لا توجد طلبات للعرض')} description={tr('Your purchases and their status timelines will appear here after authenticated order data is connected.','ستظهر مشترياتك ومراحل تنفيذها هنا بعد ربط بيانات الطلبات الآمنة.')}/>:key==='wishlist'?<EmptyPanel title={tr('No saved listings','لا توجد عروض محفوظة')} description={tr('Saved products will appear here when the wishlist feature is connected.','ستظهر المنتجات المحفوظة هنا بعد تفعيل قائمة المحفوظات.')}/>:null}</>}
+      {isBuyerArea && (
+        <section className="space-y-6">
+          {!buyerAuth ? (
+            <div className="vortex-card mx-auto max-w-2xl p-7 text-center">
+              <LockKeyhole className="mx-auto h-8 w-8 text-vortex-red" />
+              <h2 className="mt-4 text-lg font-bold text-white">{tr('Sign in to access your account', 'سجّل الدخول للوصول إلى حسابك')}</h2>
+              <p className="mt-2 text-sm leading-6 text-vortex-muted">{tr('Private account information is shown only after a verified session is available.', 'لا تظهر بيانات الحساب الخاصة إلا بعد التحقق من جلسة تسجيل الدخول.')}</p>
+              <Link href="/login" className="vortex-button-primary mt-5 inline-flex h-11 items-center justify-center px-5 text-sm">{tr('Sign in', 'تسجيل الدخول')}</Link>
+            </div>
+          ) : (
+            <>
+              <section>
+                <SectionHeading eyebrow={tr('ACCOUNT','الحساب')} title={tr('Account workspace','مساحة حسابك')} description={tr('Use these shortcuts to move between your private account areas.','استخدم الاختصارات للتنقل بين أقسام حسابك الخاصة.')}/>
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {tiles.filter((tile) => tile.href !== '/orders').map((tile) => {const Icon=tile.icon;return <Link key={tile.href} href={tile.href} className="vortex-card group p-5 transition-colors hover:border-vortex-red/40"><Icon className="h-5 w-5 text-vortex-red"/><h2 className="mt-4 font-semibold text-white group-hover:text-vortex-red">{tile.title}</h2><p className="mt-2 text-sm leading-6 text-vortex-muted">{tile.description}</p><ArrowUpRight className="mt-5 h-4 w-4 text-vortex-red"/></Link>;})}
+                </div>
+              </section>
+              {key === 'profile' && (
+                <section className="vortex-card max-w-2xl p-6">
+                  <h2 className="text-base font-bold text-white">{tr('Verified account details','بيانات الحساب الموثقة')}</h2>
+                  {accountDataFailed ? <p role="alert" className="mt-3 text-sm text-vortex-muted">{tr('Account details could not be loaded.','تعذر تحميل بيانات الحساب.')}</p> : <><p className="mt-4 text-xs text-vortex-muted">{tr('Sign-in email','بريد تسجيل الدخول')}</p><p className="mt-2 break-all text-sm font-medium text-white">{accountEmail ?? tr('No email is available for this session.','لا يوجد بريد متاح لهذه الجلسة.')}</p></>}
+                  <p className="mt-5 rounded-lg border border-white/10 p-3 text-xs leading-5 text-vortex-muted">{tr('Profile editing is not enabled yet. No changes are being simulated or saved.', 'تعديل الملف الشخصي غير متاح حالياً. لا يتم محاكاة أي تغييرات أو حفظها.')}</p>
+                </section>
+              )}
+              {key === 'wishlist' && <EmptyPanel title={tr('Saved items are not enabled yet','ميزة العناصر المحفوظة غير مفعّلة بعد')} description={tr('The current database has no wishlist storage, so this page will not claim that items have been saved.', 'قاعدة البيانات الحالية لا تحتوي على تخزين لقائمة المحفوظات، لذلك لن ندّعي حفظ أي عناصر.')}/>}
+              {key === 'settings' && <EmptyPanel title={tr('Account preferences are not connected','تفضيلات الحساب غير متصلة')} description={tr('No preference controls are shown until they can be securely saved and loaded for your account.', 'لن نعرض أدوات تفضيلات قبل إمكانية حفظها وتحميلها بأمان لحسابك.')}/>}
+              {key === 'notifications' && <EmptyPanel title={tr('Notifications are not connected yet','الإشعارات غير متصلة بعد')} description={tr('Order and account notifications will appear after the notification service is implemented.', 'ستظهر إشعارات الطلبات والحساب بعد تنفيذ خدمة الإشعارات.')}/>}
+              {key === 'addresses' && <EmptyPanel title={tr('Addresses are not required for current digital listings','العناوين غير مطلوبة للعروض الرقمية الحالية')} description={tr('The marketplace currently focuses on digital goods and services. No address records are collected here.', 'يركز السوق حالياً على المنتجات والخدمات الرقمية، ولا يتم جمع عناوين في هذا القسم.')}/>}
+            </>
+          )}
+        </section>
+      )}
 
       {isSellerArea && <><nav aria-label={tr('Seller sections','أقسام البائع')} className="flex gap-2 overflow-x-auto pb-2">{sellerTabs.map(tab=><Link key={tab} href={`/seller/${tab}`} className={`shrink-0 rounded-lg border px-3 py-2 text-xs ${sellerSection===tab?'border-vortex-red/50 bg-vortex-red/10 text-white':'border-white/10 text-vortex-muted'}`}>{sellerTabLabels[lang][tab as keyof typeof sellerTabLabels.en]}</Link>)}</nav><section><SectionHeading eyebrow={tr('SELLER CENTER','مركز البائع')+' / '+sellerTabLabels[lang][sellerSection as keyof typeof sellerTabLabels.en]} title={title} description={description}/><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"><Metric label={tr('Gross sales','إجمالي المبيعات')} help={tr('Connected to verified order items','مرتبط بعناصر الطلبات المعتمدة')}/><Metric label={tr('Platform commission','عمولة المنصة')} help={tr('Snapshotted per order item','تُحفظ لكل عنصر عند إنشاء الطلب')}/><Metric label={tr('Paid to you','ما تم دفعه لك')} help={tr('Recorded manual payouts','التحويلات اليدوية المسجلة')}/><Metric label={tr('Outstanding payable','المستحقات المتبقية')} help={tr('Reconciled amount not yet paid','المبلغ المطابق الذي لم يُدفع بعد')}/></div></section>
         {sellerSection==='earnings' && <section className="vortex-card p-5"><SectionHeading eyebrow={tr('EARNINGS BREAKDOWN','تفاصيل الأرباح')} title={tr('How your payable is calculated','طريقة حساب مستحقاتك')} description={tr('Every completed and financially reconciled order item contributes to your seller statement.','يساهم كل عنصر طلب مكتمل وتمت مطابقته مالياً في كشف مستحقاتك.')}/><div className="grid gap-3 sm:grid-cols-3">{[[tr('Gross item value','إجمالي قيمة المنتجات')],[tr('Less platform commission','يُخصم منها عمولة المنصة')],[tr('Net seller payable','صافي مستحقات البائع')]].map(([label])=><div key={label} className="rounded-lg border border-white/10 p-4"><p className="text-xs text-vortex-muted">{label}</p><p className="mt-3 text-lg font-bold text-white">—</p></div>)}</div></section>}
