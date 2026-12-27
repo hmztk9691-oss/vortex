@@ -38,8 +38,10 @@ export default async function MarketplacePage({ params }: { params: Promise<{ lo
     const supabase = await createClient();
     const { data, error } = await supabase
       .from('listings')
-      .select('id, title, description, price_minor, currency, listing_type, games!inner(name, slug), categories!inner(name, slug)')
+      .select('id, title, description, price_minor, currency, listing_type, games!inner(name, slug, is_active), categories!inner(name, slug, is_active)')
       .eq('status', 'ACTIVE')
+      .eq('games.is_active', true)
+      .eq('categories.is_active', true)
       .order('created_at', { ascending: false })
       .limit(48);
     if (error) {
