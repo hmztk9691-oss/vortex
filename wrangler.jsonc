@@ -40,5 +40,9 @@
       "localConnectionString": "postgresql://build:build@127.0.0.1:5432/vortex"
     }
   ],
-  "previews": {}
+  "previews": {
+    "vars": {
+      "APP_ORIGIN": "https://fix-phase-01-stabilization-vortex.hmztk9691.workers.dev"
+    }
+  }
 }
