@@ -1,39 +1,33 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { z } from 'zod';
-import { rejectCrossOriginRequest, authUnavailableResponse } from '@/lib/auth/request-security';
+import {
+  authUnavailableResponse,
+  rateLimitResponse,
+  readJsonBody,
+  rejectCrossOriginRequest,
+} from '@/lib/auth/request-security';
+import { checkRateLimit } from '@/lib/auth/rate-limit';
 import { isSupabaseConfigured } from '@/lib/supabase/config';
 import { createClient } from '@/lib/supabase/server';
 
 const signInSchema = z.object({
   email: z.string().trim().email().max(254),
   password: z.string().min(1).max(128),
-});
+}).strict();
 
 export async function POST(request: NextRequest) {
   const originError = rejectCrossOriginRequest(request);
   if (originError) return originError;
 
+  const rate = await checkRateLimit(request, 'auth');
+  if (!rate.allowed) return rateLimitResponse(rate.reason);
+
   if (!isSupabaseConfigured()) return authUnavailableResponse();
 
-  const contentType = request.headers.get('content-type') ?? '';
-  if (!contentType.toLowerCase().includes('application/json')) {
-    return NextResponse.json(
-      { error: 'Content-Type must be application/json.' },
-      { status: 415, headers: { 'Cache-Control': 'no-store' } },
-    );
-  }
+  const body = await readJsonBody(request);
+  if (!body.ok) return body.response;
 
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json(
-      { error: 'Invalid request body.' },
-      { status: 400, headers: { 'Cache-Control': 'no-store' } },
-    );
-  }
-
-  const parsed = signInSchema.safeParse(body);
+  const parsed = signInSchema.safeParse(body.data);
   if (!parsed.success) {
     return NextResponse.json(
       { error: 'Enter a valid email and password.' },
@@ -56,7 +50,10 @@ export async function POST(request: NextRequest) {
       { user: { id: data.user.id, email: data.user.email ?? null } },
       { headers: { 'Cache-Control': 'no-store' } },
     );
-  } catch {
+  } catch (error) {
+    console.error('[auth.sign-in] request failed', {
+      name: error instanceof Error ? error.name : 'UnknownError',
+    });
     return NextResponse.json(
       { error: 'Unable to sign in right now.' },
       { status: 503, headers: { 'Cache-Control': 'no-store' } },
