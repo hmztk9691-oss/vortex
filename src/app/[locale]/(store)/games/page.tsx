@@ -9,7 +9,8 @@ import { isSupabaseConfigured } from '@/lib/supabase/config';
 export default async function GamesDirectoryPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const ar = locale === 'ar';
-  let directory: GameSeed[] = games;
+  let directory: GameSeed[] = isSupabaseConfigured() ? [] : games;
+  let failed = false;
 
   if (isSupabaseConfigured()) {
     try {
@@ -19,16 +20,18 @@ export default async function GamesDirectoryPage({ params }: { params: Promise<{
         .select('id, slug, name')
         .eq('is_active', true)
         .order('name', { ascending: true });
-      if (!error && data?.length) {
+      if (!error && data) {
         const imageBySlug = new Map(games.map((game) => [game.slug, game.imageUrl]));
         directory = data.map((game) => ({
           ...game,
           imageUrl: imageBySlug.get(game.slug) ?? '',
         }));
       } else if (error) {
+        failed = true;
         console.error('[games.directory] query failed', { code: error.code });
       }
     } catch (error) {
+      failed = true;
       console.error('[games.directory] request failed', {
         name: error instanceof Error ? error.name : 'UnknownError',
       });
@@ -88,11 +91,23 @@ export default async function GamesDirectoryPage({ params }: { params: Promise<{
             {ar ? 'العودة للسوق' : 'Back to marketplace'}
           </Link>
         </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
-          {gamesWithArtwork.map((game) => (
-            <GameCard key={game.id} game={game} label={ar ? 'استكشف اللعبة' : 'Explore game'} />
-          ))}
-        </div>
+        {failed ? (
+          <div role="alert" className="vortex-card p-7 text-center text-sm leading-6 text-vortex-muted">
+            {ar ? 'تعذر تحميل دليل الألعاب من قاعدة البيانات. حاول مرة أخرى لاحقاً.' : 'The game directory could not be loaded from the database. Please try again later.'}
+          </div>
+        ) : gamesWithArtwork.length === 0 ? (
+          <div className="vortex-card p-9 text-center">
+            <Gamepad2 className="mx-auto h-8 w-8 text-vortex-red" />
+            <h2 className="mt-4 text-base font-bold text-white">{ar ? 'لا توجد ألعاب نشطة حالياً' : 'No active games yet'}</h2>
+            <p className="mt-2 text-sm leading-6 text-vortex-muted">{ar ? 'ستظهر الألعاب هنا بعد تفعيلها في لوحة الإدارة.' : 'Games will appear here when they are activated in the admin workspace.'}</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+            {gamesWithArtwork.map((game) => (
+              <GameCard key={game.id} game={game} label={ar ? 'استكشف اللعبة' : 'Explore game'} />
+            ))}
+          </div>
+        )}
       </section>
     </main>
   );
