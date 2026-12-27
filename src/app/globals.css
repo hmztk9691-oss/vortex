@@ -150,9 +150,9 @@ body {
 
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(12px);
+  transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
@@ -234,9 +234,11 @@ html { scroll-behavior: auto; }
   background: rgba(255, 255, 255, 0.025);
   transition: border-color 180ms ease, background-color 180ms ease;
 }
-.vortex-card:hover {
-  border-color: rgba(255, 212, 0, 0.28);
-  background: rgba(255, 255, 255, 0.04);
+@media (hover: hover) and (pointer: fine) {
+  .vortex-card:hover {
+    border-color: rgba(255, 212, 0, 0.28);
+    background: rgba(255, 255, 255, 0.04);
+  }
 }
 .vortex-button-primary {
   display: inline-flex;
@@ -255,6 +257,8 @@ html { scroll-behavior: auto; }
 }
 .vortex-button-primary:hover { background: #FFE04A; border-color: #FFE04A; }
 .vortex-button-primary:disabled { cursor: not-allowed; opacity: 0.48; }
+.vortex-button-primary:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.vortex-card:focus-visible { outline: 2px solid var(--vortex-yellow); outline-offset: 3px; }
 .vortex-section-title { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.025em; }
 @media (prefers-reduced-motion: reduce) {
   .vortex-card, .vortex-button-primary { transition: none; }
