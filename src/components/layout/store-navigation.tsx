@@ -3,8 +3,7 @@
 import { useLocale } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
 import {
-  Home, Store, Gamepad2, Grid2X2, BadgePercent, Users,
-  ShoppingBag, Heart, LayoutDashboard, Headset, UserRound
+  Home, Store, Gamepad2, ShoppingBag, Heart, LayoutDashboard, Headset, UserRound
 } from 'lucide-react';
 
 const groups = [
@@ -14,15 +13,12 @@ const groups = [
       { href: '/', en: 'Home', ar: 'الرئيسية', icon: Home },
       { href: '/marketplace', en: 'Marketplace', ar: 'السوق', icon: Store },
       { href: '/games', en: 'Games', ar: 'الألعاب', icon: Gamepad2 },
-      { href: '/categories', en: 'Categories', ar: 'التصنيفات', icon: Grid2X2 },
-      { href: '/offers', en: 'Offers', ar: 'العروض', icon: BadgePercent },
-      { href: '/community', en: 'Community', ar: 'المجتمع', icon: Users },
     ],
   },
   {
-    en: 'YOUR SPACE', ar: 'حسابك',
+    en: 'YOUR ACCOUNT', ar: 'حسابك',
     items: [
-      { href: '/dashboard', en: 'Dashboard', ar: 'لوحة التحكم', icon: LayoutDashboard },
+      { href: '/dashboard', en: 'Overview', ar: 'نظرة عامة', icon: LayoutDashboard },
       { href: '/orders', en: 'My orders', ar: 'طلباتي', icon: ShoppingBag },
       { href: '/wishlist', en: 'Saved items', ar: 'المحفوظات', icon: Heart },
       { href: '/profile', en: 'Profile', ar: 'الملف الشخصي', icon: UserRound },
@@ -32,11 +28,7 @@ const groups = [
   {
     en: 'SELLER CENTER', ar: 'مركز البائع',
     items: [
-      { href: '/seller/dashboard', en: 'Seller dashboard', ar: 'لوحة البائع', icon: Store },
-      { href: '/seller/products', en: 'My listings', ar: 'منتجاتي', icon: Grid2X2 },
-      { href: '/seller/orders', en: 'Seller orders', ar: 'طلبات البيع', icon: ShoppingBag },
-      { href: '/seller/earnings', en: 'Earnings', ar: 'الأرباح', icon: BadgePercent },
-      { href: '/seller/payouts', en: 'Payouts', ar: 'المستحقات', icon: UserRound },
+      { href: '/seller/dashboard', en: 'Open seller center', ar: 'فتح مركز البائع', icon: Store },
     ],
   },
 ];
