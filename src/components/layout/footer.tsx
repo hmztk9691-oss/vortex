@@ -14,7 +14,7 @@ export async function Footer() {
           <div className="col-span-2 md:col-span-4">
             <Link href="/" className="inline-flex items-center gap-2 mb-4">
               <span className="h-6 w-1.5 bg-vortex-red" />
-              <span className="font-display text-xl font-black tracking-wider text-white">
+              <span className="brand-wordmark text-xl text-white">
                 VORTEX
               </span>
             </Link>
