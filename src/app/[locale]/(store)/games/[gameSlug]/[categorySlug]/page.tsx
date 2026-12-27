@@ -28,7 +28,17 @@ export default async function GameCategoryPage({
 }) {
   const { locale, gameSlug, categorySlug } = await params;
   const ar = locale === 'ar';
-  if (!isSupabaseConfigured()) notFound();
+  if (!isSupabaseConfigured()) {
+    return (
+      <main className="mx-auto flex min-h-[60vh] max-w-3xl items-center px-4 py-16">
+        <section role="alert" className="vortex-card w-full p-8 text-center">
+          <h1 className="text-xl font-bold text-white">{ar ? 'السوق غير متاح حالياً' : 'Marketplace unavailable'}</h1>
+          <p className="mt-3 text-sm leading-6 text-vortex-muted">{ar ? 'قاعدة بيانات الألعاب غير متصلة حالياً.' : 'The game catalogue database is not connected.'}</p>
+          <Link href="/games" className="vortex-button-primary mt-6 inline-flex h-11 items-center justify-center px-5 text-sm">{ar ? 'العودة للألعاب' : 'Back to games'}</Link>
+        </section>
+      </main>
+    );
+  }
 
   const supabase = await createClient();
   const { data: game, error: gameError } = await supabase
