@@ -102,6 +102,6 @@ export async function attachGameArtwork(items: GameSeed[]): Promise<GameSeed[]> 
   return items.map((game) => {
     const lookupTitle = titleAliases[game.slug] ?? game.name;
     const wikipediaImage = artwork.get(normalizeTitle(lookupTitle));
-    return { ...game, imageUrl: wikipediaImage ?? game.imageUrl };
+    return { ...game, imageUrl: wikipediaImage ?? '' };
   });
 }
