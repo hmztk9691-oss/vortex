@@ -63,7 +63,7 @@ export default async function BecomeSellerPage({
 
         <section id="seller-requirements" className="grid gap-8 lg:grid-cols-[1fr_0.85fr]">
           <div>
-            <p className="tech-label text-vortex-red">{ar ? 'قبل التقديم' : 'BEFORE YOU APPLY'}</p>
+            <p className="tech-label text-vortex-yellow">{ar ? 'قبل التقديم' : 'BEFORE YOU APPLY'}</p>
             <h2 className="mt-3 font-display text-2xl font-black text-white md:text-3xl">
               {ar ? 'جهّز أساسيات متجرك' : 'Get your store essentials ready'}
             </h2>
