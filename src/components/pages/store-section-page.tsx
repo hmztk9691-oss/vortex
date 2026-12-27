@@ -189,7 +189,7 @@ export async function StoreSectionPage({locale,segments,searchQuery = ''}:Props)
   const ar = lang === 'ar';
   const tr = (en:string, arabic:string) => ar ? arabic : en;
   const key = segments[0] ?? 'notFound';
-  if (!Object.prototype.hasOwnProperty.call(pageCopy.en, key)) notFound();
+  if (!Object.prototype.hasOwnProperty.call(pageCopy.en, key) || segments.length > 1) notFound();
   const data = pageCopy[lang][key as keyof typeof pageCopy.en];
   const sub = segments[1] ?? '';
   const isGames = key === 'games' && !sub;
