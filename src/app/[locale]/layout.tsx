@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, Cairo, Orbitron } from 'next/font/google';
+import { Inter, Alexandria, Orbitron } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -8,7 +8,7 @@ import { getDirection } from '@/i18n/config';
 import '../globals.css';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
-const cairo = Cairo({ subsets: ['arabic', 'latin'], variable: '--font-cairo', display: 'swap' });
+const arabic = Alexandria({ subsets: ['arabic', 'latin'], variable: '--font-arabic', display: 'swap' });
 const orbitron = Orbitron({ subsets: ['latin'], variable: '--font-orbitron', display: 'swap' });
 
 export function generateStaticParams() {
@@ -49,7 +49,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       dir={dir}
-      className={`${inter.variable} ${cairo.variable} ${orbitron.variable}`}
+      className={`${inter.variable} ${arabic.variable} ${orbitron.variable}`}
       suppressHydrationWarning
     >
       <body>
