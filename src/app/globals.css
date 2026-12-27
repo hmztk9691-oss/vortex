@@ -189,8 +189,7 @@ body {
    ============================================ */
 .glass {
   background: rgba(255, 255, 255, 0.025);
-  -webkit-backdrop-filter: blur(10px) saturate(140%);
-  backdrop-filter: blur(10px) saturate(140%);
+  /* Avoid backdrop filtering during scroll on mobile GPUs. */
   border: 1px solid rgba(255, 255, 255, 0.07);
   transition: background 0.25s ease, border-color 0.25s ease;
 }
@@ -200,13 +199,12 @@ body {
 }
 .glass-strong {
   background: rgba(255, 255, 255, 0.04);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  backdrop-filter: blur(16px) saturate(160%);
+  /* Keep strong surfaces lightweight on mobile GPUs. */
   border: 1px solid rgba(255, 255, 255, 0.09);
 }
 
 /* Scroll optimization */
-html { scroll-behavior: smooth; }
+html { scroll-behavior: auto; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -214,6 +212,8 @@ html { scroll-behavior: smooth; }
   .animate-float, .animate-fade-up { animation: none; }
 }
 
-/* GPU hint for cards that hover-transform (only when needed) */
-.card-hover { will-change: transform; }
-.card-hover:hover { will-change: transform, border-color; }
+/* Avoid persistent compositor layers on every card. */
+.card-hover { will-change: auto; }
+@media (hover: hover) and (pointer: fine) {
+  .card-hover:hover { transform: translateY(-2px); }
+}
