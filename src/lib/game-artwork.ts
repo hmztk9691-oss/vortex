@@ -5,7 +5,11 @@ type WikipediaPage = {
   thumbnail?: { source?: string };
 };
 type WikipediaResponse = {
-  query?: { pages?: WikipediaPage[] };
+  query?: {
+    pages?: WikipediaPage[];
+    normalized?: Array<{ from: string; to: string }>;
+    redirects?: Array<{ from: string; to: string }>;
+  };
   error?: { info?: string };
 };
 
@@ -97,11 +101,36 @@ async function fetchWikipediaBatch(titles: string[]): Promise<Map<string, string
     if (!response.ok) return new Map();
     const payload = await response.json() as WikipediaResponse;
     const result = new Map<string, string>();
+    const canonicalTitles = new Map<string, string>();
+
+    for (const item of [
+      ...(payload.query?.normalized ?? []),
+      ...(payload.query?.redirects ?? []),
+    ]) {
+      canonicalTitles.set(item.from, item.to);
+    }
+
     for (const page of payload.query?.pages ?? []) {
       if (page.title && page.thumbnail?.source) {
         result.set(normalizeTitle(page.title), page.thumbnail.source);
       }
     }
+
+    // MediaWiki may normalize a requested title and then redirect it to a
+    // differently named article. Keep the requested title mapped to the
+    // canonical page image so valid artwork is not lost on redirects.
+    for (const requestedTitle of titles) {
+      let canonicalTitle = requestedTitle;
+      for (let depth = 0; depth < 8; depth += 1) {
+        const nextTitle = canonicalTitles.get(canonicalTitle);
+        if (!nextTitle || nextTitle === canonicalTitle) break;
+        canonicalTitle = nextTitle;
+      }
+
+      const image = result.get(normalizeTitle(canonicalTitle));
+      if (image) result.set(normalizeTitle(requestedTitle), image);
+    }
+
     return result;
   } catch {
     return new Map();
