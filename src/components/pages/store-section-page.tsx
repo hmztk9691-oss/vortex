@@ -199,7 +199,7 @@ export async function StoreSectionPage({locale,segments,searchQuery = ''}:Props)
       const supabase = await createClient();
       let query = supabase
         .from('listings')
-        .select('id, title, description, price_minor, currency, listing_type, games(name, slug), categories(name, slug)')
+        .select('id, title, description, price_minor, currency, listing_type, games!inner(name, slug), categories!inner(name, slug)')
         .eq('status', 'ACTIVE')
         .order('created_at', { ascending: false })
         .limit(24);
@@ -264,7 +264,7 @@ export async function StoreSectionPage({locale,segments,searchQuery = ''}:Props)
         <section><SectionHeading eyebrow={tr('BROWSE MARKETPLACE','تصفح السوق')} title={tr('Explore categories','استكشف التصنيفات')} description={tr('Category cards are structural placeholders until real catalogue records are connected.','هذه التصنيفات جاهزة من ناحية التصميم، وستظهر المنتجات الفعلية بعد ربط قاعدة البيانات.')}/><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{categories[lang].map(([name,desc,slug],i)=><Link key={slug} href={`/categories/${slug}`} className="vortex-card group p-5"><span className="font-display text-sm font-bold text-vortex-yellow">0{i+1}</span><h2 className="mt-5 font-semibold text-white group-hover:text-vortex-yellow">{name}</h2><p className="mt-2 text-sm leading-6 text-vortex-muted">{desc}</p><p className="mt-5 tech-label text-vortex-muted">{tr('EXPLORE CATEGORY →','استكشف التصنيف ←')}</p></Link>)}</div></section>
         {publicListings.length > 0
           ? <section><SectionHeading eyebrow={tr('LIVE CATALOGUE','الكتالوج الفعلي')} title={tr('Published listings','المنتجات المنشورة')} description={tr('These offers are loaded directly from the VORTEX marketplace database.','يتم تحميل هذه العروض مباشرة من قاعدة بيانات سوق VORTEX.')}/><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{publicListings.map(listing => <ListingCard key={listing.id} listing={listing} lang={lang}/>)}</div></section>
-          : <EmptyPanel title={tr('No published listings yet','لا توجد منتجات منشورة حالياً')} description={tr('Approved sellers’ active listings will appear here automatically. No sample products or prices are shown.','ستظهر هنا تلقائياً المنتجات النشطة للبائعين المعتمدين. لن نعرض منتجات أو أسعاراً تجريبية.')}/>
+          : <EmptyPanel title={tr('No published listings yet','لا توجد منتجات منشورة حالياً')} description={tr('Approved sellers’ active listings will appear here automatically. No sample products or prices are shown.','ستظهر هنا تلقائياً المنتجات النشطة للبائعين المعتمدين. لن نعرض منتجات أو أسعاراً تجريبية.')}/>}
       </>}
 
       {isSearch && <section>
