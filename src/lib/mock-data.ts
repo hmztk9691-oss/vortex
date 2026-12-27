@@ -3,6 +3,7 @@ export type GameSeed = {
   slug: string;
   name: string;
   imageUrl: string;
+  imageFit?: 'cover' | 'contain';
 };
 
 // Curated storefront selection. Keep the wider catalog data intact for future admin activation.
