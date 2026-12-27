@@ -108,7 +108,7 @@ export default async function GamesDirectoryPage({ params }: { params: Promise<{
         ) : (
           <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
             {gamesWithArtwork.map((game) => (
-              <GameCard key={game.id} game={game} label={ar ? 'استكشف اللعبة' : 'Explore game'} />
+              <GameCard key={game.id} game={game} />
             ))}
           </div>
         )}

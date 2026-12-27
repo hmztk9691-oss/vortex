@@ -75,7 +75,7 @@ export async function PopularGames() {
         ) : (
           <div className="grid grid-cols-2 gap-3.5 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
             {gamesWithArtwork.map((game) => (
-              <GameCard key={game.id} game={game} label={t('exploreGame')} />
+              <GameCard key={game.id} game={game} />
             ))}
           </div>
         )}
