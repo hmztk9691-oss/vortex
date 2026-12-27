@@ -16,8 +16,12 @@ export function LocaleSwitcher({ className }: { className?: string }) {
   const otherLocale =
     routing.locales.find((l) => l !== locale) ?? routing.defaultLocale;
 
-  const languageLabel = otherLocale === 'en' ? 'الإنجليزية' : 'العربية';
-  const ariaLabel = otherLocale === 'en' ? 'التبديل إلى الإنجليزية' : 'Switch to Arabic';
+  const languageLabel = otherLocale === 'en'
+    ? (locale === 'ar' ? 'الإنجليزية' : 'English')
+    : (locale === 'ar' ? 'Arabic' : 'العربية');
+  const ariaLabel = otherLocale === 'en'
+    ? (locale === 'ar' ? 'التبديل إلى الإنجليزية' : 'Switch to English')
+    : (locale === 'ar' ? 'Switch to Arabic' : 'التبديل إلى العربية');
 
   const onSwitch = () => {
     router.replace(
@@ -38,7 +42,7 @@ export function LocaleSwitcher({ className }: { className?: string }) {
       )}
     >
       <Languages className="h-4 w-4" />
-      <span className="text-xs font-semibold uppercase tracking-wide">
+      <span className="text-xs font-semibold">
         {languageLabel}
       </span>
     </button>
