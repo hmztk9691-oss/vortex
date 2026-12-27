@@ -44,6 +44,7 @@ This document records the verified foundation state before feature development.
 - `/[locale]`: marketplace landing page (mock data).
 - `/[locale]/admin/overview`: admin dashboard (mock data); now protected by a verified Supabase JWT and a server-controlled `app_metadata.role=admin` claim.
 - `/api/health`: lightweight runtime health response; does not query the database.
+- `POST /api/auth/sign-in` and `POST /api/auth/sign-out`: same-origin, no-store session endpoints; unavailable until Supabase Auth is configured.
 
 The admin dashboard fails closed when Supabase Auth is not configured, the JWT cannot be verified, or the verified role is not `admin`. The role is read only from `app_metadata`; user-editable `user_metadata` is never used for authorization. The dashboard data itself remains mock data.
 
@@ -52,7 +53,7 @@ The admin dashboard fails closed when Supabase Auth is not configured, the JWT c
 - Added request-scoped Supabase SSR client helpers for browser and server use.
 - Added root proxy session refresh using `auth.getClaims()`, preserving Next.js 16 `proxy.ts` and next-intl routing.
 - Supabase Auth remains disabled until `NEXT_PUBLIC_SUPABASE_URL` and a publishable (or legacy anon) key are configured.
-- No signup/login UI or user profile provisioning has been added yet.
+- Sign-in/sign-out API handlers are present; no signup/login UI or user profile provisioning has been added yet.
 - No Auth users, profile rows, database policies, or hosted schema have been changed.
 - See `docs/AUTH-SECURITY.md` for the role and identity model required before enabling account flows.
 
