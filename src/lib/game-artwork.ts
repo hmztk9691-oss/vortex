@@ -42,7 +42,8 @@ export async function attachGameArtwork(items: GameSeed[]): Promise<GameSeed[]> 
       const image = await fetchGooglePlayArtwork(packageName);
       if (image) return [game.slug, image] as const;
     }
-    const curatedImage = staticArtwork[game.slug];\n    if (curatedImage) return [game.slug, curatedImage] as const;\n    const appId = steamAppIds[game.slug];
+    const curatedImage = staticArtwork[game.slug];
+    if (curatedImage) return [game.slug, curatedImage] as const;\n    const appId = steamAppIds[game.slug];
     if (appId) return [game.slug, "https://cdn.cloudflare.steamstatic.com/steam/apps/" + appId + "/library_hero.jpg"] as const;
     return [game.slug, game.imageUrl || ''] as const;
   }));
