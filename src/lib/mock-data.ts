@@ -5,6 +5,40 @@ export type GameSeed = {
   imageUrl: string;
 };
 
+// Curated storefront selection. Keep the wider catalog data intact for future admin activation.
+export const popularGameSlugs = [
+  'pubg-mobile',
+  'free-fire',
+  'mobile-legends',
+  'call-of-duty-mobile',
+  'roblox',
+  'fortnite',
+  'minecraft',
+  'ea-sports-fc-mobile',
+  'efootball',
+  'clash-of-clans',
+  'clash-royale',
+  'brawl-stars',
+  'stumble-guys',
+  '8-ball-pool',
+  'valorant',
+  'league-of-legends',
+  'counter-strike-2',
+  'grand-theft-auto-v',
+  'pubg-battlegrounds',
+  'genshin-impact',
+  'delta-force',
+  'arena-breakout',
+  'honor-of-kings',
+  'pokemon-go',
+  'subway-surfers',
+  'among-us',
+  'apex-legends',
+  'rocket-league',
+  'dota-2',
+  'marvel-rivals',
+] as const;
+
 export const games: GameSeed[] = [
   { id: 'pubg-mobile', slug: 'pubg-mobile', name: 'PUBG Mobile', imageUrl: '' },
   { id: 'free-fire', slug: 'free-fire', name: 'Garena Free Fire', imageUrl: '' },
