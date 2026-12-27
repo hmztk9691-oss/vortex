@@ -13,7 +13,7 @@ export async function Header() {
         <div className="flex h-16 items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-2 shrink-0">
             <span className="h-6 w-1.5 bg-vortex-red" />
-            <span className="font-display text-xl font-black tracking-wider text-white">
+            <span className="brand-wordmark text-xl text-white">
               VORTEX
             </span>
           </Link>
@@ -42,7 +42,7 @@ export async function Header() {
             </Link>
             <Link
               href="/register"
-              className="inline-flex h-9 items-center rounded-lg bg-vortex-red px-4 text-sm font-bold text-white transition-colors hover:bg-vortex-red-hover"
+              className="inline-flex h-9 items-center vortex-button-primary"
             >
               {t('register')}
             </Link>
