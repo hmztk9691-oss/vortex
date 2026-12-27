@@ -28,7 +28,7 @@ export async function Header() {
             </Link>
             <Link
               href="/cart"
-              aria-label="Cart"
+              aria-label={tc('cart')}
               className="inline-flex h-9 w-9 items-center justify-center text-vortex-muted transition-colors hover:text-white"
             >
               <ShoppingCart className="h-4 w-4" />
