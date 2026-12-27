@@ -7,7 +7,7 @@ VORTEX is a Next.js 16 App Router application deployed to Cloudflare Workers, wi
 ## Implemented
 
 - Supabase Auth uses bcrypt to hash passwords, verifies credentials, signs JWTs, and rotates refresh tokens. Application code never stores passwords.
-- Server sessions use HttpOnly cookies, Secure in production, SameSite=Lax, Path=/, and a bounded cookie lifetime.
+- Server sessions use HttpOnly cookies, Secure in production, SameSite=Lax, Path=/, and a bounded cookie lifetime. Browser-side Supabase Auth is deliberately disabled; client components must call same-origin API routes.
 - The Next.js 16 root proxy refreshes sessions using verified `auth.getClaims()`.
 - Admin authorization reads only server-controlled `app_metadata.role`, never editable `user_metadata`.
 - Auth POST handlers enforce an exact configured origin, strict Zod schemas, bounded JSON bodies, and Cloudflare rate-limit bindings.
