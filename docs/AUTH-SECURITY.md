@@ -35,12 +35,12 @@ The current `public.users` table uses a text/CUID primary key and is not yet map
 
 ## Not yet implemented
 
-- Signup and sign-in screens or handlers.
+- Signup screens and signup endpoint.
 - Email confirmation, password reset, and account recovery.
 - User profile provisioning and Auth UUID mapping.
 - Seller application and approval workflow.
 - Buyer/seller ownership-aware RLS policies.
-- Rate limiting / CAPTCHA policy for public signup.
+- Application-level rate limiting / CAPTCHA policy for public signup. Supabase Auth's provider-side limits remain an additional layer.
 - Admin audit log and MFA requirement for privileged operations.
 
 ## Verification checklist before enabling real accounts
@@ -55,6 +55,13 @@ The current `public.users` table uses a text/CUID primary key and is not yet map
 8. Add abuse protection and email delivery configuration before public signup.
 9. Keep service-role credentials server-only and out of logs, browser bundles, and Git.
 10. Run database advisors and CI before any production rollout.
+
+## Session endpoints
+
+- `POST /api/auth/sign-in` validates a same-origin JSON request and signs in with email/password.
+- `POST /api/auth/sign-out` signs out only the current session.
+- Both endpoints return generic errors, disable response caching, and require Supabase Auth configuration.
+- No public signup endpoint is exposed until profile provisioning and abuse protection are designed.
 
 ## Safety status
 
