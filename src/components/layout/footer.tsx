@@ -1,10 +1,11 @@
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { footerNav } from '@/config/nav';
 import { siteConfig } from '@/config/site';
 
 export async function Footer() {
   const t = await getTranslations('footer');
+  const locale = await getLocale();
   const year = new Date().getFullYear();
 
   return (
@@ -71,7 +72,7 @@ export async function Footer() {
             {t('copyright', { year })}
           </p>
           <div className="flex items-center gap-3 text-xs text-vortex-muted">
-            <span>{siteConfig.currency.code}</span>
+            <span>{locale === 'ar' ? 'جنيه مصري' : siteConfig.currency.code}</span>
             <span className="h-3 w-px bg-white/10" />
             <span className="tech-label">v0.1</span>
           </div>
