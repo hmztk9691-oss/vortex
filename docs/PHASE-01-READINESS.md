@@ -27,7 +27,8 @@ This document records the foundation state before feature development begins.
 - Supabase project: `vortex` (PostgreSQL 17).
 - The `public.users` table is empty.
 - RLS is enabled and currently has no policies; access is intentionally fail-closed.
-- `anon` and `authenticated` have no direct table privileges on `public.users`.
+- `anon` and `authenticated` have no direct table privileges on `public.users` and no `USAGE` on the `public` schema; the `PUBLIC` role also has no `USAGE` on `public`.
+- `service_role` and the dedicated `vortex_runtime` role retain explicit schema usage.
 - Default privileges for objects created by `postgres` in `public` are hardened.
 - Supabase-managed defaults for `supabase_admin` could not be changed with the available database permissions. Application schema migrations must continue to run as `postgres`, followed by an access review.
 - A dedicated `vortex_runtime` role exists with `NOLOGIN`, `NOINHERIT`, and `NOBYPASSRLS`. It has no table privileges. Do not grant it `BYPASSRLS` or use the Supabase `service_role` key for application database access.
