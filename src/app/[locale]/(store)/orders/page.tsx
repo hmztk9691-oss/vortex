@@ -47,6 +47,7 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
     const { data, error } = await supabase
       .from('orders')
       .select('id, listing_id, quantity, unit_price_minor, total_price_minor, currency, status, created_at, updated_at')
+      .eq('buyer_id', auth.userId)
       .order('created_at', { ascending: false })
       .limit(50);
     if (error) {
