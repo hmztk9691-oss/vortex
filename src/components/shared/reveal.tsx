@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { cn } from '@/lib/utils';
 
 interface RevealProps {
@@ -10,25 +10,28 @@ interface RevealProps {
 }
 
 export function Reveal({ children, delay = 0, className }: RevealProps) {
-  const [visible, setVisible] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+
+    // Reduced-motion users and older browsers should never receive hidden content.
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
-      setVisible(true);
+      el.classList.add('is-visible');
       return;
     }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setVisible(true);
+          el.classList.add('is-visible');
           observer.disconnect();
         }
       },
       { threshold: 0.01, rootMargin: '0px 0px -24px 0px' }
     );
+
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
@@ -36,7 +39,7 @@ export function Reveal({ children, delay = 0, className }: RevealProps) {
   return (
     <div
       ref={ref}
-      className={cn('reveal', visible && 'is-visible', className)}
+      className={cn('reveal', className)}
       style={{ transitionDelay: `${delay}ms` }}
     >
       {children}
