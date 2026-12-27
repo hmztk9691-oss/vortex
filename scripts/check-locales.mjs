@@ -18,7 +18,7 @@ function flatten(value, prefix = '', output = {}) {
 }
 
 function placeholders(value) {
-  return [...value.matchAll(/\\{([a-zA-Z_][\\w]*)(?:\\s*,|\\s*\\})/g)]
+  return [...value.matchAll(/\{([a-zA-Z_][\w]*)(?:\s*,|\s*\})/g)]
     .map((match) => match[1])
     .sort();
 }
