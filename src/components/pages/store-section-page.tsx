@@ -1,3 +1,4 @@
+import { StorePageExperience } from '@/components/pages/store-page-experience';
 import { Link } from '@/i18n/navigation';
 import { games } from '@/lib/mock-data';
 import { GameCard } from '@/components/marketplace/game-card';
@@ -169,6 +170,10 @@ export function StoreSectionPage({locale,segments,searchQuery = ''}:Props) {
     : detailCategory?.[1] ?? data[1];
   const tiles = buyerTiles[lang];
   const pageEyebrow = tr('VORTEX / MARKETPLACE','VORTEX / السوق');
+  const dedicatedPages = ['marketplace','categories','offers','community','about','contact','help','terms','privacy'];
+  if (dedicatedPages.includes(key) || (key === 'games' && Boolean(sub))) {
+    return <StorePageExperience locale={locale} segments={segments} />;
+  }
 
   return <div className="min-h-[70vh]">
     <section className="border-b border-white/[0.06] bg-grid-dots">
