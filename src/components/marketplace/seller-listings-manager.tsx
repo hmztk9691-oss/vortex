@@ -23,9 +23,10 @@ type Props = {
   games: GameOption[];
   categories: CategoryOption[];
   listings: SellerListing[];
+  listingsUnavailable: boolean;
 };
 
-export function SellerListingsManager({ locale, games, categories, listings }: Props) {
+export function SellerListingsManager({ locale, games, categories, listings, listingsUnavailable }: Props) {
   const ar = locale === 'ar';
   const router = useRouter();
   const [gameId, setGameId] = useState(games[0]?.id ?? '');
@@ -184,7 +185,9 @@ export function SellerListingsManager({ locale, games, categories, listings }: P
           </div>
           <span className="rounded-full border border-white/10 px-3 py-1 text-xs text-vortex-muted">{listings.length}</span>
         </div>
-        {listings.length === 0 ? (
+        {listingsUnavailable ? (
+          <div role="alert" className="vortex-card px-5 py-9 text-center text-sm leading-6 text-vortex-muted">{ar ? 'تعذر تحميل عروضك الحالية. لم نعرضها كأنها غير موجودة.' : 'Your existing listings could not be loaded. They are not being presented as if none exist.'}</div>
+        ) : listings.length === 0 ? (
           <div className="vortex-card px-5 py-9 text-center text-sm text-vortex-muted">{ar ? 'لم تضف أي عروض بعد.' : 'You have not created any listings yet.'}</div>
         ) : listings.map((listing) => (
           <article key={listing.id} className="vortex-card flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between">
