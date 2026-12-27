@@ -312,9 +312,11 @@ export async function StoreSectionPage({locale,segments,searchQuery = ''}:Props)
           title={normalizedQuery ? tr(`Results for “${normalizedQuery}”`, `نتائج البحث عن “${normalizedQuery}”`) : tr('Find games and products','ابحث عن الألعاب والمنتجات')}
           description={tr('Search covers the current game directory and active published marketplace listings.','يشمل البحث دليل الألعاب الحالي والمنتجات المنشورة والنشطة في السوق.')}
         />
-        {!normalizedQuery
-          ? <EmptyPanel title={tr('Start with a search','ابدأ بالبحث')} description={tr('Use the search field above to find games and published products.','استخدم مربع البحث بالأعلى للعثور على الألعاب والمنتجات المنشورة.')}/>
-          : <div className="space-y-8">
+        {catalogFailed
+          ? <div role="alert" className="vortex-card p-7 text-center text-sm leading-6 text-vortex-muted">{tr('Search data could not be loaded. Please try again later.','تعذر تحميل بيانات البحث. حاول مرة أخرى لاحقاً.')}</div>
+          : !normalizedQuery
+            ? <EmptyPanel title={tr('Start with a search','ابدأ بالبحث')} description={tr('Use the search field above to find games and published products.','استخدم مربع البحث بالأعلى للعثور على الألعاب والمنتجات المنشورة.')}/>
+            : <div className="space-y-8">
               {matchingGames.length > 0 && <div><h3 className="mb-3 text-sm font-bold text-white">{tr('Games','الألعاب')}</h3><div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">{matchingGames.map(game=><GameCard key={game.id} game={game} label={tr('Explore game','اكتشف اللعبة')}/>)}</div></div>}
               {publicListings.length > 0 && <div><h3 className="mb-3 text-sm font-bold text-white">{tr('Products','المنتجات')}</h3><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{publicListings.map(listing=><ListingCard key={listing.id} listing={listing} lang={lang}/>)}</div></div>}
               {matchingGames.length === 0 && publicListings.length === 0 && <EmptyPanel title={tr('No matching results','لا توجد نتائج مطابقة')} description={tr('Try a different name or search term.','جرّب اسماً أو عبارة بحث مختلفة.')}/>}
