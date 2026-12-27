@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowUpRight, Gamepad2, Layers3, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Layers3, ShieldCheck } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { games, type GameSeed } from '@/lib/mock-data';
 import { attachGameArtwork } from '@/lib/game-artwork';
@@ -46,7 +46,15 @@ export default async function GameDetailPage({
 
   if (gameError) {
     console.error('[game.detail] game query failed', { code: gameError.code });
-    notFound();
+    return (
+      <main className="mx-auto flex min-h-[60vh] max-w-3xl items-center px-4 py-16">
+        <section role="alert" className="vortex-card w-full p-8 text-center">
+          <h1 className="text-xl font-bold text-white">{ar ? 'تعذر تحميل اللعبة' : 'Unable to load this game'}</h1>
+          <p className="mt-3 text-sm leading-6 text-vortex-muted">{ar ? 'حدثت مشكلة أثناء الاتصال بقاعدة البيانات. حاول مرة أخرى لاحقاً.' : 'A database error prevented this game from loading. Please try again later.'}</p>
+          <Link href="/games" className="vortex-button-primary mt-6 inline-flex h-11 items-center justify-center px-5 text-sm">{ar ? 'العودة للألعاب' : 'Back to games'}</Link>
+        </section>
+      </main>
+    );
   }
   if (!gameRow) notFound();
 
@@ -71,6 +79,17 @@ export default async function GameDetailPage({
 
   if (listingError) {
     console.error('[game.detail] listings query failed', { code: listingError.code });
+  }
+  if (categoryError || listingError) {
+    return (
+      <main className="mx-auto flex min-h-[60vh] max-w-3xl items-center px-4 py-16">
+        <section role="alert" className="vortex-card w-full p-8 text-center">
+          <h1 className="text-xl font-bold text-white">{ar ? 'تعذر تحميل محتوى اللعبة' : 'Unable to load game content'}</h1>
+          <p className="mt-3 text-sm leading-6 text-vortex-muted">{ar ? 'تعذر تحميل التصنيفات أو العروض. بيانات السوق لم تُعرض كأنها فارغة.' : 'Categories or listings could not be loaded. The page is not treating a database failure as an empty catalogue.'}</p>
+          <Link href="/games" className="vortex-button-primary mt-6 inline-flex h-11 items-center justify-center px-5 text-sm">{ar ? 'العودة للألعاب' : 'Back to games'}</Link>
+        </section>
+      </main>
+    );
   }
 
   const categoryList = (categoryRows ?? []) as CategoryRow[];
@@ -117,16 +136,12 @@ export default async function GameDetailPage({
                 <span className="rounded-full border border-white/10 px-3 py-2">{ar ? `${listings.length} عروض منشورة` : `${listings.length} published offers`}</span>
               </div>
             </div>
-            <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-white/10 bg-vortex-black-3">
-              {game.imageUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
+            {game.imageUrl ? (
+              <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-white/10 bg-vortex-black-3">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={game.imageUrl} alt={game.name} className="h-full w-full object-cover" loading="lazy" decoding="async" />
-              ) : (
-                <div className="flex h-full items-center justify-center">
-                  <Gamepad2 className="h-12 w-12 text-white/15" />
-                </div>
-              )}
-            </div>
+              </div>
+            ) : null}
           </div>
         </div>
       </section>
