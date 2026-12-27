@@ -99,8 +99,8 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --font-sans: var(--font-inter), var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-orbitron), var(--font-inter), var(--font-cairo), sans-serif;
+  --font-sans: var(--font-inter), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-orbitron), var(--font-inter), var(--font-arabic), sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --radius-sm: calc(var(--radius) * 0.6);
@@ -216,4 +216,46 @@ html { scroll-behavior: auto; }
 .card-hover { will-change: auto; }
 @media (hover: hover) and (pointer: fine) {
   .card-hover:hover { transform: translateY(-2px); }
+}
+
+
+/* VORTEX visual system: restrained surfaces, clear hierarchy, fast scrolling. */
+.brand-wordmark {
+  font-family: var(--font-orbitron), ui-sans-serif, sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-shadow: 0 0 22px rgba(164, 0, 24, 0.18);
+}
+
+.vortex-card {
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.025);
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+.vortex-card:hover {
+  border-color: rgba(255, 212, 0, 0.28);
+  background: rgba(255, 255, 255, 0.04);
+}
+.vortex-button-primary {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--vortex-yellow);
+  border-radius: 0.75rem;
+  background: var(--vortex-yellow);
+  padding-inline: 1.25rem;
+  color: var(--vortex-black);
+  font-size: 0.875rem;
+  font-weight: 800;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+.vortex-button-primary:hover { background: #FFE04A; border-color: #FFE04A; }
+.vortex-button-primary:disabled { cursor: not-allowed; opacity: 0.48; }
+.vortex-section-title { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.025em; }
+@media (prefers-reduced-motion: reduce) {
+  .vortex-card, .vortex-button-primary { transition: none; }
 }
