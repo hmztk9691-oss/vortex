@@ -104,14 +104,14 @@ export default async function AdminSectionPage({params}:{params:Promise<{locale:
   const note=key==='payments'?c.paymentNote:key==='payouts'?c.payoutNote:key==='orders'?c.orderNote:key==='commissions'?c.commissionNote:null;
   return <div className="space-y-6">
     <header className="flex flex-wrap items-end justify-between gap-3">
-      <div><p className="tech-label mb-2 text-vortex-yellow">{c.eyebrow}</p><h2 className="vortex-section-title text-2xl font-black text-white">{title}</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-vortex-muted">{description}</p></div>
-      <span className="rounded-lg border border-vortex-yellow/30 bg-vortex-yellow/10 px-3 py-1.5 text-[10px] font-bold text-vortex-yellow">{c.preview}</span>
+      <div><p className="tech-label mb-2 text-vortex-red">{c.eyebrow}</p><h2 className="vortex-section-title text-2xl font-black text-white">{title}</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-vortex-muted">{description}</p></div>
+      <span className="rounded-lg border border-white/10 bg-white/[0.035] px-3 py-1.5 text-[10px] font-bold text-vortex-muted">{c.preview}</span>
     </header>
     <nav aria-label={c.navLabel} className="flex gap-2 overflow-x-auto pb-2">{sections.map(sectionKey=><Link key={sectionKey} href={`/admin/${sectionKey}`} className={`shrink-0 rounded-lg border px-3 py-2 text-xs ${key===sectionKey?'border-vortex-red/50 bg-vortex-red/10 text-white':'border-white/10 text-vortex-muted'}`}>{c.titles[sectionKey as keyof typeof c.titles]}</Link>)}</nav>
     <section className="grid gap-3 sm:grid-cols-3">{c.metrics.map((label,i)=><div key={label} className="vortex-card p-4"><p className="text-xs text-vortex-muted">{label}</p><p className="mt-3 font-display text-2xl font-black text-white">—</p><p className="mt-2 text-[11px] leading-4 text-vortex-muted">{c.metricDetails[i]}</p></div>)}</section>
-    {note && <section className="vortex-card p-5"><div className="flex items-start gap-3"><ClipboardList className="mt-0.5 h-5 w-5 shrink-0 text-vortex-yellow"/><p className="text-sm leading-7 text-vortex-muted">{note}</p></div></section>}
+    {note && <section className="vortex-card p-5"><div className="flex items-start gap-3"><ClipboardList className="mt-0.5 h-5 w-5 shrink-0 text-vortex-red"/><p className="text-sm leading-7 text-vortex-muted">{note}</p></div></section>}
     <section className="vortex-card p-4 sm:p-5"><div className="mb-4 flex items-center justify-between gap-3"><h3 className="font-semibold text-white">{c.records}: {title}</h3><span className="text-xs text-vortex-muted">{c.empty}</span></div><div className="overflow-x-auto"><table className="w-full min-w-[520px] text-sm"><thead><tr className="border-b border-white/10 text-start text-xs text-vortex-muted">{c.columns.map(column=><th key={column} className="px-3 py-3 text-start font-medium">{column}</th>)}</tr></thead><tbody><tr><td colSpan={c.columns.length} className="px-3 py-10 text-center text-xs text-vortex-muted">{c.empty}</td></tr></tbody></table></div></section>
-    <section className="vortex-card p-5"><div className="flex items-start gap-3"><ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-vortex-yellow"/><div><h3 className="font-semibold text-white">{c.safeguard}</h3><p className="mt-2 text-sm leading-7 text-vortex-muted">{c.safeguardText}</p></div></div></section>
+    <section className="vortex-card p-5"><div className="flex items-start gap-3"><ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-vortex-red"/><div><h3 className="font-semibold text-white">{c.safeguard}</h3><p className="mt-2 text-sm leading-7 text-vortex-muted">{c.safeguardText}</p></div></div></section>
     <p className="text-xs leading-5 text-vortex-muted">{c.status}</p>
   </div>;
 }
