@@ -29,7 +29,7 @@ export async function Hero() {
             {t('heroSubtitle')}
           </p>
 
-          <form action="/search" method="get" className="mb-5 flex max-w-xl flex-col gap-2 sm:flex-row">
+          <form action={`/${locale}/search`} method="get" className="mb-5 flex max-w-xl flex-col gap-2 sm:flex-row">
             <div className="glass relative min-w-0 flex-1 rounded-xl">
               <Search className="pointer-events-none absolute start-4 top-1/2 h-4 w-4 -translate-y-1/2 text-vortex-muted" />
               <input
