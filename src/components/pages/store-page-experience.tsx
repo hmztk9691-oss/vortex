@@ -55,7 +55,7 @@ const copy = {
   }
 };
 function Heading({ eyebrow, title, description, ar }: { eyebrow: string; title: string; description: string; ar: boolean }) {
-  return <div className="mb-7 max-w-3xl"><p className="tech-label text-vortex-red">{eyebrow}</p><h2 className="vortex-section-title mt-3 text-2xl font-extrabold text-white md:text-3xl">{title}</h2><p className="mt-3 text-sm leading-7 text-vortex-muted md:text-base">{description}</p></div>;
+  return <div className="page-section-heading mb-7 max-w-3xl"><p className="tech-label text-vortex-red">{eyebrow}</p><h2 className="vortex-section-title mt-3 text-3xl font-extrabold text-white md:text-4xl">{title}</h2><p className="mt-3 text-sm leading-7 text-vortex-muted md:text-base">{description}</p></div>;
 }
 function EmptyState({ title, description, ar }: { title: string; description: string; ar: boolean }) {
   return <div className="vortex-card flex flex-col items-center px-6 py-12 text-center"><span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-vortex-red/25 bg-vortex-red/10"><Layers3 className="h-5 w-5 text-vortex-red"/></span><h3 className="mt-5 text-base font-bold text-white">{title}</h3><p className="mt-2 max-w-lg text-sm leading-7 text-vortex-muted">{description}</p><span className="mt-5 rounded-full border border-white/10 px-3 py-1 text-[10px] font-semibold tracking-wider text-vortex-muted">{ar ? 'قيد التطوير' : 'IN DEVELOPMENT'}</span></div>;
@@ -100,11 +100,11 @@ export function StorePageExperience({ locale, segments }: Props) {
     : t.game[0];
 
   return <div className="min-h-[70vh]">
-    <section className="relative isolate overflow-hidden border-b border-white/[0.07] bg-grid-dots">
+    <section className="page-intro relative isolate overflow-hidden bg-grid-dots">
       <div aria-hidden="true" className="pointer-events-none absolute -end-20 top-4 h-64 w-64 rounded-full border border-vortex-red/20"/>
       <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
         <p className="tech-label text-vortex-red">{eyebrow}</p>
-        <h1 className="vortex-section-title mt-4 max-w-4xl text-3xl font-black leading-tight text-white md:text-5xl">{headerTitle}</h1>
+        <h1 className="vortex-section-title mt-4 max-w-4xl text-4xl font-black leading-tight text-white md:text-6xl">{headerTitle}</h1>
         <p className="mt-5 max-w-2xl text-sm leading-7 text-vortex-muted md:text-base">{headerDesc}</p>
         {(key === 'marketplace' || key === 'categories') && <form action={`/${locale}/search`} method="get" className="mt-7 flex max-w-xl gap-2">
           <div className="glass flex min-w-0 flex-1 items-center gap-3 rounded-xl px-4"><Search className="h-4 w-4 shrink-0 text-vortex-muted"/><input name="q" maxLength={80} placeholder={ar ? 'ابحث عن لعبة أو منتج أو بائع' : 'Search games, products or sellers'} className="h-12 min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-vortex-muted"/></div>
