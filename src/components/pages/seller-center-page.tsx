@@ -49,6 +49,7 @@ export async function SellerCenterPage({ locale, section = 'dashboard' }: { loca
   let games: { id: string; name: string }[] = [];
   let categories: { id: string; game_id: string; name: string }[] = [];
   let listings: SellerListingRow[] = [];
+  let listingsUnavailable = false;
   let sellerOrders: SellerOrderRow[] = [];
   let profileEmail: string | null = null;
   let dataUnavailable = false;
@@ -65,7 +66,10 @@ export async function SellerCenterPage({ locale, section = 'dashboard' }: { loca
     if (!categoryResult.error) categories = categoryResult.data ?? [];
     else dataUnavailable = true;
     if (!listingResult.error) listings = (listingResult.data ?? []) as unknown as SellerListingRow[];
-    else dataUnavailable = true;
+    else {
+      listingsUnavailable = true;
+      dataUnavailable = true;
+    }
     if (gameResult.error) console.error('[seller.games] query failed', { code: gameResult.error.code });
     if (categoryResult.error) console.error('[seller.categories] query failed', { code: categoryResult.error.code });
     if (listingResult.error) console.error('[seller.listings] query failed', { code: listingResult.error.code });
@@ -124,7 +128,7 @@ export async function SellerCenterPage({ locale, section = 'dashboard' }: { loca
             <nav aria-label={tr('Seller sections', 'أقسام البائع')} className="flex gap-2 overflow-x-auto pb-2">
               {sections.map((item) => <Link key={item} href={`/seller/${item}`} className={`shrink-0 rounded-lg border px-3 py-2 text-xs ${current === item ? 'border-vortex-red/50 bg-vortex-red/10 text-white' : 'border-white/10 text-vortex-muted'}`}>{labels[lang][item]}</Link>)}
             </nav>
-            {current === 'products' && <SellerListingsManager locale={lang} games={games} categories={categories} listings={listings} />}
+            {current === 'products' && <SellerListingsManager locale={lang} games={games} categories={categories} listings={listings} listingsUnavailable={listingsUnavailable} />}
             {current === 'dashboard' && (dataUnavailable ? (
               <div role="alert" className="vortex-card p-7 text-center text-sm text-vortex-muted">{tr('Seller overview could not be loaded. Retry later to avoid showing incomplete totals.', 'تعذر تحميل ملخص البائع. أعد المحاولة لاحقاً حتى لا نعرض أرقاماً غير مكتملة.')}</div>
             ) : (
