@@ -39,7 +39,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Generate Prisma Client
-        run: pnpm exec prisma generate
+        run: pnpm exec prisma7 generate
 
       - name: Type check
         run: pnpm exec tsc --noEmit
