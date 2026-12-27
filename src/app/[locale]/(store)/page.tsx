@@ -1,6 +1,7 @@
 import { setRequestLocale } from 'next-intl/server';
 import { Hero } from '@/components/marketplace/hero';
 import { PopularGames } from '@/components/marketplace/popular-games';
+import { HomeSections } from '@/components/marketplace/home-sections';
 
 export default async function HomePage({
   params,
@@ -14,6 +15,7 @@ export default async function HomePage({
     <>
       <Hero />
       <PopularGames />
+      <HomeSections locale={locale} />
     </>
   );
 }
