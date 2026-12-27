@@ -10,7 +10,14 @@ type WikipediaResponse = {
 };
 
 const titleAliases: Record<string, string> = {
-  'free-fire': 'Free Fire',
+  'pubg-mobile': 'PUBG Mobile',
+  'free-fire': 'Garena Free Fire',
+  'roblox': 'Roblox (platform)',
+  'fortnite': 'Fortnite',
+  'minecraft': 'Minecraft',
+  'valorant': 'Valorant',
+  'league-of-legends': 'League of Legends',
+  'counter-strike-2': 'Counter-Strike 2',
   'mobile-legends': 'Mobile Legends: Bang Bang',
   'call-of-duty-mobile': 'Call of Duty: Mobile',
   'ea-sports-fc-mobile': 'EA Sports FC Mobile',
