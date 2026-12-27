@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import { Link } from '@/i18n/navigation';
+import { useLocale } from 'next-intl';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
 
 export default function StoreError({
@@ -15,7 +16,8 @@ export default function StoreError({
     console.error('[store.error-boundary]', { message: error.message, digest: error.digest });
   }, [error]);
 
-  const ar = typeof document !== 'undefined' && document.documentElement.lang === 'ar';
+  const locale = useLocale();
+  const ar = locale === 'ar';
 
   return (
     <main className="mx-auto flex min-h-[65vh] max-w-3xl items-center px-4 py-16">
