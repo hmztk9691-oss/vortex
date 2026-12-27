@@ -19,8 +19,8 @@ This document is the page-level implementation plan. Routes are intentionally pr
 | `/community` | Community feed | Moderated posts and discussions |
 | `/community/[slug]` | Discussion detail | Thread, replies, moderation |
 | `/cart` | Cart review | Server-validated listing and price snapshots |
-| `/checkout` | Checkout review | Payment intent and verified webhook |
-| `/checkout/success` | Payment result | Verified provider event and order status |
+| `/checkout` | Manual-transfer checkout | Transfer instructions, receipt/reference submission and manual verification |
+| `/checkout/success` | Payment confirmation result | Admin-verified incoming transfer and order status |
 | `/checkout/cancel` | Cancelled checkout | Safe recovery; no false payment state |
 | `/login`, `/register` | Authentication | Supabase Auth; signup remains gated |
 | `/forgot-password` | Account recovery | Supabase recovery flow |
@@ -64,6 +64,11 @@ This document is the page-level implementation plan. Routes are intentionally pr
 - Build the UI first; connect each page later through typed server-side data access and validated API contracts.
 - Every private route must enforce authorization on the server. Hiding a link is not authorization.
 - Prices, seller identity, stock, permissions and order state must be revalidated server-side at mutation time.
-- Payments require provider selection, signed webhook verification, idempotency and reconciliation before enabling checkout.
+- Checkout is manual-transfer only: the buyer transfers outside VORTEX to the marketplace operator's disclosed phone/Instapay details. VORTEX records the payment reference and optional private receipt, but only an authorized admin verifies actual incoming funds and marks the payment received.
+- Seller execution must be tied to an immutable order-item assignment and seller identity. Record who accepted, started and completed each task, with timestamps and audit events.
+- Commission is snapshotted per order item at purchase time. Seller payable is calculated from the verified amount and the commission/adjustments; never recalculate historical orders from today's commission setting.
+- Seller payouts are manual and may be partial or batched. Every payout record must allocate exact amounts to one or more seller payable entries; remaining payable stays outstanding. Store transfer reference, verifier, timestamp and private evidence where appropriate.
+- Keep an append-only financial ledger with integer minor units (EGP piastres), idempotent state transitions, refund/dispute adjustments and reconciliation. Never treat a screenshot as proof of receipt; reconcile against the operator's actual payment account.
+- Do not call the feature an escrow or wallet, and do not imply automatic custody or payout. Review Egyptian legal, tax and payment-provider requirements before operating real customer funds.
 - Admin and seller mutations require role/ownership checks, audit logging and tests.
 - Do not connect the preview deployment to the production Supabase project. Apply schema changes only after isolated staging and review are available.
