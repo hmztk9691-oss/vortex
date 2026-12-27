@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --webpack",
-    "build": "prisma generate && next build",
+    "build": "prisma7 generate && next build",
     "start": "next start",
     "lint": "eslint",
     "contract:emit": "prisma contract emit",
