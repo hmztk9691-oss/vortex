@@ -18,13 +18,7 @@ export function GameCard({ game, label }: { game: GameSeed; label: string }) {
             loading="lazy"
             decoding="async"
           />
-        ) : (
-          <div className="flex h-full items-center justify-center bg-[#10090b]">
-            <div className="flex h-20 w-20 items-center justify-center rounded-2xl border border-vortex-red/30 bg-black/40 font-display text-3xl font-black text-vortex-red">
-              {game.name.split(/\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase()}
-            </div>
-          </div>
-        )}
+        ) : null}
 
       </div>
       <div className="p-3.5">
