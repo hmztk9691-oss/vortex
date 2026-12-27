@@ -78,23 +78,23 @@
       "viewAll": "Visit Community"
     },
     "trust": {
-      "title": "Why Choose VORTEX?",
-      "subtitle": "Built for gamers, by gamers",
+      "title": "Marketplace safeguards",
+      "subtitle": "Features being prepared before launch",
       "secure": {
-        "title": "Secure Transactions",
-        "description": "Every payment is protected"
+        "title": "Payment review",
+        "description": "Manual transfer checks before confirmation"
       },
       "verified": {
-        "title": "Verified Sellers",
-        "description": "All sellers are reviewed before selling"
+        "title": "Seller review",
+        "description": "Seller approval workflows are being prepared"
       },
       "fast": {
-        "title": "Fast Delivery",
-        "description": "Instant digital delivery"
+        "title": "Order tracking",
+        "description": "Clear visibility into fulfilment stages"
       },
       "support": {
-        "title": "24/7 Support",
-        "description": "We're here whenever you need us"
+        "title": "Help center",
+        "description": "Support channels are being prepared"
       }
     },
     "stats": {
