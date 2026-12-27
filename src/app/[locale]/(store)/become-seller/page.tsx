@@ -29,7 +29,7 @@ export default async function BecomeSellerPage({
         <div aria-hidden="true" className="pointer-events-none absolute -end-24 -top-24 h-80 w-80 rounded-full border border-vortex-red/20" />
         <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
           <p className="tech-label text-vortex-yellow">{ar ? 'مركز البائعين / ابدأ' : 'SELLER CENTER / GET STARTED'}</p>
-          <h1 className="mt-5 max-w-3xl font-display text-4xl font-black leading-tight text-white sm:text-5xl md:text-6xl">
+          <h1 className="vortex-section-title mt-5 max-w-3xl text-4xl leading-tight text-white sm:text-5xl md:text-6xl">
             {ar ? 'حوّل خبرتك في الألعاب إلى متجر منظم.' : 'Turn your gaming expertise into a focused store.'}
           </h1>
           <p className="mt-6 max-w-2xl text-sm leading-7 text-vortex-muted md:text-base">
@@ -51,7 +51,7 @@ export default async function BecomeSellerPage({
       <div className="mx-auto max-w-7xl space-y-12 px-4 py-12 sm:px-6 lg:px-8">
         <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {benefits.map(({ icon: Icon, title, body }) => (
-            <article key={title} className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5">
+            <article key={title} className="vortex-card p-5">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-vortex-yellow/20 bg-vortex-yellow/[0.07] text-vortex-yellow">
                 <Icon className="h-5 w-5" />
               </span>
@@ -72,7 +72,7 @@ export default async function BecomeSellerPage({
                 ? ['اسم متجر واضح ووصف دقيق لما تبيعه.', 'تفاصيل كل منتج وشروط التسليم ومدة التنفيذ.', 'وسيلة تواصل صالحة لمتابعة الطلبات.', 'الاستعداد لمراجعة هوية البائع وفق سياسة المنصة.']
                 : ['A clear store name and an accurate description of what you sell.', 'Listing details, fulfilment terms and expected delivery time.', 'A reliable contact method for order coordination.', 'Readiness for seller identity review under marketplace policy.']
               ).map((item, index) => (
-                <li key={item} className="flex gap-3 rounded-xl border border-white/[0.07] p-4">
+                <li key={item} className="vortex-card flex gap-3 p-4">
                   <span className="font-display text-sm font-bold text-vortex-yellow">0{index + 1}</span>
                   <span className="text-sm leading-6 text-vortex-muted">{item}</span>
                 </li>
@@ -80,7 +80,7 @@ export default async function BecomeSellerPage({
             </ul>
           </div>
 
-          <aside className="h-fit rounded-2xl border border-vortex-yellow/20 bg-vortex-yellow/[0.035] p-6">
+          <aside className="vortex-card h-fit p-6">
             <div className="flex items-center gap-3">
               <BadgeCheck className="h-5 w-5 text-vortex-yellow" />
               <p className="tech-label text-vortex-yellow">{ar ? 'حالة التقديم' : 'APPLICATION STATUS'}</p>
@@ -91,11 +91,11 @@ export default async function BecomeSellerPage({
                 ? 'هذه صفحة تعريفية وتجهيزية فقط. لا يتم إرسال بيانات أو إنشاء طلب بائع في المعاينة الحالية.'
                 : 'This is an informational preparation page only. No personal data is submitted and no seller application is created in this preview.'}
             </p>
-            <div className="mt-6 rounded-xl border border-white/10 bg-black/30 p-4">
+            <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4">
               <p className="text-xs text-vortex-muted">{ar ? 'الخطوة التالية' : 'NEXT STEP'}</p>
               <p className="mt-2 text-sm font-semibold text-white">{ar ? 'تفعيل مراجعة البائعين بعد تجهيز بيئة الاختبار.' : 'Enable seller review after the isolated test environment is ready.'}</p>
             </div>
-            <button disabled className="mt-5 h-12 w-full cursor-not-allowed rounded-xl bg-vortex-yellow/40 text-sm font-bold text-black/60">
+            <button disabled className="vortex-button-primary mt-5 w-full">
               {ar ? 'التقديم قريباً' : 'Application opening soon'}
             </button>
           </aside>
