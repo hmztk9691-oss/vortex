@@ -46,15 +46,15 @@ export default async function GamesDirectoryPage({ params }: { params: Promise<{
 
   return (
     <main className="min-h-[70vh]">
-      <section className="border-b border-white/[0.06] bg-grid-dots">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 md:py-14 lg:px-8">
+      <section className="page-intro bg-grid-dots">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
           <p className="tech-label mb-3 text-vortex-red">VORTEX / {ar ? 'دليل الألعاب' : 'GAME DIRECTORY'}</p>
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
               <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl border border-vortex-red/25 bg-vortex-red/10">
                 <Gamepad2 className="h-5 w-5 text-vortex-red" />
               </div>
-              <h1 className="vortex-section-title font-display text-3xl font-black text-white md:text-5xl">
+              <h1 className="vortex-section-title font-display text-4xl font-black text-white md:text-6xl">
                 {ar ? 'أشهر الألعاب' : 'Most popular games'}
               </h1>
               <p className="mt-4 text-sm leading-7 text-vortex-muted md:text-base">
@@ -85,7 +85,7 @@ export default async function GamesDirectoryPage({ params }: { params: Promise<{
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-9 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="mb-6 flex items-center justify-between gap-4">
           <div>
             <h2 className="text-lg font-bold text-white">{ar ? 'تصفح حسب اللعبة' : 'Browse by game'}</h2>
@@ -106,7 +106,7 @@ export default async function GamesDirectoryPage({ params }: { params: Promise<{
             <p className="mt-2 text-sm leading-6 text-vortex-muted">{ar ? 'ستظهر الألعاب هنا بعد تفعيلها في لوحة الإدارة.' : 'Games will appear here when they are activated in the admin workspace.'}</p>
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+          <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
             {gamesWithArtwork.map((game) => (
               <GameCard key={game.id} game={game} label={ar ? 'استكشف اللعبة' : 'Explore game'} />
             ))}
