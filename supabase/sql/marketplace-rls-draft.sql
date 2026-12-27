@@ -83,7 +83,7 @@ create table if not exists public.listings (
   title text not null check (length(title) between 4 and 140),
   description text not null check (length(description) between 10 and 5000),
   listing_type text not null default 'GAME_TOPUP' check (listing_type in ('GAME_TOPUP', 'DIGITAL_ITEM', 'SERVICE')),
-  price_minor bigint not null check (price_minor > 0),
+  price_minor bigint not null check (price_minor between 1 and 100000000),
   currency text not null default 'EGP' check (currency = 'EGP'),
   status text not null default 'DRAFT'
     check (status in ('DRAFT', 'ACTIVE', 'PAUSED', 'REMOVED')),
@@ -103,6 +103,7 @@ create table if not exists public.orders (
   seller_id uuid not null references auth.users(id) on delete restrict,
   listing_id uuid not null references public.listings(id) on delete restrict,
   quantity integer not null check (quantity between 1 and 10),
+  idempotency_key uuid not null,
   unit_price_minor bigint not null check (unit_price_minor > 0),
   total_price_minor bigint not null check (total_price_minor > 0),
   currency text not null default 'EGP' check (currency = 'EGP'),
@@ -111,7 +112,8 @@ create table if not exists public.orders (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   check (buyer_id <> seller_id),
-  check (total_price_minor = unit_price_minor * quantity)
+  check (total_price_minor = unit_price_minor * quantity),
+  unique (buyer_id, idempotency_key)
 );
 
 create index if not exists orders_buyer_created_idx
@@ -375,7 +377,8 @@ using ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
 -- EXECUTE revoked from PUBLIC/anon.
 create or replace function public.create_order(
   p_listing_id uuid,
-  p_quantity integer
+  p_quantity integer,
+  p_idempotency_key uuid
 )
 returns uuid
 language plpgsql
@@ -386,13 +389,26 @@ declare
   v_buyer_id uuid := auth.uid();
   v_listing record;
   v_order_id uuid;
+  v_existing record;
 begin
   if v_buyer_id is null then
     raise exception 'authentication required' using errcode = '42501';
   end if;
 
-  if p_quantity is null or p_quantity < 1 or p_quantity > 10 then
-    raise exception 'invalid quantity' using errcode = '22023';
+  if p_quantity is null or p_quantity < 1 or p_quantity > 10 or p_idempotency_key is null then
+    raise exception 'invalid order request' using errcode = '22023';
+  end if;
+
+  select o.id, o.listing_id, o.quantity
+    into v_existing
+  from public.orders o
+  where o.buyer_id = v_buyer_id and o.idempotency_key = p_idempotency_key;
+
+  if found then
+    if v_existing.listing_id <> p_listing_id or v_existing.quantity <> p_quantity then
+      raise exception 'idempotency key reused with different request' using errcode = '23505';
+    end if;
+    return v_existing.id;
   end if;
 
   select l.id, l.seller_id, l.price_minor, l.currency, l.status
@@ -410,21 +426,34 @@ begin
   end if;
 
   insert into public.orders (
-    buyer_id, seller_id, listing_id, quantity,
+    buyer_id, seller_id, listing_id, quantity, idempotency_key,
     unit_price_minor, total_price_minor, currency, status
   )
   values (
-    v_buyer_id, v_listing.seller_id, v_listing.id, p_quantity,
+    v_buyer_id, v_listing.seller_id, v_listing.id, p_quantity, p_idempotency_key,
     v_listing.price_minor, v_listing.price_minor * p_quantity,
     v_listing.currency, 'PENDING_PAYMENT'
   )
+  on conflict (buyer_id, idempotency_key) do nothing
   returning id into v_order_id;
+
+  if v_order_id is null then
+    select o.id, o.listing_id, o.quantity
+      into v_existing
+    from public.orders o
+    where o.buyer_id = v_buyer_id and o.idempotency_key = p_idempotency_key;
+
+    if not found or v_existing.listing_id <> p_listing_id or v_existing.quantity <> p_quantity then
+      raise exception 'idempotency key conflict' using errcode = '23505';
+    end if;
+    return v_existing.id;
+  end if;
 
   return v_order_id;
 end;
 $$;
 
-revoke all on function public.create_order(uuid, integer) from public, anon;
-grant execute on function public.create_order(uuid, integer) to authenticated;
+revoke all on function public.create_order(uuid, integer, uuid) from public, anon;
+grant execute on function public.create_order(uuid, integer, uuid) to authenticated;
 
 commit;

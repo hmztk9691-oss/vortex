@@ -18,6 +18,7 @@ const listQuerySchema = z.object({
 const createOrderSchema = z.object({
   listingId: z.string().uuid(),
   quantity: z.number().int().min(1).max(10),
+  idempotencyKey: z.string().uuid(),
 }).strict();
 
 const NO_STORE = { 'Cache-Control': 'no-store' };
@@ -65,7 +66,7 @@ export async function GET(request: NextRequest) {
     const { data, error, count } = await supabase
       .from('orders')
       .select(
-        'id, buyer_id, seller_id, listing_id, quantity, unit_price_minor, total_price_minor, currency, status, created_at, updated_at',
+        'id, listing_id, quantity, unit_price_minor, total_price_minor, currency, status, created_at, updated_at',
         { count: 'exact' },
       )
       .order('created_at', { ascending: false })
@@ -133,6 +134,7 @@ export async function POST(request: NextRequest) {
     const { data: orderId, error } = await supabase.rpc('create_order', {
       p_listing_id: parsed.data.listingId,
       p_quantity: parsed.data.quantity,
+      p_idempotency_key: parsed.data.idempotencyKey,
     });
 
     if (error || !orderId) {

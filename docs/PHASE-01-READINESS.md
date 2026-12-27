@@ -31,7 +31,9 @@
 - `GET /api/listings`: active public listings, strict query validation, API rate limit.
 - `POST /api/listings`: seller/admin only; creates DRAFT listings with seller ID derived from JWT.
 - `GET /api/orders`: authenticated; results restricted by participant RLS.
-- `POST /api/orders`: authenticated; calls atomic `create_order` RPC; direct order INSERT is denied.
+- `POST /api/orders`: authenticated; calls atomic `create_order` RPC with buyer-scoped idempotency key; direct order INSERT is denied.
+- `GET /api/seller-applications`: authenticated; reads the current user's application only.
+- `POST /api/seller-applications`: authenticated; submits one seller application; user ID is derived from verified claims.
 
 ## Security baseline
 
@@ -54,7 +56,7 @@
 ## Remaining gates
 
 1. Review and test SQL draft against a separate staging database.
-2. Implement and test listings, orders, messaging, seller applications, and admin APIs against RLS.
+2. Apply the SQL/RLS draft in staging and integration-test listings, orders, and seller applications; then build messaging and admin APIs.
 3. Add order/payment idempotency and state transitions.
 4. Select Paymob or Fawry and implement signed webhook verification.
 5. Select storage policy and implement secure uploads.

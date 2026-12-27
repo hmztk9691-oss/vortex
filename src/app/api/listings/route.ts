@@ -63,7 +63,7 @@ export async function GET(request: NextRequest) {
     let query = supabase
       .from('listings')
       .select(
-        'id, seller_id, game_id, category_id, listing_type, title, description, price_minor, currency, status, created_at',
+        'id, game_id, category_id, listing_type, title, description, price_minor, currency, status, created_at',
         { count: 'exact' },
       )
       .eq('status', 'ACTIVE')
