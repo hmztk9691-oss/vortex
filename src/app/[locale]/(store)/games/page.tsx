@@ -9,8 +9,10 @@ import { isSupabaseConfigured } from '@/lib/supabase/config';
 export default async function GamesDirectoryPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const ar = locale === 'ar';
-  let directory: GameSeed[] = isSupabaseConfigured() ? [] : games;
-  let failed = false;
+  const fallbackBySlug = new Map(games.map((game) => [game.slug, game]));
+  let directory: GameSeed[] = popularGameSlugs
+    .map((slug) => fallbackBySlug.get(slug))
+    .filter((game): game is GameSeed => Boolean(game));
 
   if (isSupabaseConfigured()) {
     try {
@@ -20,29 +22,31 @@ export default async function GamesDirectoryPage({ params }: { params: Promise<{
         .select('id, slug, name')
         .eq('is_active', true)
         .order('name', { ascending: true });
-      if (!error && data) {
-        const imageBySlug = new Map(games.map((game) => [game.slug, game.imageUrl]));
-        directory = data.map((game) => ({
-          ...game,
-          imageUrl: imageBySlug.get(game.slug) ?? '',
-        }));
-      } else if (error) {
-        failed = true;
-        console.error('[games.directory] query failed', { code: error.code });
+
+      if (error) {
+        console.error('[games.directory] query failed; using curated fallback', { code: error.code });
+      } else if (data?.length) {
+        const databaseBySlug = new Map(data.map((game) => [game.slug, game]));
+        directory = popularGameSlugs.flatMap((slug) => {
+          const databaseGame = databaseBySlug.get(slug);
+          const fallbackGame = fallbackBySlug.get(slug);
+          if (databaseGame) {
+            return [{
+              ...databaseGame,
+              imageUrl: fallbackGame?.imageUrl ?? '',
+            }];
+          }
+          return fallbackGame ? [fallbackGame] : [];
+        });
       }
     } catch (error) {
-      failed = true;
-      console.error('[games.directory] request failed', {
+      console.error('[games.directory] request failed; using curated fallback', {
         name: error instanceof Error ? error.name : 'UnknownError',
       });
     }
   }
 
-  const gamesBySlug = new Map(directory.map((game) => [game.slug, game]));
-  const curatedDirectory = popularGameSlugs
-    .map((slug) => gamesBySlug.get(slug))
-    .filter((game): game is GameSeed => Boolean(game));
-  const gamesWithArtwork = failed ? [] : await attachGameArtwork(curatedDirectory);
+  const gamesWithArtwork = await attachGameArtwork(directory);
 
   return (
     <main className="min-h-[70vh]">
@@ -95,15 +99,11 @@ export default async function GamesDirectoryPage({ params }: { params: Promise<{
             {ar ? 'العودة للسوق' : 'Back to marketplace'}
           </Link>
         </div>
-        {failed ? (
-          <div role="alert" className="vortex-card p-7 text-center text-sm leading-6 text-vortex-muted">
-            {ar ? 'تعذر تحميل دليل الألعاب من قاعدة البيانات. حاول مرة أخرى لاحقاً.' : 'The game directory could not be loaded from the database. Please try again later.'}
-          </div>
-        ) : gamesWithArtwork.length === 0 ? (
+        {gamesWithArtwork.length === 0 ? (
           <div className="vortex-card p-9 text-center">
             <Gamepad2 className="mx-auto h-8 w-8 text-vortex-red" />
-            <h2 className="mt-4 text-base font-bold text-white">{ar ? 'لا توجد ألعاب نشطة حالياً' : 'No active games yet'}</h2>
-            <p className="mt-2 text-sm leading-6 text-vortex-muted">{ar ? 'ستظهر الألعاب هنا بعد تفعيلها في لوحة الإدارة.' : 'Games will appear here when they are activated in the admin workspace.'}</p>
+            <h2 className="mt-4 text-base font-bold text-white">{ar ? 'لا توجد ألعاب في الدليل' : 'No games in the directory'}</h2>
+            <p className="mt-2 text-sm leading-6 text-vortex-muted">{ar ? 'سيظهر دليل الألعاب هنا قريباً.' : 'The game directory will appear here soon.'}</p>
           </div>
         ) : (
           <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
