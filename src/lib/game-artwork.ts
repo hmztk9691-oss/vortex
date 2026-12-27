@@ -1,0 +1,107 @@
+import type { GameSeed } from '@/lib/mock-data';
+
+type WikipediaPage = {
+  title?: string;
+  thumbnail?: { source?: string };
+};
+type WikipediaResponse = {
+  query?: { pages?: WikipediaPage[] };
+  error?: { info?: string };
+};
+
+const titleAliases: Record<string, string> = {
+  'free-fire': 'Free Fire',
+  'mobile-legends': 'Mobile Legends: Bang Bang',
+  'call-of-duty-mobile': 'Call of Duty: Mobile',
+  'ea-sports-fc-mobile': 'EA Sports FC Mobile',
+  'efootball': 'eFootball',
+  'honkai-star-rail': 'Honkai: Star Rail',
+  'zenless-zone-zero': 'Zenless Zone Zero',
+  'league-of-legends-wild-rift': 'League of Legends: Wild Rift',
+  'pubg-battlegrounds': 'PUBG: Battlegrounds',
+  'grand-theft-auto-v': 'Grand Theft Auto V',
+  'red-dead-redemption-2': 'Red Dead Redemption 2',
+  'rainbow-six-siege': 'Tom Clancy\'s Rainbow Six Siege',
+  'overwatch-2': 'Overwatch 2',
+  'marvel-rivals': 'Marvel Rivals',
+  'path-of-exile-2': 'Path of Exile 2',
+  'world-of-warcraft': 'World of Warcraft',
+  'the-elder-scrolls-online': 'The Elder Scrolls Online',
+  'final-fantasy-xiv': 'Final Fantasy XIV',
+  'war-thunder': 'War Thunder',
+  'world-of-tanks': 'World of Tanks',
+  'forza-horizon-5': 'Forza Horizon 5',
+  'need-for-speed-heat': 'Need for Speed Heat',
+  'dead-by-daylight': 'Dead by Daylight',
+  'ark-survival-ascended': 'Ark: Survival Ascended',
+  'sea-of-thieves': 'Sea of Thieves',
+  'fall-guys': 'Fall Guys',
+  'euro-truck-simulator-2': 'Euro Truck Simulator 2',
+  'sons-of-the-forest': 'Sons of the Forest',
+  'dont-starve-together': 'Don\'t Starve Together',
+  'black-desert-online': 'Black Desert Online',
+  'teamfight-tactics': 'Teamfight Tactics',
+  'honkai-impact-3rd': 'Honkai Impact 3rd',
+  'punishing-gray-raven': 'Punishing: Gray Raven',
+  'solo-leveling-arise': 'Solo Leveling: Arise',
+  'black-myth-wukong': 'Black Myth: Wukong',
+  'baldurs-gate-3': 'Baldur\'s Gate 3',
+  'the-witcher-3': 'The Witcher 3: Wild Hunt',
+  'assassins-creed-shadows': 'Assassin\'s Creed Shadows',
+};
+
+function normalizeTitle(value: string) {
+  return value.toLocaleLowerCase('en').replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+async function fetchWikipediaBatch(titles: string[]): Promise<Map<string, string>> {
+  if (!titles.length) return new Map();
+  const params = new URLSearchParams({
+    action: 'query',
+    format: 'json',
+    formatversion: '2',
+    redirects: '1',
+    prop: 'pageimages',
+    piprop: 'thumbnail',
+    pithumbsize: '640',
+    titles: titles.join('|'),
+  });
+  try {
+    const response = await fetch(`https://en.wikipedia.org/w/api.php?${params.toString()}`, {
+      headers: { 'Api-User-Agent': 'VORTEXMarketplace/1.0 (game catalogue artwork)' },
+      next: { revalidate: 86400 },
+      signal: AbortSignal.timeout(7000),
+    });
+    if (!response.ok) return new Map();
+    const payload = await response.json() as WikipediaResponse;
+    const result = new Map<string, string>();
+    for (const page of payload.query?.pages ?? []) {
+      if (page.title && page.thumbnail?.source) {
+        result.set(normalizeTitle(page.title), page.thumbnail.source);
+      }
+    }
+    return result;
+  } catch {
+    return new Map();
+  }
+}
+
+export async function attachGameArtwork(items: GameSeed[]): Promise<GameSeed[]> {
+  const titles = items.map((game) => titleAliases[game.slug] ?? game.name);
+  const uniqueTitles = [...new Set(titles)];
+  const chunks: string[][] = [];
+  for (let index = 0; index < uniqueTitles.length; index += 45) {
+    chunks.push(uniqueTitles.slice(index, index + 45));
+  }
+  const batches = await Promise.all(chunks.map(fetchWikipediaBatch));
+  const artwork = new Map<string, string>();
+  for (const batch of batches) {
+    for (const [title, url] of batch) artwork.set(title, url);
+  }
+
+  return items.map((game) => {
+    const lookupTitle = titleAliases[game.slug] ?? game.name;
+    const wikipediaImage = artwork.get(normalizeTitle(lookupTitle));
+    return { ...game, imageUrl: wikipediaImage ?? game.imageUrl };
+  });
+}
