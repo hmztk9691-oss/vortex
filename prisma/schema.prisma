@@ -8,13 +8,9 @@ datasource db {
   provider = "postgresql"
 }
 
-// ============================================
-// VORTEX — Phase 01 Foundation Schema
-// ============================================
-// Minimal User model for Phase 01.
-// Phase 02 (Auth) will expand with Supabase integration,
-// Phase 03 will add Seller/Product/etc.
-// ============================================
+// This schema mirrors the existing Supabase public schema.
+// References to auth.users are represented as UUID scalar fields because
+// Supabase owns that schema and Prisma must not manage its lifecycle.
 
 enum Role {
   BUYER
@@ -23,16 +19,156 @@ enum Role {
 }
 
 model User {
-  id            String   @id @default(cuid())
+  id            String   @id
   email         String   @unique
   username      String   @unique
   name          String?
   avatarUrl     String?
   role          Role     @default(BUYER)
   emailVerified Boolean  @default(false)
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  createdAt     DateTime @default(now()) @db.Timestamp(6)
+  updatedAt     DateTime @updatedAt @db.Timestamp(6)
+  authUserId    String?  @unique @db.Uuid
 
   @@index([role])
   @@map("users")
+}
+
+model Game {
+  id         String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug       String     @unique
+  name       String
+  isActive   Boolean    @default(false) @map("is_active")
+  createdAt  DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  categories Category[]
+  listings   Listing[]
+
+  @@map("games")
+}
+
+model Category {
+  id         String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gameId     String     @map("game_id") @db.Uuid
+  slug       String
+  name       String
+  isActive   Boolean    @default(false) @map("is_active")
+  createdAt  DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  game       Game       @relation(fields: [gameId], references: [id], onDelete: Restrict)
+  listings   Listing[]  @relation("ListingCategory")
+
+  @@unique([gameId, slug])
+  @@unique([id, gameId])
+  @@map("categories")
+}
+
+model Listing {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  sellerId    String    @map("seller_id") @db.Uuid
+  gameId      String    @map("game_id") @db.Uuid
+  categoryId  String    @map("category_id") @db.Uuid
+  title       String
+  description String
+  listingType String    @default("GAME_TOPUP") @map("listing_type")
+  priceMinor  BigInt    @map("price_minor")
+  currency    String    @default("EGP")
+  status      String    @default("DRAFT")
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
+  game        Game      @relation(fields: [gameId], references: [id], onDelete: Restrict)
+  category    Category  @relation("ListingCategory", fields: [categoryId, gameId], references: [id, gameId], onDelete: Restrict)
+  orders      Order[]
+
+  @@index([createdAt(sort: Desc)], map: "listings_active_created_idx")
+  @@index([sellerId, createdAt(sort: Desc)], map: "listings_seller_created_idx")
+  @@map("listings")
+}
+
+model Order {
+  id              String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  buyerId         String         @map("buyer_id") @db.Uuid
+  sellerId        String         @map("seller_id") @db.Uuid
+  listingId       String         @map("listing_id") @db.Uuid
+  quantity        Int
+  idempotencyKey  String         @map("idempotency_key") @db.Uuid
+  unitPriceMinor  BigInt         @map("unit_price_minor")
+  totalPriceMinor BigInt         @map("total_price_minor")
+  currency        String         @default("EGP")
+  status          String         @default("PENDING_PAYMENT")
+  createdAt       DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime       @default(now()) @map("updated_at") @db.Timestamptz(6)
+  listing         Listing        @relation(fields: [listingId], references: [id], onDelete: Restrict)
+  payments        Payment[]
+  messages        OrderMessage[]
+  review          Review?
+
+  @@unique([buyerId, idempotencyKey])
+  @@index([buyerId, createdAt(sort: Desc)], map: "orders_buyer_created_idx")
+  @@index([sellerId, createdAt(sort: Desc)], map: "orders_seller_created_idx")
+  @@map("orders")
+}
+
+model Payment {
+  id                String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orderId           String   @map("order_id") @db.Uuid
+  provider          String
+  providerReference String   @map("provider_reference")
+  amountMinor       BigInt   @map("amount_minor")
+  currency          String
+  status            String   @default("PENDING")
+  verifiedAt        DateTime? @map("verified_at") @db.Timestamptz(6)
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  order             Order    @relation(fields: [orderId], references: [id], onDelete: Restrict)
+
+  @@unique([provider, providerReference])
+  @@map("payments")
+}
+
+model SellerApplication {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId       String    @unique @map("user_id") @db.Uuid
+  businessName String    @map("business_name")
+  about        String
+  status       String    @default("PENDING")
+  submittedAt  DateTime  @default(now()) @map("submitted_at") @db.Timestamptz(6)
+  reviewedAt   DateTime? @map("reviewed_at") @db.Timestamptz(6)
+
+  @@map("seller_applications")
+}
+
+model OrderMessage {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orderId   String   @map("order_id") @db.Uuid
+  senderId  String   @map("sender_id") @db.Uuid
+  body      String
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId, createdAt], map: "order_messages_order_created_idx")
+  @@map("order_messages")
+}
+
+model Review {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orderId     String   @unique @map("order_id") @db.Uuid
+  buyerId     String   @map("buyer_id") @db.Uuid
+  sellerId    String   @map("seller_id") @db.Uuid
+  rating      Int
+  body        String
+  isPublished Boolean  @default(false) @map("is_published")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Restrict)
+
+  @@map("reviews")
+}
+
+model AuditLog {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  actorId   String?  @map("actor_id") @db.Uuid
+  action    String
+  entity    String
+  entityId  String?  @map("entity_id") @db.Uuid
+  metadata  Json     @default("{}") @db.JsonB
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("audit_logs")
 }
