@@ -67,7 +67,7 @@ export function AdminSidebar() {
 
   return (
     <>
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 lg:top-16 border-e border-white/[0.06] bg-vortex-black/60 backdrop-blur-xl">
+      <aside className="vortex-desktop-nav hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 lg:top-16 border-e">
         <nav aria-label={ar ? "قائمة الإدارة" : "Administration menu"} className="flex-1 overflow-y-auto py-6 px-3">
           {sections.map((section) => (
             <div key={section.group} className="mb-6">
@@ -102,7 +102,7 @@ export function AdminSidebar() {
         </nav>
       </aside>
 
-      <nav aria-label={ar ? "التنقل الإداري" : "Administration navigation"} className="fixed inset-x-0 bottom-0 z-50 border-t border-white/[0.08] bg-vortex-black px-2 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:hidden">
+      <nav aria-label={ar ? "التنقل الإداري" : "Administration navigation"} className="vortex-mobile-nav fixed inset-x-0 bottom-0 z-50 px-2 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:hidden">
         <ul className="mx-auto flex max-w-full snap-x snap-mandatory gap-1 overflow-x-auto">
           {sections.flatMap((section) => section.items).map((item) => {
             const active = pathname === item.href || pathname.startsWith(item.href + '/');
