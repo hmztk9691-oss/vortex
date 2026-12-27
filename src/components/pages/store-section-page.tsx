@@ -3,6 +3,7 @@ import { StorePageExperience } from '@/components/pages/store-page-experience';
 import { Link } from '@/i18n/navigation';
 import { games, type GameSeed } from '@/lib/mock-data';
 import { GameCard } from '@/components/marketplace/game-card';
+import { attachGameArtwork } from '@/lib/game-artwork';
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/supabase/config';
 import { getAuthorizationContext } from '@/lib/auth/authorization';
@@ -244,8 +245,11 @@ export async function StoreSectionPage({locale,segments,searchQuery = ''}:Props)
   }
 
   const gameDirectory = catalogFailed ? [] : (isSupabaseConfigured() ? publicGames : games);
+  const gamesWithArtwork = normalizedQuery && !catalogFailed
+    ? await attachGameArtwork(gameDirectory)
+    : gameDirectory;
   const matchingGames = normalizedQuery
-    ? gameDirectory.filter((game) => `${game.name} ${game.slug}`.toLocaleLowerCase(lang).includes(normalizedQuery.toLocaleLowerCase(lang)))
+    ? gamesWithArtwork.filter((game) => `${game.name} ${game.slug}`.toLocaleLowerCase(lang).includes(normalizedQuery.toLocaleLowerCase(lang)))
     : [];
   const isAuth = ['login','register','forgot-password'].includes(key);
   const isCart = key === 'cart';
