@@ -355,7 +355,7 @@ with check (
     select 1 from public.orders o
     where o.id = order_id
       and o.buyer_id = (select auth.uid())
-      and o.seller_id = seller_id
+      and o.seller_id = reviews.seller_id
       and o.status = 'COMPLETED'
   )
 );
