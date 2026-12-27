@@ -311,7 +311,7 @@ export async function StoreSectionPage({locale,segments,searchQuery = ''}:Props)
         ) : gameDirectory.length === 0 ? (
           <EmptyPanel title={tr('No active games yet','لا توجد ألعاب نشطة حالياً')} description={tr('Games will appear here after they are activated by the marketplace team.','ستظهر الألعاب هنا بعد تفعيلها من إدارة السوق.')}/>
         ) : (
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">{gameDirectory.map(game=><GameCard key={game.id} game={game} label={tr('Explore game','اكتشف اللعبة')}/>)}</div>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">{gameDirectory.map(game=><GameCard key={game.id} game={game}/>)}</div>
         )}
       </section>}
 
@@ -337,7 +337,7 @@ export async function StoreSectionPage({locale,segments,searchQuery = ''}:Props)
           : !normalizedQuery
             ? <EmptyPanel title={tr('Start with a search','ابدأ بالبحث')} description={tr('Use the search field above to find games and published products.','استخدم مربع البحث بالأعلى للعثور على الألعاب والمنتجات المنشورة.')}/>
             : <div className="space-y-8">
-              {matchingGames.length > 0 && <div><h3 className="mb-3 text-sm font-bold text-white">{tr('Games','الألعاب')}</h3><div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">{matchingGames.map(game=><GameCard key={game.id} game={game} label={tr('Explore game','اكتشف اللعبة')}/>)}</div></div>}
+              {matchingGames.length > 0 && <div><h3 className="mb-3 text-sm font-bold text-white">{tr('Games','الألعاب')}</h3><div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">{matchingGames.map(game=><GameCard key={game.id} game={game}/>)}</div></div>}
               {publicListings.length > 0 && <div><h3 className="mb-3 text-sm font-bold text-white">{tr('Products','المنتجات')}</h3><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{publicListings.map(listing=><ListingCard key={listing.id} listing={listing} lang={lang}/>)}</div></div>}
               {matchingGames.length === 0 && publicListings.length === 0 && <EmptyPanel title={tr('No matching results','لا توجد نتائج مطابقة')} description={tr('Try a different name or search term.','جرّب اسماً أو عبارة بحث مختلفة.')}/>}
             </div>}
