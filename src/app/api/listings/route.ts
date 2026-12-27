@@ -140,6 +140,50 @@ export async function POST(request: NextRequest) {
 
   try {
     const supabase = await createClient();
+
+    const { data: game, error: gameError } = await supabase
+      .from('games')
+      .select('id')
+      .eq('id', parsed.data.gameId)
+      .eq('is_active', true)
+      .maybeSingle();
+
+    if (gameError) {
+      console.error('[listings.create] game validation failed', { code: gameError.code });
+      return NextResponse.json(
+        { error: 'Unable to validate the selected game right now.' },
+        { status: 503, headers: NO_STORE },
+      );
+    }
+    if (!game) {
+      return NextResponse.json(
+        { error: 'Select an active game.' },
+        { status: 400, headers: NO_STORE },
+      );
+    }
+
+    const { data: category, error: categoryError } = await supabase
+      .from('categories')
+      .select('id')
+      .eq('id', parsed.data.categoryId)
+      .eq('game_id', parsed.data.gameId)
+      .eq('is_active', true)
+      .maybeSingle();
+
+    if (categoryError) {
+      console.error('[listings.create] category validation failed', { code: categoryError.code });
+      return NextResponse.json(
+        { error: 'Unable to validate the selected category right now.' },
+        { status: 503, headers: NO_STORE },
+      );
+    }
+    if (!category) {
+      return NextResponse.json(
+        { error: 'Select an active category belonging to the chosen game.' },
+        { status: 400, headers: NO_STORE },
+      );
+    }
+
     const { data, error } = await supabase
       .from('listings')
       .insert({
@@ -160,7 +204,7 @@ export async function POST(request: NextRequest) {
       console.error('[listings.create] database insert failed', { code: error?.code });
       return NextResponse.json(
         { error: 'Unable to create listing. Check seller approval and listing details.' },
-        { status: 400, headers: NO_STORE },
+        { status: 500, headers: NO_STORE },
       );
     }
 
