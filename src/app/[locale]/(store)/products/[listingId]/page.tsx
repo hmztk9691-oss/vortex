@@ -33,7 +33,17 @@ export default async function ProductDetailPage({
 }) {
   const { locale, listingId } = await params;
   const ar = locale === 'ar';
-  if (!isSupabaseConfigured()) notFound();
+  if (!isSupabaseConfigured()) {
+    return (
+      <main className="mx-auto flex min-h-[60vh] max-w-3xl items-center px-4 py-16">
+        <section role="alert" className="vortex-card w-full p-8 text-center">
+          <h1 className="text-xl font-bold text-white">{ar ? 'السوق غير متاح حالياً' : 'Marketplace unavailable'}</h1>
+          <p className="mt-3 text-sm leading-6 text-vortex-muted">{ar ? 'قاعدة بيانات السوق غير متصلة حالياً.' : 'The marketplace database is not connected.'}</p>
+          <Link href="/marketplace" className="vortex-button-primary mt-6 inline-flex h-11 items-center justify-center px-5 text-sm">{ar ? 'العودة للسوق' : 'Back to marketplace'}</Link>
+        </section>
+      </main>
+    );
+  }
 
   const supabase = await createClient();
   const { data: listing, error } = await supabase
@@ -45,16 +55,36 @@ export default async function ProductDetailPage({
 
   if (error) {
     console.error('[product.detail] listing query failed', { code: error.code });
-    notFound();
+    return (
+      <main className="mx-auto flex min-h-[60vh] max-w-3xl items-center px-4 py-16">
+        <section role="alert" className="vortex-card w-full p-8 text-center">
+          <h1 className="text-xl font-bold text-white">{ar ? 'تعذر تحميل العرض' : 'Unable to load listing'}</h1>
+          <p className="mt-3 text-sm leading-6 text-vortex-muted">{ar ? 'حدث خطأ أثناء تحميل بيانات العرض. حاول مرة أخرى لاحقاً.' : 'A database error prevented this listing from loading. Please try again later.'}</p>
+          <Link href="/marketplace" className="vortex-button-primary mt-6 inline-flex h-11 items-center justify-center px-5 text-sm">{ar ? 'العودة للسوق' : 'Back to marketplace'}</Link>
+        </section>
+      </main>
+    );
   }
   if (!listing) notFound();
 
   const row = listing as ListingRow;
-  const [{ data: game }, { data: category }] = await Promise.all([
+  const [{ data: game, error: gameError }, { data: category, error: categoryError }] = await Promise.all([
     supabase.from('games').select('slug, name').eq('id', row.game_id).eq('is_active', true).maybeSingle(),
     supabase.from('categories').select('slug, name').eq('id', row.category_id).eq('game_id', row.game_id).eq('is_active', true).maybeSingle(),
   ]);
 
+  if (gameError || categoryError) {
+    console.error('[product.detail] related record query failed', { gameCode: gameError?.code, categoryCode: categoryError?.code });
+    return (
+      <main className="mx-auto flex min-h-[60vh] max-w-3xl items-center px-4 py-16">
+        <section role="alert" className="vortex-card w-full p-8 text-center">
+          <h1 className="text-xl font-bold text-white">{ar ? 'تعذر تحميل تفاصيل العرض' : 'Unable to load listing details'}</h1>
+          <p className="mt-3 text-sm leading-6 text-vortex-muted">{ar ? 'تعذر تحميل بيانات اللعبة أو التصنيف المرتبط بالعرض.' : 'The related game or category data could not be loaded.'}</p>
+          <Link href="/marketplace" className="vortex-button-primary mt-6 inline-flex h-11 items-center justify-center px-5 text-sm">{ar ? 'العودة للسوق' : 'Back to marketplace'}</Link>
+        </section>
+      </main>
+    );
+  }
   if (!game || !category) notFound();
 
   const typeLabel = row.listing_type === 'GAME_TOPUP'
