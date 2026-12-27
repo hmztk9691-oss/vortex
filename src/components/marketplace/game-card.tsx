@@ -1,22 +1,46 @@
+import { ArrowUpRight } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import type { GameSeed } from '@/lib/mock-data';
 
 export function GameCard({ game }: { game: GameSeed }) {
-  const initials = game.name.split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase();
+  const initials = game.name
+    .split(/\\s+/)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join('')
+    .toUpperCase();
+  const contained = game.imageFit === 'contain';
+
   return (
-    <Link href={"/games/" + game.slug} className="group vortex-card overflow-hidden block card-hover">
-      <div className="relative aspect-[16/9] overflow-hidden bg-vortex-black-3">
+    <Link
+      href={`/games/${game.slug}`}
+      className="group vortex-card game-card block"
+      aria-label={game.name}
+    >
+      <div className={`game-card-art relative aspect-[16/10] overflow-hidden ${contained ? 'game-card-art-contained' : ''}`}>
         {game.imageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={game.imageUrl} alt={game.name} className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.02]" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+          <img
+            src={game.imageUrl}
+            alt={game.name}
+            className={`h-full w-full transition-transform duration-300 group-hover:scale-[1.045] ${contained ? 'game-card-image-contain' : 'game-card-image-cover'}`}
+            loading="lazy"
+            decoding="async"
+            referrerPolicy="no-referrer"
+          />
         ) : (
-          <div className="flex h-full items-center justify-center bg-[#10090B]">
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-vortex-red/30 bg-black/40 font-display text-2xl font-black text-vortex-red">{initials}</div>
+          <div className="flex h-full items-center justify-center">
+            <div className="game-card-initials">{initials}</div>
           </div>
         )}
+        <div className="game-card-art-shade" />
+        <span className="game-card-kicker">VORTEX / GAME</span>
       </div>
-      <div className="p-3.5">
-        <h3 className="truncate text-sm font-bold text-white">{game.name}</h3>
+      <div className="game-card-footer">
+        <h3 className="min-w-0 truncate text-[13px] font-bold text-white sm:text-sm">{game.name}</h3>
+        <span className="game-card-arrow" aria-hidden="true">
+          <ArrowUpRight className="h-4 w-4" />
+        </span>
       </div>
     </Link>
   );
