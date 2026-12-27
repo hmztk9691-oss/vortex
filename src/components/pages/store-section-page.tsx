@@ -221,8 +221,10 @@ export async function StoreSectionPage({locale,segments,searchQuery = ''}:Props)
       }
       let query = supabase
         .from('listings')
-        .select('id, title, description, price_minor, currency, listing_type, games!inner(name, slug), categories!inner(name, slug)')
+        .select('id, title, description, price_minor, currency, listing_type, games!inner(name, slug, is_active), categories!inner(name, slug, is_active)')
         .eq('status', 'ACTIVE')
+        .eq('games.is_active', true)
+        .eq('categories.is_active', true)
         .order('created_at', { ascending: false })
         .limit(24);
 
