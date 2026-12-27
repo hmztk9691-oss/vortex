@@ -63,7 +63,7 @@ export async function PATCH(
 
     if (error) {
       console.error('[listings.update] database update failed', { code: error.code });
-      return NextResponse.json({ error: 'Unable to update this listing.' }, { status: 400, headers: NO_STORE });
+      return NextResponse.json({ error: 'Unable to update this listing right now.' }, { status: 503, headers: NO_STORE });
     }
     if (!data) {
       return NextResponse.json({ error: 'Listing not found or no longer editable.' }, { status: 404, headers: NO_STORE });
