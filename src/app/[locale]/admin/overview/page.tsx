@@ -1,157 +1,64 @@
-import { getTranslations } from 'next-intl/server';
-import { ArrowRight } from 'lucide-react';
+import { getLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import {
-  adminStats, revenueData, pendingItems, recentOrders, activityFeed,
-} from '@/lib/mock-admin-data';
-import { StatCard } from '@/components/admin/stat-card';
+import { ArrowUpRight, ShieldCheck, Activity, Package, CreditCard, ShoppingBag, Users, Wallet } from 'lucide-react';
+
+const destinations = [
+  { href: '/admin/orders', en: 'Order operations', ar: 'إدارة الطلبات', detailEn: 'Review order lifecycle and seller assignment.', detailAr: 'مراجعة حالة الطلبات وتعيين البائعين.', icon: ShoppingBag },
+  { href: '/admin/products', en: 'Listing moderation', ar: 'مراجعة المنتجات', detailEn: 'Prepare the product review workspace.', detailAr: 'مساحة مراجعة المنتجات واعتمادها.', icon: Package },
+  { href: '/admin/payments', en: 'Payment review', ar: 'مراجعة المدفوعات', detailEn: 'Manual transfer verification workflow.', detailAr: 'مراجعة التحويلات اليدوية والتحقق منها.', icon: CreditCard },
+  { href: '/admin/payouts', en: 'Seller payouts', ar: 'مستحقات البائعين', detailEn: 'Reconcile partial and batched payouts.', detailAr: 'تسوية المستحقات والدفعات الجزئية والمجمعة.', icon: Wallet },
+  { href: '/admin/users', en: 'User accounts', ar: 'حسابات المستخدمين', detailEn: 'Account and role review workspace.', detailAr: 'مراجعة الحسابات والأدوار والصلاحيات.', icon: Users },
+  { href: '/admin/reports', en: 'Reports & audit', ar: 'التقارير وسجل المراجعة', detailEn: 'Build reporting from verified records.', detailAr: 'التقارير المبنية على السجلات المعتمدة.', icon: Activity },
+];
 
 export default async function AdminOverviewPage() {
-  const t = await getTranslations('admin');
-  const maxRevenue = Math.max(...revenueData.map((d) => d.value));
-
-  return (
-    <div className="space-y-6">
-      {/* Stats grid */}
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-        {adminStats.map((s, i) => (
-          <StatCard
-            key={s.key}
-            label={t(`stats.${s.key}`)}
-            value={s.value}
-            change={s.change}
-            positive={s.positive}
-            delay={i * 80}
-          />
-        ))}
+  const locale = await getLocale();
+  const ar = locale === 'ar';
+  const copy = ar ? {
+    eyebrow: 'مساحة الإدارة / نظرة عامة',
+    title: 'مركز إدارة VORTEX',
+    intro: 'واجهة الإدارة جاهزة بصرياً. ستظهر الأرقام والعمليات هنا بعد ربط مصادر البيانات المعتمدة.',
+    preview: 'معاينة تصميم — بيانات غير متصلة',
+    integrity: 'سلامة البيانات أولاً',
+    integrityText: 'لن نعرض أرقام مبيعات أو أرصدة أو مستخدمين تجريبية على أنها بيانات حقيقية. جميع مؤشرات الأداء تظل فارغة حتى تتصل بمصدر موثوق.',
+    workspace: 'مساحات العمل',
+    workspaceText: 'انتقل إلى القسم المطلوب لمراجعة تصميمه وحالاته الفارغة.',
+    status: 'بانتظار ربط البيانات',
+    metrics: ['المستخدمون','الطلبات','المدفوعات','مستحقات البائعين'],
+    metricNotes: ['لا توجد بيانات متصلة','لا توجد بيانات متصلة','لا توجد بيانات متصلة','لا توجد بيانات متصلة'],
+  } : {
+    eyebrow: 'ADMIN / OVERVIEW',
+    title: 'VORTEX Control Center',
+    intro: 'The administration interface is visually prepared. Verified operational data will appear here after approved data sources are connected.',
+    preview: 'DESIGN PREVIEW — DATA NOT CONNECTED',
+    integrity: 'Data integrity first',
+    integrityText: 'No demo sales, balances or user counts are presented as real business metrics. Operational figures remain blank until connected to an authorized source.',
+    workspace: 'Workspaces',
+    workspaceText: 'Open a section to review its layout and empty states.',
+    status: 'Awaiting data connection',
+    metrics: ['Users','Orders','Payments','Seller payable'],
+    metricNotes: ['No connected records','No connected records','No connected records','No connected records'],
+  };
+  return <div className="space-y-7">
+    <header className="space-y-3">
+      <p className="tech-label text-vortex-red">{copy.eyebrow}</p>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="max-w-2xl"><h2 className="vortex-section-title text-2xl font-black text-white sm:text-3xl">{copy.title}</h2><p className="mt-3 text-sm leading-6 text-vortex-muted">{copy.intro}</p></div>
+        <span className="rounded-lg border border-vortex-yellow/30 bg-vortex-yellow/10 px-3 py-2 text-[10px] font-bold tracking-wider text-vortex-yellow">{copy.preview}</span>
       </div>
-
-      {/* Revenue chart + Pending */}
-      <div className="grid lg:grid-cols-3 gap-4">
-        <div className="lg:col-span-2 glass rounded-xl p-6">
-          <div className="mb-6">
-            <h2 className="font-display font-bold text-white text-lg">
-              {t('revenueChart.title')}
-            </h2>
-            <p className="text-vortex-muted text-xs mt-1">
-              {t('revenueChart.subtitle')}
-            </p>
-          </div>
-          <div className="flex items-end justify-between gap-2 h-48">
-            {revenueData.map((d, i) => {
-              const h = (d.value / maxRevenue) * 100;
-              return (
-                <div key={d.day} className="flex-1 flex flex-col items-center gap-2">
-                  <div className="w-full flex items-end h-full">
-                    <div
-                      className="w-full bg-vortex-red hover:bg-vortex-red-hover rounded-t transition-all duration-500 animate-fade-up"
-                      style={{
-                        height: `${h}%`,
-                        animationDelay: `${i * 100}ms`,
-                      }}
-                    />
-                  </div>
-                  <span className="tech-label text-vortex-muted">{d.day}</span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="glass rounded-xl p-6">
-          <h2 className="font-display font-bold text-white text-lg mb-4">
-            {t('pending.title')}
-          </h2>
-          <div className="space-y-2">
-            {pendingItems.map((item) => (
-              <Link
-                key={item.key}
-                href={item.href}
-                className="flex items-center justify-between p-3 rounded-lg bg-vortex-black-3/50 hover:bg-vortex-black-3 border border-white/[0.06] hover:border-vortex-red/30 transition-all group"
-              >
-                <span className="text-sm text-white">
-                  {t(`pending.${item.key}`)}
-                </span>
-                <div className="flex items-center gap-2">
-                  <span className="font-display font-black text-vortex-yellow text-lg">
-                    {item.count}
-                  </span>
-                  <ArrowRight className="h-4 w-4 text-vortex-muted group-hover:text-white transition-colors rtl:rotate-180" />
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
+    </header>
+    <section className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+      {copy.metrics.map((label, i) => <div key={label} className="vortex-card min-w-0 p-4 sm:p-5"><p className="text-xs text-vortex-muted">{label}</p><p className="mt-3 font-display text-2xl font-black text-white">—</p><p className="mt-2 text-[11px] leading-4 text-vortex-muted">{copy.metricNotes[i]}</p></div>)}
+    </section>
+    <section className="vortex-card p-5 sm:p-6">
+      <div className="flex items-start gap-3"><ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-vortex-yellow"/><div><h3 className="font-semibold text-white">{copy.integrity}</h3><p className="mt-2 max-w-3xl text-sm leading-6 text-vortex-muted">{copy.integrityText}</p></div></div>
+    </section>
+    <section className="space-y-4">
+      <div><h3 className="vortex-section-title text-lg font-bold text-white">{copy.workspace}</h3><p className="mt-1 text-xs text-vortex-muted">{copy.workspaceText}</p></div>
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        {destinations.map(({href,en,ar:arTitle,detailEn,detailAr,icon:Icon}) => <Link key={href} href={href} className="vortex-card group flex min-h-32 items-start gap-3 p-4"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03]"><Icon className="h-5 w-5 text-vortex-yellow"/></span><span className="min-w-0 flex-1"><span className="block text-sm font-semibold text-white">{ar ? arTitle : en}</span><span className="mt-2 block text-xs leading-5 text-vortex-muted">{ar ? detailAr : detailEn}</span></span><ArrowUpRight className="h-4 w-4 shrink-0 text-vortex-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-vortex-yellow"/></Link>)}
       </div>
-
-      {/* Recent orders + Activity */}
-      <div className="grid lg:grid-cols-3 gap-4">
-        <div className="lg:col-span-2 glass rounded-xl p-6">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="font-display font-bold text-white text-lg">
-              {t('recentOrders.title')}
-            </h2>
-            <Link
-              href="/admin/orders"
-              className="text-xs text-vortex-muted hover:text-white transition-colors inline-flex items-center gap-1"
-            >
-              {t('recentOrders.viewAll')}
-              <ArrowRight className="h-3 w-3 rtl:rotate-180" />
-            </Link>
-          </div>
-          <div className="overflow-x-auto -mx-2">
-            <table className="w-full">
-              <thead>
-                <tr className="border-b border-white/[0.06]">
-                  <th className="text-start text-xs font-medium text-vortex-muted pb-2 px-2">{t('table.order')}</th>
-                  <th className="text-start text-xs font-medium text-vortex-muted pb-2 px-2">{t('table.buyer')}</th>
-                  <th className="text-start text-xs font-medium text-vortex-muted pb-2 px-2">{t('table.seller')}</th>
-                  <th className="text-start text-xs font-medium text-vortex-muted pb-2 px-2">{t('table.amount')}</th>
-                  <th className="text-start text-xs font-medium text-vortex-muted pb-2 px-2">{t('table.status')}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {recentOrders.map((order) => (
-                  <tr key={order.id} className="border-b border-white/[0.04] last:border-0">
-                    <td className="py-3 px-2 text-sm text-white font-mono">{order.id}</td>
-                    <td className="py-3 px-2 text-sm text-white">{order.buyer}</td>
-                    <td className="py-3 px-2 text-sm text-vortex-muted">{order.seller}</td>
-                    <td className="py-3 px-2 text-sm text-vortex-yellow font-semibold">
-                      EGP {order.amount.toLocaleString()}
-                    </td>
-                    <td className="py-3 px-2">
-                      <span className={`text-xs px-2 py-0.5 rounded ${
-                        order.status === 'completed' ? 'bg-vortex-red/15 text-white' :
-                        order.status === 'processing' ? 'bg-white/10 text-white' :
-                        'bg-vortex-black-4 text-vortex-muted'
-                      }`}>
-                        {t(`status.${order.status}`)}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div className="glass rounded-xl p-6">
-          <h2 className="font-display font-bold text-white text-lg mb-4">
-            {t('activity.title')}
-          </h2>
-          <ul className="space-y-4">
-            {activityFeed.map((item) => (
-              <li key={item.id} className="flex gap-3">
-                <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-vortex-red shrink-0" />
-                <div className="min-w-0">
-                  <p className="text-sm text-white leading-snug">{item.text}</p>
-                  <p className="text-xs text-vortex-muted mt-0.5">{item.time}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </div>
-  );
+    </section>
+    <p className="text-[11px] leading-5 text-vortex-muted">{copy.status}</p>
+  </div>;
 }
