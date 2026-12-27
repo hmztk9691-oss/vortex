@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
 import type { LucideIcon } from 'lucide-react';
@@ -58,16 +58,21 @@ const sections: AdminNavSection[] = [
 
 export function AdminSidebar() {
   const t = useTranslations('admin.nav');
+  const locale = useLocale();
+  const ar = locale === 'ar';
   const pathname = usePathname();
+  const groupLabels: Record<string, string> = ar
+    ? { main: 'الرئيسية', marketplace: 'السوق', transactions: 'المعاملات', system: 'النظام' }
+    : { main: 'Main', marketplace: 'Marketplace', transactions: 'Transactions', system: 'System' };
 
   return (
     <>
       <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 lg:top-16 border-e border-white/[0.06] bg-vortex-black/60 backdrop-blur-xl">
-        <nav className="flex-1 overflow-y-auto py-6 px-3">
+        <nav aria-label={ar ? "قائمة الإدارة" : "Administration menu"} className="flex-1 overflow-y-auto py-6 px-3">
           {sections.map((section) => (
             <div key={section.group} className="mb-6">
               <div className="px-3 mb-2">
-                <span className="tech-label text-vortex-muted">{section.group}</span>
+                <span className="tech-label text-vortex-muted">{groupLabels[section.group]}</span>
               </div>
               <ul className="space-y-0.5">
                 {section.items.map((item) => {
@@ -97,7 +102,7 @@ export function AdminSidebar() {
         </nav>
       </aside>
 
-      <nav aria-label="Admin navigation" className="fixed inset-x-0 bottom-0 z-50 border-t border-white/[0.08] bg-vortex-black px-2 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:hidden">
+      <nav aria-label={ar ? "التنقل الإداري" : "Administration navigation"} className="fixed inset-x-0 bottom-0 z-50 border-t border-white/[0.08] bg-vortex-black px-2 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:hidden">
         <ul className="mx-auto flex max-w-full snap-x snap-mandatory gap-1 overflow-x-auto">
           {sections.flatMap((section) => section.items).map((item) => {
             const active = pathname === item.href || pathname.startsWith(item.href + '/');
