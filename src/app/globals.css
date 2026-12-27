@@ -6,8 +6,8 @@
 
 :root {
   /* ============================================
-     VORTEX — 4 COLORS ONLY
-     black · red · white · yellow
+     VORTEX — CORE PALETTE
+     black · red · white · platinum · yellow
      yellow is reserved for: PRICE + RATING only
      ============================================ */
   --vortex-black: #08090B;
@@ -17,6 +17,7 @@
   --vortex-red: #A30F2D;
   --vortex-red-hover: #C51C3D;
   --vortex-white: #F7F8FA;
+  --vortex-platinum: #C5CBD5;
   --vortex-yellow: #F3C969;
   --vortex-muted: #969DA9;
   --vortex-border: rgba(205, 213, 225, 0.10);
@@ -64,6 +65,7 @@
   --color-vortex-red: var(--vortex-red);
   --color-vortex-red-hover: var(--vortex-red-hover);
   --color-vortex-white: var(--vortex-white);
+  --color-vortex-platinum: var(--vortex-platinum);
   --color-vortex-yellow: var(--vortex-yellow);
   --color-vortex-muted: var(--vortex-muted);
   --color-vortex-border: var(--vortex-border);
@@ -111,7 +113,7 @@
 }
 
 html, body {
-  background-color: var(--vortex-white);
+  background-color: var(--vortex-black);
   color: var(--vortex-white);
 }
 html[lang="ar"] {
