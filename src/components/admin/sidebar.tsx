@@ -57,6 +57,7 @@ export function AdminSidebar() {
   const pathname = usePathname();
 
   return (
+    <>
     <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 lg:top-16 border-e border-white/[0.06] bg-vortex-black/60 backdrop-blur-xl">
       <nav className="flex-1 overflow-y-auto py-6 px-3">
         {sections.map((section, si) => (
@@ -114,5 +115,6 @@ export function AdminSidebar() {
         })}
       </ul>
     </nav>
+    </>
   );
 }
