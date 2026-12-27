@@ -17,7 +17,7 @@
   --vortex-red: #A40018;
   --vortex-red-hover: #C4001C;
   --vortex-white: #FFFFFF;
-  --vortex-yellow: #FFC900;
+  --vortex-yellow: #FFD400;
   --vortex-muted: #8A8A8A;
   --vortex-border: rgba(255, 255, 255, 0.08);
   --vortex-border-strong: rgba(255, 255, 255, 0.14);
@@ -39,8 +39,8 @@
   --card-foreground: var(--vortex-white);
   --popover: var(--vortex-black-2);
   --popover-foreground: var(--vortex-white);
-  --primary: var(--vortex-red);
-  --primary-foreground: var(--vortex-white);
+  --primary: var(--vortex-yellow);
+  --primary-foreground: #0A0A0A;
   --secondary: var(--vortex-black-3);
   --secondary-foreground: var(--vortex-white);
   --muted: var(--vortex-black-3);
@@ -51,7 +51,7 @@
   --destructive-foreground: var(--vortex-white);
   --border: var(--vortex-border);
   --input: var(--vortex-border);
-  --ring: var(--vortex-red);
+  --ring: var(--vortex-yellow);
   --radius: 0.5rem;
   color-scheme: dark;
 }
@@ -99,8 +99,8 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --font-sans: var(--font-inter), var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-orbitron), var(--font-inter), var(--font-cairo), sans-serif;
+  --font-sans: var(--font-inter), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-orbitron), var(--font-inter), var(--font-arabic), sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --radius-sm: calc(var(--radius) * 0.6);
@@ -113,6 +113,13 @@
 html, body {
   background-color: var(--vortex-black);
   color: var(--vortex-white);
+}
+html[lang="ar"] {
+  --font-sans: var(--font-arabic), var(--font-inter), sans-serif;
+  --font-display: var(--font-arabic), var(--font-inter), sans-serif;
+}
+html[lang="ar"] body {
+  font-family: var(--font-arabic), var(--font-inter), sans-serif;
 }
 body {
   font-family: var(--font-sans);
@@ -150,9 +157,9 @@ body {
 
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(12px);
+  transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
@@ -189,8 +196,7 @@ body {
    ============================================ */
 .glass {
   background: rgba(255, 255, 255, 0.025);
-  -webkit-backdrop-filter: blur(10px) saturate(140%);
-  backdrop-filter: blur(10px) saturate(140%);
+  /* Avoid backdrop filtering during scroll on mobile GPUs. */
   border: 1px solid rgba(255, 255, 255, 0.07);
   transition: background 0.25s ease, border-color 0.25s ease;
 }
@@ -200,13 +206,12 @@ body {
 }
 .glass-strong {
   background: rgba(255, 255, 255, 0.04);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  backdrop-filter: blur(16px) saturate(160%);
+  /* Keep strong surfaces lightweight on mobile GPUs. */
   border: 1px solid rgba(255, 255, 255, 0.09);
 }
 
 /* Scroll optimization */
-html { scroll-behavior: smooth; }
+html { scroll-behavior: auto; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -214,6 +219,64 @@ html { scroll-behavior: smooth; }
   .animate-float, .animate-fade-up { animation: none; }
 }
 
-/* GPU hint for cards that hover-transform (only when needed) */
-.card-hover { will-change: transform; }
-.card-hover:hover { will-change: transform, border-color; }
+/* Avoid persistent compositor layers on every card. */
+.card-hover { will-change: auto; }
+@media (hover: hover) and (pointer: fine) {
+  .card-hover:hover { transform: translateY(-2px); }
+}
+
+
+/* VORTEX visual system: restrained surfaces, clear hierarchy, fast scrolling. */
+.brand-wordmark {
+  font-family: var(--font-orbitron), ui-sans-serif, sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-shadow: 0 0 22px rgba(164, 0, 24, 0.18);
+}
+
+.vortex-card {
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.025);
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .vortex-card:hover {
+    border-color: rgba(255, 212, 0, 0.28);
+    background: rgba(255, 255, 255, 0.04);
+  }
+}
+.vortex-button-primary {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--vortex-yellow);
+  border-radius: 0.75rem;
+  background: var(--vortex-yellow);
+  padding-inline: 1.25rem;
+  color: var(--vortex-black);
+  font-size: 0.875rem;
+  font-weight: 800;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+.vortex-button-primary:hover { background: #FFE04A; border-color: #FFE04A; }
+.vortex-button-primary:disabled { cursor: not-allowed; opacity: 0.48; }
+.vortex-button-primary:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.vortex-card:focus-visible { outline: 2px solid var(--vortex-yellow); outline-offset: 3px; }
+.vortex-section-title { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.025em; }
+@media (prefers-reduced-motion: reduce) {
+  .vortex-card, .vortex-button-primary { transition: none; }
+}
+
+html[lang="ar"] .tech-label {
+  font-family: var(--font-arabic), sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+html[lang="ar"] .brand-wordmark {
+  direction: ltr;
+  unicode-bidi: isolate;
+}

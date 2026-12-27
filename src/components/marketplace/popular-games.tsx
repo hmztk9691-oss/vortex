@@ -12,7 +12,7 @@ export async function PopularGames() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex items-end justify-between mb-8">
           <div>
-            <h2 className="font-display font-black text-2xl md:text-3xl text-white">
+            <h2 className="vortex-section-title font-display text-2xl md:text-3xl text-white">
               {t('title')}
             </h2>
             <p className="text-vortex-muted mt-1.5 text-sm">{t('subtitle')}</p>
@@ -29,7 +29,7 @@ export async function PopularGames() {
         {/* No per-card Reveal — single parent reveal = smoother scroll */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {games.map((game) => (
-            <GameCard key={game.id} game={game} />
+            <GameCard key={game.id} game={game} label={t('exploreGame')} />
           ))}
         </div>
       </div>

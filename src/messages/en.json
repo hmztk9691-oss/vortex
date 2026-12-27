@@ -17,7 +17,8 @@
     "close": "Close",
     "currency": "EGP",
     "viewAll": "View All",
-    "learnMore": "Learn More"
+    "learnMore": "Learn More",
+    "cart": "Cart"
   },
   "nav": {
     "home": "Home",
@@ -34,7 +35,7 @@
     "english": "English"
   },
   "home": {
-    "heroBadge": "10,000+ digital products",
+    "heroBadge": "A gaming marketplace built around clear orders",
     "heroTitle": "The Ultimate Gaming Marketplace",
     "heroSubtitle": "Buy and sell everything gaming in one place",
     "heroSearchPlaceholder": "Search games, top-ups, accounts...",
@@ -42,8 +43,9 @@
     "becomeSeller": "Start Selling",
     "popularGames": {
       "title": "Popular Games",
-      "subtitle": "Most searched games on VORTEX",
-      "viewAll": "View All Games"
+      "subtitle": "Explore the games listed on VORTEX",
+      "viewAll": "View All Games",
+      "exploreGame": "Explore game"
     },
     "latestProducts": {
       "title": "Latest Products",
@@ -76,23 +78,23 @@
       "viewAll": "Visit Community"
     },
     "trust": {
-      "title": "Why Choose VORTEX?",
-      "subtitle": "Built for gamers, by gamers",
+      "title": "Marketplace safeguards",
+      "subtitle": "Features being prepared before launch",
       "secure": {
-        "title": "Secure Transactions",
-        "description": "Every payment is protected"
+        "title": "Payment review",
+        "description": "Manual transfer checks before confirmation"
       },
       "verified": {
-        "title": "Verified Sellers",
-        "description": "All sellers are reviewed before selling"
+        "title": "Seller review",
+        "description": "Seller approval workflows are being prepared"
       },
       "fast": {
-        "title": "Fast Delivery",
-        "description": "Instant digital delivery"
+        "title": "Order tracking",
+        "description": "Clear visibility into fulfilment stages"
       },
       "support": {
-        "title": "24/7 Support",
-        "description": "We're here whenever you need us"
+        "title": "Help center",
+        "description": "Support channels are being prepared"
       }
     },
     "stats": {
@@ -100,7 +102,17 @@
       "sellers": "Sellers",
       "transactions": "Transactions",
       "rating": "Rating"
-    }
+    },
+    "heroCardTitle": "Your next level starts here.",
+    "heroCardEyebrow": "VORTEX / MARKETPLACE",
+    "heroCardDescription": "A focused place to explore games and gaming services.",
+    "heroTrustTitle": "Order transparency",
+    "heroTrustDescription": "Clear order and payment status.",
+    "heroBuiltTitle": "Built for gamers",
+    "heroBuiltDescription": "A focused gaming marketplace.",
+    "heroExploreGames": "Explore games",
+    "heroDiscoverGames": "DISCOVER GAMES",
+    "heroCardTagline": "Find your game. Find your edge."
   },
   "footer": {
     "tagline": "Buy and sell everything gaming in one place.",

@@ -1,0 +1,48 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "vortex",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-27",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "upload_source_maps": true,
+  "preview_urls": true,
+  "ratelimits": [
+    {
+      "name": "AUTH_RATE_LIMITER",
+      "namespace_id": "1001",
+      "simple": {
+        "limit": 5,
+        "period": 60
+      }
+    },
+    {
+      "name": "API_RATE_LIMITER",
+      "namespace_id": "1002",
+      "simple": {
+        "limit": 60,
+        "period": 60
+      }
+    }
+  ],
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "c337fa6b8dfe4513818c8b24fbb000bc",
+      "localConnectionString": "postgresql://build:build@127.0.0.1:5432/vortex"
+    }
+  ],
+  "previews": {
+    "vars": {
+      "APP_ORIGIN": "https://fix-phase-01-stabilization-vortex.hmztk9691.workers.dev"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 {
   "common": {
     "appName": "VORTEX",
-    "tagline": "THE ULTIMATE GAMING MARKETPLACE",
+    "tagline": "السوق المتكامل لعالم الألعاب",
     "loading": "جاري التحميل...",
     "error": "حدث خطأ",
     "empty": "لا يوجد شيء هنا بعد",
@@ -17,7 +17,8 @@
     "close": "إغلاق",
     "currency": "ج.م",
     "viewAll": "عرض الكل",
-    "learnMore": "اعرف أكثر"
+    "learnMore": "اعرف أكثر",
+    "cart": "سلة المشتريات"
   },
   "nav": {
     "home": "الرئيسية",
@@ -31,10 +32,10 @@
     "searchPlaceholder": "ابحث عن ألعاب، منتجات، بائعين...",
     "language": "اللغة",
     "arabic": "العربية",
-    "english": "English"
+    "english": "الإنجليزية"
   },
   "home": {
-    "heroBadge": "أكثر من 10,000 منتج رقمي",
+    "heroBadge": "سوق ألعاب مبني على وضوح الطلبات",
     "heroTitle": "سوق الألعاب النهائي",
     "heroSubtitle": "اشترِ وبِع كل ما يتعلق بالألعاب في مكان واحد",
     "heroSearchPlaceholder": "ابحث عن ألعاب، شحن، حسابات...",
@@ -42,8 +43,9 @@
     "becomeSeller": "ابدأ البيع الآن",
     "popularGames": {
       "title": "الألعاب الأكثر شعبية",
-      "subtitle": "الأكثر بحثاً على VORTEX",
-      "viewAll": "كل الألعاب"
+      "subtitle": "اكتشف الألعاب المدرجة في VORTEX",
+      "viewAll": "كل الألعاب",
+      "exploreGame": "اكتشف اللعبة"
     },
     "latestProducts": {
       "title": "أحدث المنتجات",
@@ -76,23 +78,23 @@
       "viewAll": "زيارة المجتمع"
     },
     "trust": {
-      "title": "لماذا VORTEX؟",
-      "subtitle": "مبني للاعبين، من اللاعبين",
+      "title": "مزايا المنصة",
+      "subtitle": "خصائص يجري تجهيزها قبل الإطلاق",
       "secure": {
-        "title": "معاملات آمنة",
-        "description": "كل عملية دفع محمية"
+        "title": "مراجعة المدفوعات",
+        "description": "التحقق اليدوي من التحويلات قبل اعتمادها"
       },
       "verified": {
-        "title": "بائعون موثقون",
-        "description": "كل بائع يخضع للمراجعة قبل البيع"
+        "title": "مراجعة البائعين",
+        "description": "إجراءات اعتماد البائعين قيد التجهيز"
       },
       "fast": {
-        "title": "تسليم فوري",
-        "description": "تسليم رقمي مباشر"
+        "title": "متابعة الطلبات",
+        "description": "عرض مراحل التنفيذ بوضوح"
       },
       "support": {
-        "title": "دعم 24/7",
-        "description": "معك دائماً وقت ما تحتاج"
+        "title": "مركز المساعدة",
+        "description": "قنوات الدعم قيد التجهيز"
       }
     },
     "stats": {
@@ -100,7 +102,17 @@
       "sellers": "بائع",
       "transactions": "معاملة",
       "rating": "تقييم"
-    }
+    },
+    "heroCardTitle": "مستواك التالي يبدأ من هنا.",
+    "heroCardEyebrow": "VORTEX / السوق",
+    "heroCardDescription": "مساحة متخصصة لاكتشاف الألعاب وخدمات اللاعبين.",
+    "heroTrustTitle": "وضوح الطلبات",
+    "heroTrustDescription": "حالة واضحة للطلب والدفع.",
+    "heroBuiltTitle": "صُنع للاعبين",
+    "heroBuiltDescription": "سوق متخصص في عالم الألعاب.",
+    "heroExploreGames": "اكتشف الألعاب",
+    "heroDiscoverGames": "اكتشف الألعاب",
+    "heroCardTagline": "اعثر على لعبتك. وابدأ التحدي."
   },
   "footer": {
     "tagline": "اشترِ وبِع كل ما يتعلق بالألعاب في مكان واحد.",
@@ -132,7 +144,7 @@
   },
   "admin": {
     "title": "لوحة التحكم",
-    "badge": "ADMIN",
+    "badge": "إدارة",
     "nav": {
       "overview": "نظرة عامة",
       "users": "المستخدمون",
@@ -146,7 +158,7 @@
       "refunds": "الاسترجاعات",
       "disputes": "النزاعات",
       "commissions": "العمولات",
-      "payouts": "السحوبات",
+      "payouts": "مستحقات البائعين",
       "coupons": "الكوبونات",
       "kyc": "التحقق",
       "support": "الدعم",

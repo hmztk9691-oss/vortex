@@ -16,6 +16,13 @@ export function LocaleSwitcher({ className }: { className?: string }) {
   const otherLocale =
     routing.locales.find((l) => l !== locale) ?? routing.defaultLocale;
 
+  const languageLabel = otherLocale === 'en'
+    ? (locale === 'ar' ? 'الإنجليزية' : 'English')
+    : (locale === 'ar' ? 'Arabic' : 'العربية');
+  const ariaLabel = otherLocale === 'en'
+    ? (locale === 'ar' ? 'التبديل إلى الإنجليزية' : 'Switch to English')
+    : (locale === 'ar' ? 'Switch to Arabic' : 'التبديل إلى العربية');
+
   const onSwitch = () => {
     router.replace(
       // @ts-expect-error — next-intl expects dynamic params
@@ -28,15 +35,15 @@ export function LocaleSwitcher({ className }: { className?: string }) {
     <button
       type="button"
       onClick={onSwitch}
-      aria-label={`Switch to ${otherLocale}`}
+      aria-label={ariaLabel}
       className={cn(
         'inline-flex items-center gap-1.5 h-9 px-2.5 text-vortex-muted hover:text-white transition-colors',
         className
       )}
     >
       <Languages className="h-4 w-4" />
-      <span className="text-xs font-semibold uppercase tracking-wide">
-        {otherLocale}
+      <span className="text-xs font-semibold">
+        {languageLabel}
       </span>
     </button>
   );

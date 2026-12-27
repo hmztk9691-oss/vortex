@@ -1,128 +1,106 @@
-import { getTranslations } from 'next-intl/server';
-import { Search, ArrowRight } from 'lucide-react';
+import { getLocale, getTranslations } from 'next-intl/server';
+import { Search, ArrowRight, ShieldCheck, Zap, Gamepad2 } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 
 export async function Hero() {
+  const locale = await getLocale();
   const t = await getTranslations('home');
   const tc = await getTranslations('common');
 
   return (
-    <section className="relative overflow-hidden bg-vortex-black bg-grid-dots border-b border-white/[0.06]">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 md:py-20 lg:py-24">
-        <div className="grid lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 mb-6">
-              <span className="h-1.5 w-1.5 bg-vortex-red rounded-full" />
-              <span className="text-vortex-muted text-xs font-medium tracking-wide">
-                {t('heroBadge')}
+    <section className="relative isolate overflow-hidden border-b border-white/[0.07] bg-vortex-black">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-grid-dots opacity-70" />
+      <div aria-hidden="true" className="pointer-events-none absolute -end-28 top-8 h-72 w-72 rounded-full border border-vortex-red/20" />
+      <div aria-hidden="true" className="pointer-events-none absolute -end-16 top-20 h-48 w-48 rounded-full border border-vortex-yellow/10" />
+
+      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 md:py-20 lg:grid-cols-12 lg:px-8 lg:py-24">
+        <div className="lg:col-span-7">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-vortex-yellow/25 bg-vortex-yellow/[0.07] px-3 py-1.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-vortex-yellow" />
+            <span className="text-[10px] font-bold tracking-[0.2em] text-vortex-yellow">
+              {t('heroBadge')}
+            </span>
+          </div>
+
+          <h1 className="mb-6 max-w-3xl font-display text-4xl font-black leading-[1.08] tracking-tight text-white sm:text-5xl md:text-6xl">
+            {t('heroTitle')}
+          </h1>
+          <p className="mb-8 max-w-xl text-base leading-8 text-vortex-muted md:text-lg">
+            {t('heroSubtitle')}
+          </p>
+
+          <form action="/search" method="get" className="mb-5 flex max-w-xl flex-col gap-2 sm:flex-row">
+            <div className="glass relative min-w-0 flex-1 rounded-xl">
+              <Search className="pointer-events-none absolute start-4 top-1/2 h-4 w-4 -translate-y-1/2 text-vortex-muted" />
+              <input
+                type="search"
+                name="q"
+                placeholder={t('heroSearchPlaceholder')}
+                aria-label={t('heroSearchPlaceholder')}
+                className="h-12 w-full rounded-xl bg-transparent ps-11 pe-4 text-sm text-white outline-none placeholder:text-vortex-muted focus:ring-1 focus:ring-vortex-yellow/60"
+              />
+            </div>
+            <button type="submit" className="h-12 rounded-xl border border-vortex-yellow bg-vortex-yellow px-7 text-sm font-extrabold text-vortex-black transition-colors hover:bg-[#FFE04A]">
+              {tc('search')}
+            </button>
+          </form>
+
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Link href="/marketplace" className="vortex-button-primary h-12 px-6">
+              {t('browseMarketplace')}
+              <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+            </Link>
+            <Link href="/become-seller" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.03] px-6 text-sm font-semibold text-white transition-colors hover:border-white/30 hover:bg-white/[0.06]">
+              {t('becomeSeller')}
+            </Link>
+          </div>
+        </div>
+
+        <div className="lg:col-span-5">
+          <div className="vortex-card relative overflow-hidden p-5 sm:p-6">
+            <div className="mb-8 flex items-center justify-between">
+              <div>
+                <span className="tech-label text-vortex-yellow">{t("heroCardEyebrow")}</span>
+                <h2 className="mt-2 font-display text-xl font-bold text-white">{t("heroCardTitle")}</h2>
+              </div>
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-vortex-yellow/25 bg-vortex-yellow/10 text-vortex-yellow">
+                <Gamepad2 className="h-5 w-5" />
               </span>
             </div>
 
-            <h1 className="font-display font-black text-white text-4xl sm:text-5xl md:text-6xl leading-[1.05] mb-5">
-              {t('heroTitle')}
-            </h1>
-
-            <p className="text-base md:text-lg text-vortex-muted max-w-xl mb-8 leading-relaxed">
-              {t('heroSubtitle')}
-            </p>
-
-            <form
-              action="/search"
-              method="get"
-              className="flex flex-col sm:flex-row gap-2 mb-6 max-w-xl"
-            >
-              <div className="relative flex-1">
-                <Search className="absolute start-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-vortex-muted pointer-events-none" />
-                <input
-                  type="text"
-                  name="q"
-                  placeholder={t('heroSearchPlaceholder')}
-                  className="w-full h-12 ps-11 pe-3 glass rounded-lg outline-none focus:border-vortex-red text-sm text-white placeholder:text-vortex-muted transition-colors"
-                />
+            <div className="relative mb-5 overflow-hidden rounded-xl border border-white/10 bg-vortex-black-3">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg"
+                alt={locale === 'ar' ? 'صورة لعبة كاونتر سترايك ٢' : 'Counter-Strike 2 game artwork'}
+                className="aspect-[16/8] w-full object-cover"
+                loading="eager"
+                decoding="async"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+              <div className="absolute inset-x-4 bottom-4">
+                <span className="text-[10px] font-bold tracking-[0.2em] text-vortex-yellow">{t("heroDiscoverGames")}</span>
+                <p className="mt-1 font-display text-lg font-black text-white">{t("heroCardTagline")}</p>
               </div>
-              <button
-                type="submit"
-                className="h-12 px-6 bg-vortex-red hover:bg-vortex-red-hover text-white text-sm font-bold rounded-lg transition-colors"
-              >
-                {tc('search')}
-              </button>
-            </form>
-
-            <div className="flex flex-col sm:flex-row gap-3 mb-10">
-              <Link
-                href="/marketplace"
-                className="inline-flex items-center justify-center gap-2 h-12 px-6 bg-vortex-red hover:bg-vortex-red-hover text-white text-sm font-bold rounded-lg transition-all hover:scale-[1.01] active:scale-[0.99]"
-              >
-                {t('browseMarketplace')}
-                <ArrowRight className="h-4 w-4 rtl:rotate-180" />
-              </Link>
-              <Link
-                href="/become-seller"
-                className="inline-flex items-center justify-center gap-2 h-12 px-6 border border-white/20 hover:border-white text-white text-sm font-bold rounded-lg transition-colors"
-              >
-                {t('becomeSeller')}
-              </Link>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
-              {[
-                { value: '10K+', label: t('stats.products') },
-                { value: '5K+', label: t('stats.sellers') },
-                { value: '50K+', label: t('stats.transactions') },
-                { value: '4.9', label: t('stats.rating') },
-              ].map((s, i) => (
-                <div key={i}>
-                  <div className="font-display font-black text-2xl text-white">
-                    {s.value}
-                  </div>
-                  <div className="text-xs text-vortex-muted mt-1">{s.label}</div>
-                </div>
-              ))}
+            <div className="grid grid-cols-2 gap-3">
+              <div className="vortex-card rounded-xl p-3">
+                <ShieldCheck className="mb-2 h-5 w-5 text-vortex-yellow" />
+                <p className="text-xs font-bold text-white">{t("heroTrustTitle")}</p>
+                <p className="mt-1 text-[11px] leading-5 text-vortex-muted">{t("heroTrustDescription")}</p>
+              </div>
+              <div className="rounded-xl border border-white/[0.08] bg-white/[0.025] p-3">
+                <Zap className="mb-2 h-5 w-5 text-vortex-yellow" />
+                <p className="text-xs font-bold text-white">{t("heroBuiltTitle")}</p>
+                <p className="mt-1 text-[11px] leading-5 text-vortex-muted">{t("heroBuiltDescription")}</p>
+              </div>
             </div>
-          </div>
 
-          <div className="hidden lg:block lg:col-span-5">
-            <div className="glass rounded-xl p-4">
-              <div className="flex items-center justify-between mb-3">
-                <span className="px-2 py-0.5 bg-vortex-red text-white text-[10px] font-bold tracking-wider rounded">
-                  HOT
-                </span>
-                <span className="tech-label text-vortex-muted">CS2</span>
-              </div>
-
-              <div className="relative aspect-[16/9] rounded-lg overflow-hidden mb-4 bg-vortex-black-3">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg"
-                  alt="Counter-Strike 2"
-                  className="w-full h-full object-cover"
-                  decoding="async"
-                />
-              </div>
-
-              <h3 className="font-semibold text-white text-base mb-3">
-                CS2 Prime Account
-              </h3>
-
-              <div className="flex items-end justify-between mb-4">
-                <div>
-                  <div className="text-vortex-muted text-xs line-through">
-                    EGP 500
-                  </div>
-                  <div className="font-display font-black text-vortex-yellow text-2xl">
-                    EGP 450
-                  </div>
-                </div>
-                <div className="text-xs text-vortex-muted flex items-center gap-1">
-                  <span className="text-vortex-yellow">★</span>
-                  <span>4.9</span>
-                </div>
-              </div>
-
-              <button className="w-full h-10 bg-vortex-red hover:bg-vortex-red-hover text-white text-xs font-bold uppercase tracking-wider rounded-lg transition-colors">
-                Buy Now
-              </button>
-            </div>
+            <Link href="/games" className="mt-4 inline-flex w-full items-center justify-between rounded-xl border border-white/10 px-4 py-3 text-sm font-semibold text-white transition-colors hover:border-vortex-yellow/40 hover:text-vortex-yellow">
+              {t("heroExploreGames")}
+              <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+            </Link>
           </div>
         </div>
       </div>

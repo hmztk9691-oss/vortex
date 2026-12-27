@@ -1,0 +1,46 @@
+name: Dependency Security Audit
+
+on:
+  push:
+    branches: [main, fix/phase-01-stabilization]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "41 3 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dependency-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.9
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Report production dependency advisories
+        run: |
+          pnpm audit --json > audit-report.json || true
+          node -e 'const fs = require("node:fs"); const report = JSON.parse(fs.readFileSync("audit-report.json", "utf8")); const advisories = report.advisories || {}; const counts = {}; for (const [name, item] of Object.entries(advisories)) { console.log(`${item.severity}: ${name} — ${item.title} (range: ${item.range})`); counts[item.severity] = (counts[item.severity] || 0) + 1; } console.log("Advisory summary:", JSON.stringify(counts));'
+
+      - name: Enforce high and critical severity threshold
+        run: pnpm audit --audit-level high
