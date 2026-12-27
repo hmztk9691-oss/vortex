@@ -103,10 +103,10 @@ export async function SellerCenterPage({ locale, section = 'dashboard' }: { loca
   const tr = (en: string, arabic: string) => ar ? arabic : en;
   return (
     <div className="min-h-[70vh]">
-      <section className="border-b border-white/[0.06] bg-grid-dots">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 md:py-14 lg:px-8">
+      <section className="page-intro bg-grid-dots">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
           <p className="tech-label mb-3 text-vortex-red">VORTEX / {tr('SELLER CENTER', 'مركز البائع')}</p>
-          <h1 className="vortex-section-title font-display text-3xl font-black text-white md:text-5xl">{labels[lang][current]}</h1>
+          <h1 className="vortex-section-title font-display text-4xl font-black text-white md:text-6xl">{labels[lang][current]}</h1>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-vortex-muted">{descriptions[lang][current]}</p>
         </div>
       </section>

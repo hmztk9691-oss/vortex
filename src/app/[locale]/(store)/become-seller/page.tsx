@@ -25,7 +25,7 @@ export default async function BecomeSellerPage({
 
   return (
     <div className="min-h-[75vh]">
-      <section className="relative overflow-hidden border-b border-white/[0.07] bg-vortex-black">
+      <section className="page-intro relative overflow-hidden">
         <div aria-hidden="true" className="pointer-events-none absolute -end-24 -top-24 h-80 w-80 rounded-full border border-vortex-red/20" />
         <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
           <p className="tech-label text-vortex-red">{ar ? 'مركز البائعين / ابدأ' : 'SELLER CENTER / GET STARTED'}</p>

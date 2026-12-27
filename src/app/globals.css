@@ -423,3 +423,7 @@ html[lang="ar"] .page-intro h1 {
 }
 main h2 { letter-spacing: -.018em; }
 html[lang="ar"] main h2 { letter-spacing: 0; }
+
+/* Apply the same headline scale to all store and account routes. */
+main h1.vortex-section-title { font-size: clamp(2.05rem, 4.8vw, 3.65rem); line-height: 1.14; }
+html[lang="ar"] main h1.vortex-section-title { font-size: clamp(1.9rem, 4.2vw, 3.1rem); line-height: 1.4; letter-spacing: 0; }
