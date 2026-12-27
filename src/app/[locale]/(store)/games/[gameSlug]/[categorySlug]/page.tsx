@@ -37,7 +37,19 @@ export default async function GameCategoryPage({
     .eq('slug', gameSlug)
     .eq('is_active', true)
     .maybeSingle();
-  if (gameError || !game) notFound();
+  if (gameError) {
+    console.error('[game.category] game query failed', { code: gameError.code });
+    return (
+      <main className="mx-auto flex min-h-[60vh] max-w-3xl items-center px-4 py-16">
+        <section role="alert" className="vortex-card w-full p-8 text-center">
+          <h1 className="text-xl font-bold text-white">{ar ? 'تعذر تحميل اللعبة' : 'Unable to load this game'}</h1>
+          <p className="mt-3 text-sm leading-6 text-vortex-muted">{ar ? 'حدث خطأ أثناء الاتصال بقاعدة البيانات. حاول مرة أخرى لاحقاً.' : 'A database error prevented the game from loading. Please try again later.'}</p>
+          <Link href="/games" className="vortex-button-primary mt-6 inline-flex h-11 items-center justify-center px-5 text-sm">{ar ? 'العودة للألعاب' : 'Back to games'}</Link>
+        </section>
+      </main>
+    );
+  }
+  if (!game) notFound();
 
   const { data: category, error: categoryError } = await supabase
     .from('categories')
@@ -46,7 +58,19 @@ export default async function GameCategoryPage({
     .eq('slug', categorySlug)
     .eq('is_active', true)
     .maybeSingle();
-  if (categoryError || !category) notFound();
+  if (categoryError) {
+    console.error('[game.category] category query failed', { code: categoryError.code });
+    return (
+      <main className="mx-auto flex min-h-[60vh] max-w-3xl items-center px-4 py-16">
+        <section role="alert" className="vortex-card w-full p-8 text-center">
+          <h1 className="text-xl font-bold text-white">{ar ? 'تعذر تحميل التصنيف' : 'Unable to load this category'}</h1>
+          <p className="mt-3 text-sm leading-6 text-vortex-muted">{ar ? 'تعذر تحميل بيانات التصنيف حالياً.' : 'The category data could not be loaded right now.'}</p>
+          <Link href={`/games/${game.slug}`} className="vortex-button-primary mt-6 inline-flex h-11 items-center justify-center px-5 text-sm">{ar ? 'العودة إلى اللعبة' : 'Back to game'}</Link>
+        </section>
+      </main>
+    );
+  }
+  if (!category) notFound();
 
   const { data, error } = await supabase
     .from('listings')
@@ -57,7 +81,18 @@ export default async function GameCategoryPage({
     .order('created_at', { ascending: false })
     .limit(48);
 
-  if (error) console.error('[game.category] listings query failed', { code: error.code });
+  if (error) {
+    console.error('[game.category] listings query failed', { code: error.code });
+    return (
+      <main className="mx-auto flex min-h-[60vh] max-w-3xl items-center px-4 py-16">
+        <section role="alert" className="vortex-card w-full p-8 text-center">
+          <h1 className="text-xl font-bold text-white">{ar ? 'تعذر تحميل العروض' : 'Unable to load listings'}</h1>
+          <p className="mt-3 text-sm leading-6 text-vortex-muted">{ar ? 'لم نتمكن من تحميل العروض لهذا التصنيف. لم نعرضه كأنه فارغ.' : 'Listings could not be loaded for this category. The error is not being presented as an empty result.'}</p>
+          <Link href={`/games/${game.slug}`} className="vortex-button-primary mt-6 inline-flex h-11 items-center justify-center px-5 text-sm">{ar ? 'العودة إلى اللعبة' : 'Back to game'}</Link>
+        </section>
+      </main>
+    );
+  }
   const listings = (data ?? []) as ListingRow[];
 
   const typeLabel = (type: string) => type === 'GAME_TOPUP'
