@@ -146,7 +146,7 @@ export function StoreSectionPage({locale,segments}:Props) {
   const data = pageCopy[lang][key as keyof typeof pageCopy.en] ?? pageCopy[lang].notFound;
   const sub = segments[1] ?? '';
   const isGames = key === 'games' && !sub;
-  const isCollection = ['marketplace','offers','search','categories'].includes(key);
+  const isCollection = ['marketplace','offers','search'].includes(key) || (key === 'categories' && !sub);
   const isAuth = ['login','register','forgot-password'].includes(key);
   const isCart = key === 'cart';
   const isCheckout = key === 'checkout';
@@ -154,8 +154,13 @@ export function StoreSectionPage({locale,segments}:Props) {
   const isSellerArea = key === 'seller' && Boolean(sub);
   const sellerSection = isSellerArea && sellerTabs.includes(sub) ? sub : 'dashboard';
   const isDetail = ['games','products','product','sellers','categories','community'].includes(key) && Boolean(sub);
-  const title = isSellerArea ? sellerTabLabels[lang][sellerSection as keyof typeof sellerTabLabels.en] : data[0];
-  const description = isSellerArea ? sellerDescriptions[lang][sellerSection as keyof typeof sellerDescriptions.en] : data[1];
+  const detailCategory = key === 'categories' ? categories[lang].find(([, , slug]) => slug === sub) : undefined;
+  const title = isSellerArea
+    ? sellerTabLabels[lang][sellerSection as keyof typeof sellerTabLabels.en]
+    : detailCategory?.[0] ?? data[0];
+  const description = isSellerArea
+    ? sellerDescriptions[lang][sellerSection as keyof typeof sellerDescriptions.en]
+    : detailCategory?.[1] ?? data[1];
   const tiles = buyerTiles[lang];
   const pageEyebrow = tr('VORTEX / MARKETPLACE','VORTEX / السوق');
 
