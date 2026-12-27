@@ -59,8 +59,8 @@ export async function Hero() {
           <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-vortex-black-2 p-5 sm:p-6">
             <div className="mb-8 flex items-center justify-between">
               <div>
-                <span className="tech-label text-vortex-yellow">VORTEX / MARKETPLACE</span>
-                <h2 className="mt-2 font-display text-xl font-bold text-white">Your next level starts here.</h2>
+                <span className="tech-label text-vortex-yellow">{t("heroCardEyebrow")}</span>
+                <h2 className="mt-2 font-display text-xl font-bold text-white">{t("heroCardTitle")}</h2>
               </div>
               <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-vortex-yellow/25 bg-vortex-yellow/10 text-vortex-yellow">
                 <Gamepad2 className="h-5 w-5" />
@@ -78,26 +78,26 @@ export async function Hero() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
               <div className="absolute inset-x-4 bottom-4">
-                <span className="text-[10px] font-bold tracking-[0.2em] text-vortex-yellow">DISCOVER GAMES</span>
-                <p className="mt-1 font-display text-lg font-black text-white">Find your game. Find your edge.</p>
+                <span className="text-[10px] font-bold tracking-[0.2em] text-vortex-yellow">{t("heroDiscoverGames")}</span>
+                <p className="mt-1 font-display text-lg font-black text-white">{t("heroCardTagline")}</p>
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div className="rounded-xl border border-white/[0.08] bg-white/[0.025] p-3">
                 <ShieldCheck className="mb-2 h-5 w-5 text-vortex-yellow" />
-                <p className="text-xs font-bold text-white">Order transparency</p>
-                <p className="mt-1 text-[11px] leading-5 text-vortex-muted">Clear order and payment status.</p>
+                <p className="text-xs font-bold text-white">{t("heroTrustTitle")}</p>
+                <p className="mt-1 text-[11px] leading-5 text-vortex-muted">{t("heroTrustDescription")}</p>
               </div>
               <div className="rounded-xl border border-white/[0.08] bg-white/[0.025] p-3">
                 <Zap className="mb-2 h-5 w-5 text-vortex-yellow" />
-                <p className="text-xs font-bold text-white">Built for gamers</p>
-                <p className="mt-1 text-[11px] leading-5 text-vortex-muted">A focused gaming marketplace.</p>
+                <p className="text-xs font-bold text-white">{t("heroBuiltTitle")}</p>
+                <p className="mt-1 text-[11px] leading-5 text-vortex-muted">{t("heroBuiltDescription")}</p>
               </div>
             </div>
 
             <Link href="/games" className="mt-4 inline-flex w-full items-center justify-between rounded-xl border border-white/10 px-4 py-3 text-sm font-semibold text-white transition-colors hover:border-vortex-yellow/40 hover:text-vortex-yellow">
-              Explore games
+              {t("heroExploreGames")}
               <ArrowRight className="h-4 w-4 rtl:rotate-180" />
             </Link>
           </div>
