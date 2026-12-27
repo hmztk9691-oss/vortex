@@ -17,7 +17,7 @@
 - `APP_ORIGIN` set to the exact origin in each environment.
 - Set Supabase JWT expiry to 900 seconds and enable refresh-token rotation/session controls in Supabase Auth settings.
 - Configure email confirmation and password policy in Supabase Auth.
-- Keep Preview disconnected from production Supabase until a separate staging project exists.
+- Production Worker is connected to the production Supabase project; public signup remains disabled pending end-to-end auth verification.
 
 ## Role model
 
@@ -29,7 +29,7 @@ Roles are lower-case values matching `src/config/roles.ts`: `buyer`, `seller`, a
 - Seller privileges require reviewed seller approval.
 - Admin privileges are assigned manually until an audited workflow exists.
 
-The existing `public.users` table has a text/CUID ID and needs a reviewed Auth UUID mapping. The proposed mapping and profile trigger are in `supabase/sql/marketplace-rls-draft.sql`; they have not been applied.
+The existing `public.users` table has a text/CUID ID and needs a reviewed Auth UUID mapping. The Auth UUID mapping and profile trigger were applied in `supabase/migrations/20261227201315_vortex_marketplace_core_and_rls.sql`.
 
 ## Endpoints
 
