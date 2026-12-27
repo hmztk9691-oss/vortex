@@ -34,7 +34,7 @@
     "english": "English"
   },
   "home": {
-    "heroBadge": "أكثر من 10,000 منتج رقمي",
+    "heroBadge": "سوق ألعاب مبني على وضوح الطلبات",
     "heroTitle": "سوق الألعاب النهائي",
     "heroSubtitle": "اشترِ وبِع كل ما يتعلق بالألعاب في مكان واحد",
     "heroSearchPlaceholder": "ابحث عن ألعاب، شحن، حسابات...",
@@ -100,7 +100,17 @@
       "sellers": "بائع",
       "transactions": "معاملة",
       "rating": "تقييم"
-    }
+    },
+    "heroCardTitle": "مستواك التالي يبدأ من هنا.",
+    "heroCardEyebrow": "VORTEX / MARKETPLACE",
+    "heroCardDescription": "مساحة متخصصة لاكتشاف الألعاب وخدمات اللاعبين.",
+    "heroTrustTitle": "وضوح الطلبات",
+    "heroTrustDescription": "حالة واضحة للطلب والدفع.",
+    "heroBuiltTitle": "صُنع للاعبين",
+    "heroBuiltDescription": "سوق متخصص في عالم الألعاب.",
+    "heroExploreGames": "اكتشف الألعاب",
+    "heroDiscoverGames": "اكتشف الألعاب",
+    "heroCardTagline": "اعثر على لعبتك. وابدأ التحدي."
   },
   "footer": {
     "tagline": "اشترِ وبِع كل ما يتعلق بالألعاب في مكان واحد.",
