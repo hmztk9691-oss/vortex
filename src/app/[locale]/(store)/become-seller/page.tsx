@@ -52,7 +52,7 @@ export default async function BecomeSellerPage({
         <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {benefits.map(({ icon: Icon, title, body }) => (
             <article key={title} className="vortex-card p-5">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-vortex-yellow/20 bg-vortex-yellow/[0.07] text-vortex-yellow">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-vortex-red/25 bg-vortex-red/10 text-vortex-red">
                 <Icon className="h-5 w-5" />
               </span>
               <h2 className="mt-5 text-base font-bold text-white">{title}</h2>
@@ -63,7 +63,7 @@ export default async function BecomeSellerPage({
 
         <section id="seller-requirements" className="grid gap-8 lg:grid-cols-[1fr_0.85fr]">
           <div>
-            <p className="tech-label text-vortex-yellow">{ar ? 'قبل التقديم' : 'BEFORE YOU APPLY'}</p>
+            <p className="tech-label text-vortex-red">{ar ? 'قبل التقديم' : 'BEFORE YOU APPLY'}</p>
             <h2 className="mt-3 font-display text-2xl font-black text-white md:text-3xl">
               {ar ? 'جهّز أساسيات متجرك' : 'Get your store essentials ready'}
             </h2>
@@ -73,7 +73,7 @@ export default async function BecomeSellerPage({
                 : ['A clear store name and an accurate description of what you sell.', 'Listing details, fulfilment terms and expected delivery time.', 'A reliable contact method for order coordination.', 'Readiness for seller identity review under marketplace policy.']
               ).map((item, index) => (
                 <li key={item} className="vortex-card flex gap-3 p-4">
-                  <span className="font-display text-sm font-bold text-vortex-yellow">0{index + 1}</span>
+                  <span className="font-display text-sm font-bold text-vortex-platinum">0{index + 1}</span>
                   <span className="text-sm leading-6 text-vortex-muted">{item}</span>
                 </li>
               ))}
@@ -82,8 +82,8 @@ export default async function BecomeSellerPage({
 
           <aside className="vortex-card h-fit p-6">
             <div className="flex items-center gap-3">
-              <BadgeCheck className="h-5 w-5 text-vortex-yellow" />
-              <p className="tech-label text-vortex-yellow">{ar ? 'حالة التقديم' : 'APPLICATION STATUS'}</p>
+              <BadgeCheck className="h-5 w-5 text-vortex-red" />
+              <p className="tech-label text-vortex-red">{ar ? 'حالة التقديم' : 'APPLICATION STATUS'}</p>
             </div>
             <h3 className="mt-5 text-xl font-bold text-white">{ar ? 'التقديم غير متاح حالياً' : 'Applications are not open yet'}</h3>
             <p className="mt-3 text-sm leading-7 text-vortex-muted">
