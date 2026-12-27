@@ -190,6 +190,7 @@ export async function StoreSectionPage({locale,segments,searchQuery = ''}:Props)
   const sub = segments[1] ?? '';
   const isGames = key === 'games' && !sub;
   const isSearch = key === 'search';
+  const isCollection = ['marketplace','offers'].includes(key) || (key === 'categories' && !sub);
   const normalizedQuery = searchQuery.trim().slice(0, 80);
 
   let publicListings: PublicListing[] = [];
@@ -205,7 +206,7 @@ export async function StoreSectionPage({locale,segments,searchQuery = ''}:Props)
 
       if (key === 'categories' && sub) query = query.eq('categories.slug', sub);
       if (isSearch && normalizedQuery) {
-        const safeQuery = normalizedQuery.replace(/[,%()\\]/g, ' ').replace(/\\s+/g, ' ').trim();
+        const safeQuery = normalizedQuery.replace(/[,%()\\]/g, ' ').replace(/\s+/g, ' ').trim();
         if (safeQuery) query = query.or(`title.ilike.%${safeQuery}%,description.ilike.%${safeQuery}%`);
       }
 
@@ -220,7 +221,6 @@ export async function StoreSectionPage({locale,segments,searchQuery = ''}:Props)
   const matchingGames = normalizedQuery
     ? games.filter((game) => `${game.name} ${game.slug}`.toLocaleLowerCase(lang).includes(normalizedQuery.toLocaleLowerCase(lang)))
     : [];
-  const isCollection = ['marketplace','offers'].includes(key) || (key === 'categories' && !sub);
   const isAuth = ['login','register','forgot-password'].includes(key);
   const isCart = key === 'cart';
   const isCheckout = key === 'checkout';
