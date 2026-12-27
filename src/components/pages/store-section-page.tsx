@@ -302,14 +302,26 @@ export async function StoreSectionPage({locale,segments,searchQuery = ''}:Props)
     </section>
 
     <div className="mx-auto max-w-7xl space-y-9 px-4 py-9 sm:px-6 lg:px-8">
-      {isGames && <section><SectionHeading eyebrow={tr('DISCOVER','اكتشف')} title={tr('Explore games','استكشف الألعاب')} description={tr('Choose a title to view its available marketplace categories and listings.','اختر لعبة لعرض التصنيفات والمنتجات المتاحة لها في السوق.')}/><div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">{gameDirectory.map(game=><GameCard key={game.id} game={game} label={tr('Explore game','اكتشف اللعبة')}/>)}</div></section>}
+      {isGames && <section>
+        <SectionHeading eyebrow={tr('DISCOVER','اكتشف')} title={tr('Explore games','استكشف الألعاب')} description={tr('Choose a title to view its available marketplace categories and listings.','اختر لعبة لعرض التصنيفات والمنتجات المتاحة لها في السوق.')}/>
+        {catalogFailed ? (
+          <div role="alert" className="vortex-card p-7 text-center text-sm leading-6 text-vortex-muted">{tr('The game directory could not be loaded. Please try again later.','تعذر تحميل دليل الألعاب. حاول مرة أخرى لاحقاً.')}</div>
+        ) : gameDirectory.length === 0 ? (
+          <EmptyPanel title={tr('No active games yet','لا توجد ألعاب نشطة حالياً')} description={tr('Games will appear here after they are activated by the marketplace team.','ستظهر الألعاب هنا بعد تفعيلها من إدارة السوق.')}/>
+        ) : (
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">{gameDirectory.map(game=><GameCard key={game.id} game={game} label={tr('Explore game','اكتشف اللعبة')}/>)}</div>
+        )}
+      </section>}
 
       {isCollection && <>
         <div className="flex flex-wrap gap-2">{(ar ? [['الكل','/marketplace'],['الحسابات','/categories/digital-accounts'],['الشحن','/categories/top-ups'],['العناصر','/categories/items'],['الخدمات','/categories/gaming-services']] : [['All','/marketplace'],['Accounts','/categories/digital-accounts'],['Top-ups','/categories/top-ups'],['Items','/categories/items'],['Services','/categories/gaming-services']]).map(([item,href],index)=><Link key={href} href={href} className={`rounded-full border px-4 py-2 text-xs transition-colors ${index===0?'border-vortex-red/50 bg-vortex-red/10 text-white':'border-white/10 text-vortex-muted hover:border-vortex-yellow/40 hover:text-white'}`}>{item}</Link>)}</div>
         <section><SectionHeading eyebrow={tr('BROWSE MARKETPLACE','تصفح السوق')} title={tr('Explore categories','استكشف التصنيفات')} description={tr('Category cards are structural placeholders until real catalogue records are connected.','هذه التصنيفات جاهزة من ناحية التصميم، وستظهر المنتجات الفعلية بعد ربط قاعدة البيانات.')}/><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{categories[lang].map(([name,desc,slug],i)=><Link key={slug} href={`/categories/${slug}`} className="vortex-card group p-5"><span className="font-display text-sm font-bold text-vortex-yellow">0{i+1}</span><h2 className="mt-5 font-semibold text-white group-hover:text-vortex-yellow">{name}</h2><p className="mt-2 text-sm leading-6 text-vortex-muted">{desc}</p><p className="mt-5 tech-label text-vortex-muted">{tr('EXPLORE CATEGORY →','استكشف التصنيف ←')}</p></Link>)}</div></section>
-        {publicListings.length > 0
-          ? <section><SectionHeading eyebrow={tr('LIVE CATALOGUE','الكتالوج الفعلي')} title={tr('Published listings','المنتجات المنشورة')} description={tr('These offers are loaded directly from the VORTEX marketplace database.','يتم تحميل هذه العروض مباشرة من قاعدة بيانات سوق VORTEX.')}/><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{publicListings.map(listing => <ListingCard key={listing.id} listing={listing} lang={lang}/>)}</div></section>
-          : <EmptyPanel title={tr('No published listings yet','لا توجد منتجات منشورة حالياً')} description={tr('Approved sellers’ active listings will appear here automatically. No sample products or prices are shown.','ستظهر هنا تلقائياً المنتجات النشطة للبائعين المعتمدين. لن نعرض منتجات أو أسعاراً تجريبية.')}/>}
+        {catalogFailed
+          ? <div role="alert" className="vortex-card p-7 text-center text-sm leading-6 text-vortex-muted">{tr('Marketplace listings could not be loaded. Please try again later.','تعذر تحميل عروض السوق. حاول مرة أخرى لاحقاً.')}</div>
+          : publicListings.length > 0
+            ? <section><SectionHeading eyebrow={tr('LIVE CATALOGUE','الكتالوج الفعلي')} title={tr('Published listings','المنتجات المنشورة')} description={tr('These offers are loaded directly from the VORTEX marketplace database.','يتم تحميل هذه العروض مباشرة من قاعدة بيانات سوق VORTEX.')}/><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{publicListings.map(listing => <ListingCard key={listing.id} listing={listing} lang={lang}/>)}</div></section>
+            : <EmptyPanel title={tr('No published listings yet','لا توجد منتجات منشورة حالياً')} description={tr('Approved sellers’ active listings will appear here automatically. No sample products or prices are shown.','ستظهر هنا تلقائياً المنتجات النشطة للبائعين المعتمدين. لن نعرض منتجات أو أسعاراً تجريبية.')}/ >}
+
       </>}
 
       {isSearch && <section>
