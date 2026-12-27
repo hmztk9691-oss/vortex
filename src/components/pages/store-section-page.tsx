@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { StorePageExperience } from '@/components/pages/store-page-experience';
 import { Link } from '@/i18n/navigation';
-import { games, type GameSeed } from '@/lib/mock-data';
+import { games, popularGameSlugs, type GameSeed } from '@/lib/mock-data';
 import { GameCard } from '@/components/marketplace/game-card';
 import { attachGameArtwork } from '@/lib/game-artwork';
 import { createClient } from '@/lib/supabase/server';
@@ -247,7 +247,8 @@ export async function StoreSectionPage({locale,segments,searchQuery = ''}:Props)
     }
   }
 
-  const gameDirectory = catalogFailed ? [] : (isSupabaseConfigured() ? publicGames : games);
+  const curatedGameSlugs = new Set<string>(popularGameSlugs);
+  const gameDirectory = catalogFailed ? [] : (isSupabaseConfigured() ? publicGames : games).filter((game) => curatedGameSlugs.has(game.slug));
   const gamesWithArtwork = normalizedQuery && !catalogFailed
     ? await attachGameArtwork(gameDirectory)
     : gameDirectory;
