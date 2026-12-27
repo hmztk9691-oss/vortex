@@ -45,7 +45,9 @@
       "title": "Popular Games",
       "subtitle": "Explore the games listed on VORTEX",
       "viewAll": "View All Games",
-      "exploreGame": "Explore game"
+      "exploreGame": "Explore game",
+      "loadError": "Featured games could not be loaded. Please try again later.",
+      "empty": "No active games are available yet."
     },
     "latestProducts": {
       "title": "Latest Products",
