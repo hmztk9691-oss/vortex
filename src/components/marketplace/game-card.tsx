@@ -1,7 +1,8 @@
 import { Link } from '@/i18n/navigation';
+import { ArrowUpRight } from 'lucide-react';
 import type { GameSeed } from '@/lib/mock-data';
 
-export function GameCard({ game }: { game: GameSeed }) {
+export function GameCard({ game, label }: { game: GameSeed; label: string }) {
   return (
     <Link
       href={`/games/${game.slug}`}
@@ -16,19 +17,16 @@ export function GameCard({ game }: { game: GameSeed }) {
           loading="lazy"
           decoding="async"
         />
-        {game.trending && (
-          <div className="absolute top-2 start-2 px-2 py-0.5 bg-vortex-red text-white text-[10px] font-bold tracking-wider rounded">
-            HOT
-          </div>
-        )}
+
       </div>
       <div className="p-3.5">
         <h3 className="font-semibold text-white text-sm truncate">
           {game.name}
         </h3>
-        <p className="text-xs text-vortex-muted mt-1">
-          {game.productCount}+ products
-        </p>
+        <div className="mt-3 flex items-center justify-between border-t border-white/[0.07] pt-3 text-[11px] font-semibold text-vortex-muted transition-colors group-hover:text-vortex-yellow">
+          <span>{label}</span>
+          <ArrowUpRight className="h-4 w-4" />
+        </div>
       </div>
     </Link>
   );
