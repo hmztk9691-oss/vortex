@@ -68,25 +68,25 @@ export default async function GameDetailPage({
   }
   if (!gameRow) notFound();
 
-  const { data: categoryRows, error: categoryError } = await supabase
-    .from('categories')
-    .select('id, slug, name')
-    .eq('game_id', gameRow.id)
-    .eq('is_active', true)
-    .order('name', { ascending: true });
-
-  if (categoryError) {
-    console.error('[game.detail] categories query failed', { code: categoryError.code });
-  }
-
-  const { data: listingRows, error: listingError } = await supabase
-    .from('listings')
-    .select('id, title, description, price_minor, currency, listing_type, category_id, categories!inner(is_active)')
-    .eq('game_id', gameRow.id)
-    .eq('status', 'ACTIVE')
-    .eq('categories.is_active', true)
-    .order('created_at', { ascending: false })
-    .limit(48);
+  const [
+    { data: categoryRows, error: categoryError },
+    { data: listingRows, error: listingError },
+  ] = await Promise.all([
+    supabase
+      .from('categories')
+      .select('id, slug, name')
+      .eq('game_id', gameRow.id)
+      .eq('is_active', true)
+      .order('name', { ascending: true }),
+    supabase
+      .from('listings')
+      .select('id, title, description, price_minor, currency, listing_type, category_id, categories!inner(is_active)')
+      .eq('game_id', gameRow.id)
+      .eq('status', 'ACTIVE')
+      .eq('categories.is_active', true)
+      .order('created_at', { ascending: false })
+      .limit(48),
+  ]);
 
   if (listingError) {
     console.error('[game.detail] listings query failed', { code: listingError.code });
