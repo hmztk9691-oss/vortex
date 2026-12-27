@@ -44,5 +44,5 @@ jobs:
       - name: Lint
         run: pnpm lint
 
-      - name: Production build
-        run: pnpm build
+      - name: Cloudflare production build
+        run: pnpm cf:build
