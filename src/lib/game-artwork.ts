@@ -76,6 +76,19 @@ const titleAliases: Record<string, string> = {
   'assassins-creed-shadows': 'Assassin\'s Creed Shadows',
 };
 
+const steamArtwork: Record<string, string> = {
+  'efootball': 'https://cdn.cloudflare.steamstatic.com/steam/apps/1665460/header.jpg',
+  'stumble-guys': 'https://cdn.cloudflare.steamstatic.com/steam/apps/1677740/header.jpg',
+  'counter-strike-2': 'https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg',
+  'grand-theft-auto-v': 'https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg',
+  'pubg-battlegrounds': 'https://cdn.cloudflare.steamstatic.com/steam/apps/578080/header.jpg',
+  'among-us': 'https://cdn.cloudflare.steamstatic.com/steam/apps/945360/header.jpg',
+  'apex-legends': 'https://cdn.cloudflare.steamstatic.com/steam/apps/1172470/header.jpg',
+  'rocket-league': 'https://cdn.cloudflare.steamstatic.com/steam/apps/252950/header.jpg',
+  'dota-2': 'https://cdn.cloudflare.steamstatic.com/steam/apps/570/header.jpg',
+  'marvel-rivals': 'https://cdn.cloudflare.steamstatic.com/steam/apps/2767030/header.jpg',
+};
+
 function normalizeTitle(value: string) {
   return value.toLocaleLowerCase('en').replace(/[^a-z0-9]+/g, ' ').trim();
 }
@@ -153,6 +166,6 @@ export async function attachGameArtwork(items: GameSeed[]): Promise<GameSeed[]> 
   return items.map((game) => {
     const lookupTitle = titleAliases[game.slug] ?? game.name;
     const wikipediaImage = artwork.get(normalizeTitle(lookupTitle));
-    return { ...game, imageUrl: wikipediaImage ?? game.imageUrl ?? '' };
+    return { ...game, imageUrl: wikipediaImage ?? steamArtwork[game.slug] ?? game.imageUrl ?? '' };
   });
 }
