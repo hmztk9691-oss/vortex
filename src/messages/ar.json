@@ -1,7 +1,7 @@
 {
   "common": {
     "appName": "VORTEX",
-    "tagline": "THE ULTIMATE GAMING MARKETPLACE",
+    "tagline": "السوق المتكامل لعالم الألعاب",
     "loading": "جاري التحميل...",
     "error": "حدث خطأ",
     "empty": "لا يوجد شيء هنا بعد",
@@ -17,7 +17,8 @@
     "close": "إغلاق",
     "currency": "ج.م",
     "viewAll": "عرض الكل",
-    "learnMore": "اعرف أكثر"
+    "learnMore": "اعرف أكثر",
+    "cart": "سلة المشتريات"
   },
   "nav": {
     "home": "الرئيسية",
@@ -31,7 +32,7 @@
     "searchPlaceholder": "ابحث عن ألعاب، منتجات، بائعين...",
     "language": "اللغة",
     "arabic": "العربية",
-    "english": "English"
+    "english": "الإنجليزية"
   },
   "home": {
     "heroBadge": "سوق ألعاب مبني على وضوح الطلبات",
@@ -143,7 +144,7 @@
   },
   "admin": {
     "title": "لوحة التحكم",
-    "badge": "ADMIN",
+    "badge": "إدارة",
     "nav": {
       "overview": "نظرة عامة",
       "users": "المستخدمون",
