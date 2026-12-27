@@ -6,7 +6,7 @@ VORTEX is a Next.js 16 App Router application deployed to Cloudflare Workers, wi
 
 ## Implemented
 
-- Supabase Auth owns password hashing, credential verification, JWT signing, and refresh-token rotation. Application code never stores passwords.
+- Supabase Auth uses bcrypt to hash passwords, verifies credentials, signs JWTs, and rotates refresh tokens. Application code never stores passwords.
 - Server sessions use HttpOnly cookies, Secure in production, SameSite=Lax, Path=/, and a bounded cookie lifetime.
 - The Next.js 16 root proxy refreshes sessions using verified `auth.getClaims()`.
 - Admin authorization reads only server-controlled `app_metadata.role`, never editable `user_metadata`.
@@ -25,7 +25,8 @@ VORTEX is a Next.js 16 App Router application deployed to Cloudflare Workers, wi
 | POST | `/api/auth/sign-out` | Verified session; same-origin; rate-limited | Implemented |
 | GET | `/api/auth/me` | Verified session and trusted role claim | Implemented |
 | GET/POST | `/api/listings` | Public active listings / seller-only draft creation | Implemented; requires RLS draft in staging |
-| GET/POST | `/api/orders` | Authenticated participants; atomic RPC + idempotency key | Implemented; requires RLS/RPC draft in staging |
+| GET/POST | `/api/orders` | Authenticated participants; atomic RPC + buyer-scoped idempotency key | Implemented; requires RLS/RPC draft in staging |
+| GET/POST | `/api/seller-applications` | Authenticated; own application only | Implemented; requires RLS draft in staging |
 | GET/POST | `/api/seller-applications` | Authenticated user; own application only | Implemented; requires RLS draft in staging |
 | POST | `/api/payments/webhook` | Provider signature; no browser session | Not implemented; provider not selected |
 | POST | `/api/uploads` | Authenticated seller; content sniffing, size limit, random key | Not implemented; storage policy not selected |

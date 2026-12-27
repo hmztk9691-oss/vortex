@@ -2,7 +2,7 @@
 
 ## Current implementation
 
-- Supabase Auth owns password hashing, credential verification, JWT signing, and refresh-token rotation. Application code never stores passwords.
+- Supabase Auth owns password hashing, credential verification, JWT signing, and refresh-token rotation. New password hashes use bcrypt; application code never stores passwords.
 - Supabase SSR sessions use HttpOnly cookies, Secure in production, SameSite=Lax, Path=/, and a bounded cookie lifetime.
 - The Next.js 16 root `src/proxy.ts` refreshes sessions with `auth.getClaims()`.
 - Admin routes fail closed unless a verified JWT contains server-controlled `app_metadata.role = "admin"`.

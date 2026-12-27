@@ -11,8 +11,8 @@ import { isSupabaseConfigured } from '@/lib/supabase/config';
 import { createClient } from '@/lib/supabase/server';
 
 const signInSchema = z.object({
-  email: z.string().trim().email().max(254),
-  password: z.string().min(1).max(128),
+  email: z.string().trim().toLowerCase().email().max(254),
+  password: z.string().min(1).max(72).refine((value) => new TextEncoder().encode(value).byteLength <= 72),
 }).strict();
 
 export async function POST(request: NextRequest) {

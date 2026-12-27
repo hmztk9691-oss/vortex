@@ -32,6 +32,7 @@
 - `POST /api/listings`: seller/admin only; creates DRAFT listings with seller ID derived from JWT.
 - `GET /api/orders`: authenticated; results restricted by participant RLS.
 - `POST /api/orders`: authenticated; calls atomic `create_order` RPC with buyer-scoped idempotency key; direct order INSERT is denied.
+- `GET/POST /api/seller-applications`: authenticated; can read/submit only own application.
 - `GET /api/seller-applications`: authenticated; reads the current user's application only.
 - `POST /api/seller-applications`: authenticated; submits one seller application; user ID is derived from verified claims.
 
