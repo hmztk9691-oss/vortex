@@ -3,7 +3,9 @@
   "name": "vortex",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-27",
-  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
@@ -11,5 +13,11 @@
   "observability": {
     "enabled": true
   },
-  "upload_source_maps": true
+  "upload_source_maps": true,
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "c337fa6b8dfe4513818c8b24fbb000bc"
+    }
+  ]
 }
