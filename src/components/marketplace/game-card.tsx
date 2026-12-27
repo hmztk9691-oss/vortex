@@ -1,20 +1,22 @@
 import { Link } from '@/i18n/navigation';
 import type { GameSeed } from '@/lib/mock-data';
+
 export function GameCard({ game }: { game: GameSeed }) {
+  const initials = game.name.split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase();
   return (
-    <Link href={"/games/" + game.slug} className="group vortex-game-card block overflow-hidden" aria-label={game.name}>
-      <div className="relative aspect-[4/5] overflow-hidden bg-vortex-black-3">
+    <Link href={"/games/" + game.slug} className="group vortex-card overflow-hidden block card-hover">
+      <div className="relative aspect-[16/9] overflow-hidden bg-vortex-black-3">
         {game.imageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={game.imageUrl} alt={game.name} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.035]" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+          <img src={game.imageUrl} alt={game.name} className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.02]" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
         ) : (
-          <div className="absolute inset-0 flex items-center justify-center bg-[#171D28]">
-            <span className="text-4xl font-black tracking-tight text-white/25">V</span>
+          <div className="flex h-full items-center justify-center bg-[#10090B]">
+            <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-vortex-red/30 bg-black/40 font-display text-2xl font-black text-vortex-red">{initials}</div>
           </div>
         )}
       </div>
-      <div className="flex min-h-12 items-center justify-center border-t border-white/[0.07] px-2.5 py-2">
-        <h3 className="w-full truncate text-center text-xs font-bold text-white sm:text-sm">{game.name}</h3>
+      <div className="p-3.5">
+        <h3 className="truncate text-sm font-bold text-white">{game.name}</h3>
       </div>
     </Link>
   );
