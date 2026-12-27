@@ -1,12 +1,10 @@
 import { Link } from '@/i18n/navigation';
-import { ArrowUpRight, BadgeCheck, Boxes, CircleHelp, ClipboardCheck, Store, WalletCards } from 'lucide-react';
+import { ArrowUpRight, BadgeCheck, Boxes, CircleHelp, ClipboardCheck, Store } from 'lucide-react';
 
 const copy = {
   en: {
     eyebrow: 'MARKETPLACE / DISCOVERY',
-    title: 'Everything starts with the right game.',
-    description: 'Browse a focused catalogue, compare seller-published offers and review the details before you decide.',
-    categories: 'Explore by category',
+        categories: 'Explore by category',
     categoryDescription: 'Choose the kind of digital product or service you need.',
     items: [
       ['Digital accounts', 'Accounts and digital access listings.', 'digital-accounts'],
@@ -30,9 +28,7 @@ const copy = {
   },
   ar: {
     eyebrow: 'السوق / اكتشف',
-    title: 'ابدأ من اللعبة المناسبة لك.',
-    description: 'تصفح كتالوجاً مختاراً، وقارن عروض البائعين المنشورة، وراجع التفاصيل قبل اتخاذ قرارك.',
-    categories: 'تصفح حسب التصنيف',
+        categories: 'تصفح حسب التصنيف',
     categoryDescription: 'اختر نوع المنتج الرقمي أو الخدمة التي تبحث عنها.',
     items: [
       ['الحسابات الرقمية', 'حسابات ومنتجات الوصول الرقمي.', 'digital-accounts'],
