@@ -26,22 +26,19 @@ export async function getAuthorizationContext(): Promise<AuthorizationContext | 
     if (error || !data?.claims) return null;
 
     const claims = data.claims as Record<string, unknown>;
-    const appMetadata = claims.app_metadata;
+    const appMetadata =
+      typeof claims.app_metadata === 'object' && claims.app_metadata !== null
+        ? (claims.app_metadata as Record<string, unknown>)
+        : {};
+    const role = 'role' in appMetadata ? appMetadata.role : 'buyer';
 
-    if (
-      typeof claims.sub !== 'string' ||
-      !claims.sub ||
-      typeof appMetadata !== 'object' ||
-      appMetadata === null ||
-      !('role' in appMetadata) ||
-      !isRole(appMetadata.role)
-    ) {
+    if (typeof claims.sub !== 'string' || !claims.sub || !isRole(role)) {
       return null;
     }
 
     return {
       userId: claims.sub,
-      role: appMetadata.role,
+      role,
     };
   } catch {
     return null;
