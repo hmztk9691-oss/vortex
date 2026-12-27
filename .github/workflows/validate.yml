@@ -41,6 +41,9 @@ jobs:
       - name: Generate Prisma Client
         run: pnpm exec prisma7 generate
 
+      - name: Localization contract check
+        run: pnpm check:locales
+
       - name: Type check
         run: pnpm exec tsc --noEmit
 
