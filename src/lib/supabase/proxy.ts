@@ -35,9 +35,13 @@ export async function updateSupabaseSession(
     },
   });
 
-  // Verifies the JWT and refreshes expiring sessions. Never authorize from
-  // the unverified session object stored in cookies.
-  await supabase.auth.getClaims();
+  // A transient Auth outage must not take down public storefront pages.
+  // Protected routes independently fail closed when claims cannot be verified.
+  try {
+    await supabase.auth.getClaims();
+  } catch {
+    // Leave the request unauthenticated for this pass.
+  }
 
   return response;
 }
