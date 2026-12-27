@@ -30,11 +30,12 @@ export async function PopularGames() {
       } else {
         const imageBySlug = new Map(games.map((game) => [game.slug, game.imageUrl]));
         const activeBySlug = new Map((data ?? []).map((game) => [game.slug, game]));
-        featuredGames = popularGameSlugs
-          .slice(0, 8)
-          .map((slug) => activeBySlug.get(slug))
-          .filter((game): game is NonNullable<typeof game> => Boolean(game))
-          .map((game) => ({ ...game, imageUrl: imageBySlug.get(game.slug) ?? '' }));
+        featuredGames = popularGameSlugs.slice(0, 8).flatMap((slug) => {
+          const game = activeBySlug.get(slug);
+          return game
+            ? [{ ...game, imageUrl: imageBySlug.get(game.slug) ?? '' }]
+            : [];
+        });
       }
     } catch (error) {
       failed = true;
