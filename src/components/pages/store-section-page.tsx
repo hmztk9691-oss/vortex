@@ -6,7 +6,7 @@ import {
   Package, Clock3, ClipboardList, UserRound, Settings, Heart, Bell, MapPin
 } from 'lucide-react';
 
-type Props = { locale: string; segments: string[] };
+type Props = { locale: string; segments: string[]; searchQuery?: string };
 type Tile = { title: string; description: string; href: string; icon: typeof Package };
 
 const pageCopy = {
@@ -138,7 +138,7 @@ function Metric({label,help}:{label:string;help:string}) {
   return <div className="vortex-card p-4"><p className="text-xs text-vortex-muted">{label}</p><p className="mt-3 font-display text-2xl font-black text-white">—</p><p className="mt-2 text-[11px] leading-4 text-vortex-muted">{help}</p></div>;
 }
 
-export function StoreSectionPage({locale,segments}:Props) {
+export function StoreSectionPage({locale,segments,searchQuery = ''}:Props) {
   const lang = locale === 'ar' ? 'ar' : 'en';
   const ar = lang === 'ar';
   const tr = (en:string, arabic:string) => ar ? arabic : en;
@@ -146,7 +146,12 @@ export function StoreSectionPage({locale,segments}:Props) {
   const data = pageCopy[lang][key as keyof typeof pageCopy.en] ?? pageCopy[lang].notFound;
   const sub = segments[1] ?? '';
   const isGames = key === 'games' && !sub;
-  const isCollection = ['marketplace','offers','search'].includes(key) || (key === 'categories' && !sub);
+  const isSearch = key === 'search';
+  const normalizedQuery = searchQuery.trim().slice(0, 80);
+  const matchingGames = normalizedQuery
+    ? games.filter((game) => `${game.name} ${game.slug}`.toLocaleLowerCase(lang).includes(normalizedQuery.toLocaleLowerCase(lang)))
+    : [];
+  const isCollection = ['marketplace','offers'].includes(key) || (key === 'categories' && !sub);
   const isAuth = ['login','register','forgot-password'].includes(key);
   const isCart = key === 'cart';
   const isCheckout = key === 'checkout';
@@ -172,7 +177,7 @@ export function StoreSectionPage({locale,segments}:Props) {
         <h1 className="vortex-section-title font-display text-3xl font-black text-white md:text-5xl">{title}</h1>
         <p className="mt-4 max-w-2xl text-sm leading-7 text-vortex-muted md:text-base">{description}</p>
         {['marketplace','search'].includes(key) && <form action={`/${lang}/search`} method="get" className="mt-7 flex max-w-xl gap-2">
-          <input name="q" aria-label={tr('Search games, products or sellers','ابحث عن الألعاب أو المنتجات أو البائعين')} placeholder={tr('Search games, products or sellers','ابحث عن الألعاب أو المنتجات أو البائعين')} className="h-12 min-w-0 flex-1 rounded-lg border border-white/10 bg-black/40 px-4 text-sm text-white outline-none focus:border-vortex-red"/>
+          <input name="q" defaultValue={isSearch ? normalizedQuery : undefined} maxLength={80} aria-label={tr('Search games, products or sellers','ابحث عن الألعاب أو المنتجات أو البائعين')} placeholder={tr('Search games, products or sellers','ابحث عن الألعاب أو المنتجات أو البائعين')} className="h-12 min-w-0 flex-1 rounded-lg border border-white/10 bg-black/40 px-4 text-sm text-white outline-none focus:border-vortex-red"/>
           <button className="vortex-button-primary h-12"><Search className="me-2 inline h-4 w-4"/>{tr('Search','بحث')}</button>
         </form>}
       </div>
@@ -186,6 +191,21 @@ export function StoreSectionPage({locale,segments}:Props) {
         <section><SectionHeading eyebrow={tr('BROWSE MARKETPLACE','تصفح السوق')} title={tr('Explore categories','استكشف التصنيفات')} description={tr('Category cards are structural placeholders until real catalogue records are connected.','هذه التصنيفات جاهزة من ناحية التصميم، وستظهر المنتجات الفعلية بعد ربط قاعدة البيانات.')}/><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{categories[lang].map(([name,desc,slug],i)=><Link key={slug} href={`/categories/${slug}`} className="vortex-card group p-5"><span className="font-display text-sm font-bold text-vortex-yellow">0{i+1}</span><h2 className="mt-5 font-semibold text-white group-hover:text-vortex-yellow">{name}</h2><p className="mt-2 text-sm leading-6 text-vortex-muted">{desc}</p><p className="mt-5 tech-label text-vortex-muted">{tr('EXPLORE CATEGORY →','استكشف التصنيف ←')}</p></Link>)}</div></section>
         <EmptyPanel title={tr('Listings will appear here','ستظهر المنتجات هنا')} description={tr('Published listings will be loaded from the marketplace API. No sample stock or prices are presented as real inventory.','سيتم تحميل العروض المنشورة من واجهة السوق. لن نعرض مخزوناً أو أسعاراً تجريبية باعتبارها بيانات حقيقية.')}/>
       </>}
+
+      {isSearch && <section>
+        <SectionHeading
+          eyebrow={tr('SEARCH RESULTS','نتائج البحث')}
+          title={normalizedQuery ? tr(`Games matching “${normalizedQuery}”`, `الألعاب المطابقة لـ “${normalizedQuery}”`) : tr('Find your next game','ابحث عن لعبتك القادمة')}
+          description={normalizedQuery
+            ? tr('These matches are based on the current game directory. Product and seller search will appear when the live catalogue is connected.','تعتمد النتائج على قائمة الألعاب الحالية. سيصبح البحث في المنتجات والبائعين متاحاً بعد ربط كتالوج السوق الفعلي.')
+            : tr('Enter a game, product or seller name to start searching.','اكتب اسم لعبة أو منتج أو بائع لبدء البحث.')}
+        />
+        {!normalizedQuery
+          ? <EmptyPanel title={tr('Start with a search','ابدأ بالبحث')} description={tr('Use the search field above. Results currently cover the available game directory only.','استخدم حقل البحث بالأعلى. النتائج الحالية تقتصر على قائمة الألعاب المتاحة.')}/>
+          : matchingGames.length > 0
+            ? <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">{matchingGames.map(game=><GameCard key={game.id} game={game} label={tr('Explore game','اكتشف اللعبة')}/>)}</div>
+            : <EmptyPanel title={tr('No matching games found','لم يتم العثور على ألعاب مطابقة')} description={tr('Try another game title. Product and seller records are not searchable until the live catalogue is connected.','جرّب اسم لعبة آخر. لا يمكن البحث في المنتجات والبائعين قبل ربط كتالوج السوق الفعلي.')}/>}
+      </section>}
 
       {isAuth && <div className="vortex-card mx-auto max-w-md p-6 md:p-8"><div className="mb-6 flex items-center gap-3"><LockKeyhole className="text-vortex-red"/><span className="text-xs text-vortex-muted">{key==='forgot-password'?tr('PASSWORD RECOVERY PREVIEW','معاينة استعادة كلمة المرور'):tr('ACCOUNT ACCESS PREVIEW','معاينة تسجيل الدخول')}</span></div><label className="mb-2 block text-xs text-vortex-muted">{tr('Email address','البريد الإلكتروني')}</label><input type="email" disabled placeholder={tr('name@example.com','أدخل بريدك الإلكتروني')} aria-label={tr('Email address','البريد الإلكتروني')} className="h-11 w-full rounded-lg border border-white/10 bg-black/30 px-3 text-sm opacity-60"/>{key!=='forgot-password' && <><label className="mb-2 mt-4 block text-xs text-vortex-muted">{tr('Password','كلمة المرور')}</label><input type="password" disabled placeholder="••••••••" aria-label={tr('Password','كلمة المرور')} className="h-11 w-full rounded-lg border border-white/10 bg-black/30 px-3 text-sm opacity-60"/></>}<p className="mt-5 rounded-lg border border-vortex-red/30 bg-vortex-red/10 p-3 text-xs leading-5 text-vortex-muted">{key==='forgot-password'?tr('Password recovery is not connected in this preview. No email will be sent and no account data will be changed.','استعادة كلمة المرور غير متصلة في هذه المعاينة. لن يتم إرسال بريد إلكتروني أو تغيير بيانات أي حساب.'):tr('Account access is not active in this preview. Public signup remains gated until the isolated test environment is ready.','تسجيل الدخول غير مفعّل في هذه المعاينة. سيظل إنشاء الحسابات العامة متوقفاً حتى تجهيز بيئة اختبار مستقلة.')}</p><Link href={key==='register'?'/login':key==='forgot-password'?'/login':'/forgot-password'} className="mt-5 block text-center text-sm text-white underline underline-offset-4">{key==='register'?tr('Back to login','العودة إلى تسجيل الدخول'):key==='forgot-password'?tr('Back to login','العودة إلى تسجيل الدخول'):tr('Forgot your password?','نسيت كلمة المرور؟')}</Link>{key==='login' && <Link href="/register" className="mt-3 block text-center text-sm text-vortex-muted underline underline-offset-4">{tr('Create an account','إنشاء حساب')}</Link>}</div>}
 
