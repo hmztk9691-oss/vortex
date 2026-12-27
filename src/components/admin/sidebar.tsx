@@ -90,5 +90,29 @@ export function AdminSidebar() {
         ))}
       </nav>
     </aside>
+
+    <nav aria-label="Admin navigation" className="fixed inset-x-0 bottom-0 z-50 border-t border-white/[0.08] bg-vortex-black px-2 py-2 lg:hidden">
+      <ul className="flex gap-1 overflow-x-auto">
+        {sections.flatMap((section) => section.items).map((item) => {
+          const active = pathname === item.href || pathname.startsWith(item.href + '/');
+          const Icon = item.icon;
+          return (
+            <li key={item.key} className="shrink-0">
+              <Link
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                className={cn(
+                  'flex min-w-16 flex-col items-center gap-1 rounded-lg px-2 py-2 text-[10px]',
+                  active ? 'bg-vortex-red/15 text-white' : 'text-vortex-muted'
+                )}
+              >
+                <Icon className="h-4 w-4" />
+                <span>{t(item.key)}</span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 }
