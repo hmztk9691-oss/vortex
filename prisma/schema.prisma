@@ -75,7 +75,7 @@ model Listing {
   createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt   DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
   game        Game      @relation(fields: [gameId], references: [id], onDelete: Restrict)
-  category    Category  @relation("ListingCategory", fields: [categoryId, gameId], references: [id, gameId], onDelete: Restrict)
+  category    Category  @relation("ListingCategory", fields: [categoryId], references: [id], onDelete: Restrict)
   orders      Order[]
 
   @@index([createdAt(sort: Desc)], map: "listings_active_created_idx")
