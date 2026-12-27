@@ -97,18 +97,18 @@ export function AdminSidebar() {
         </nav>
       </aside>
 
-      <nav aria-label="Admin navigation" className="fixed inset-x-0 bottom-0 z-50 border-t border-white/[0.08] bg-vortex-black px-2 py-2 lg:hidden">
-        <ul className="flex gap-1 overflow-x-auto">
+      <nav aria-label="Admin navigation" className="fixed inset-x-0 bottom-0 z-50 border-t border-white/[0.08] bg-vortex-black px-2 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:hidden">
+        <ul className="mx-auto flex max-w-full snap-x snap-mandatory gap-1 overflow-x-auto">
           {sections.flatMap((section) => section.items).map((item) => {
             const active = pathname === item.href || pathname.startsWith(item.href + '/');
             const Icon = item.icon;
             return (
-              <li key={item.key} className="shrink-0">
+              <li key={item.key} className="shrink-0 snap-start">
                 <Link
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'flex min-w-16 flex-col items-center gap-1 rounded-lg px-2 py-2 text-[10px]',
+                    'flex min-w-[4.5rem] flex-col items-center gap-1 rounded-xl border px-2 py-2 text-[10px] transition-colors', active ? 'border-vortex-red/30 bg-vortex-red/15 text-white' : 'border-transparent text-vortex-muted',
                     active ? 'bg-vortex-red/15 text-white' : 'text-vortex-muted'
                   )}
                 >
