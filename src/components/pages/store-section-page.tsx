@@ -30,8 +30,8 @@ const pageCopy = {
     notifications:['Notifications','Updates about orders, account activity and marketplace news.'],
     addresses:['Saved addresses','Manage delivery and billing details when required.'],
     'forgot-password':['Reset your password','Start the account recovery process.'],
-    'checkout-success':['Order received','Your order summary will appear here after a verified checkout.'],
-    'checkout-cancel':['Checkout cancelled','No payment was taken in this preview.'],
+    'checkout-success':['Checkout confirmation preview','A verified order confirmation will appear here when checkout is connected.'],
+    'checkout-cancel':['Checkout cancellation preview','This route explains the cancellation state; no payment is processed in preview mode.'],
     about:['About VORTEX','A gaming marketplace built around discovery and safer transactions.'],
     contact:['Contact','Reach the VORTEX support team.'],
     terms:['Terms of service','Read the rules that govern use of the marketplace.'],
@@ -59,8 +59,8 @@ const pageCopy = {
     notifications:['الإشعارات','تحديثات الطلبات ونشاط الحساب وأخبار السوق.'],
     addresses:['العناوين المحفوظة','إدارة بيانات التوصيل والفوترة عند الحاجة.'],
     'forgot-password':['استعادة كلمة المرور','ابدأ خطوات استعادة الوصول إلى حسابك.'],
-    'checkout-success':['تم استلام الطلب','ستظهر تفاصيل الطلب بعد إتمام عملية دفع موثقة.'],
-    'checkout-cancel':['تم إلغاء الطلب','لم يتم تنفيذ أي عملية دفع في هذه المعاينة.'],
+    'checkout-success':['معاينة تأكيد الطلب','سيظهر تأكيد الطلب بعد ربط إتمام الطلب والتحقق منه.'],
+    'checkout-cancel':['معاينة إلغاء إتمام الطلب','يوضح هذا المسار حالة الإلغاء؛ ولا تتم أي عملية دفع في وضع المعاينة.'],
     about:['عن VORTEX','سوق للألعاب يركز على سهولة الاكتشاف والمعاملات الأكثر أماناً.'],
     contact:['تواصل معنا','تواصل مع فريق دعم VORTEX.'],
     terms:['شروط الاستخدام','راجع القواعد المنظمة لاستخدام السوق.'],
@@ -150,8 +150,9 @@ export function StoreSectionPage({locale,segments}:Props) {
   const isAuth = ['login','register','forgot-password'].includes(key);
   const isCart = key === 'cart';
   const isCheckout = key === 'checkout';
+  const isCheckoutResult = key === 'checkout-success' || key === 'checkout-cancel';
   const isBuyerArea = ['dashboard','profile','orders','wishlist','settings','notifications','addresses'].includes(key);
-  const isSellerArea = key === 'seller' && Boolean(sub);
+  const isSellerArea = key === 'seller';
   const sellerSection = isSellerArea && sellerTabs.includes(sub) ? sub : 'dashboard';
   const isDetail = ['games','products','product','sellers','categories','community'].includes(key) && Boolean(sub);
   const detailCategory = key === 'categories' ? categories[lang].find(([, , slug]) => slug === sub) : undefined;
@@ -197,6 +198,23 @@ export function StoreSectionPage({locale,segments}:Props) {
         </section>
         <aside className="h-fit vortex-card p-5"><SectionHeading eyebrow={tr('STEP 03 / SUBMISSION','الخطوة ٣ / إرسال البيانات')} title={tr('Transfer reference','مرجع التحويل')} description={tr('Enter the reference from your transfer receipt when this workflow is connected.','أدخل المرجع الموجود في إيصال التحويل بعد تفعيل هذه الخطوة.')}/><label className="mb-2 block text-xs text-vortex-muted">{tr('Transfer reference','مرجع التحويل')}</label><input disabled placeholder={tr('Available after checkout is enabled','سيتاح بعد تفعيل إتمام الطلب')} className="h-11 w-full rounded-lg border border-white/10 bg-black/30 px-3 text-xs text-white opacity-60"/><label className="mb-2 mt-4 block text-xs text-vortex-muted">{tr('Receipt attachment','إرفاق الإيصال')}</label><div className="rounded-lg border border-dashed border-white/15 px-4 py-6 text-center text-xs text-vortex-muted">{tr('Receipt upload will be enabled with private storage and access controls.','سيتم تفعيل رفع الإيصال مع التخزين الخاص وضوابط الوصول.')}</div><div className="mt-5 rounded-lg border border-vortex-red/30 bg-vortex-red/10 p-3 text-xs leading-5 text-vortex-muted">{tr('A submitted screenshot does not confirm payment. An authorized operator must verify the incoming transfer against the actual account before an order is marked paid.','إرسال صورة لا يثبت وصول المبلغ. يجب على مسؤول مخوّل مطابقة التحويل الوارد مع الحساب الفعلي قبل اعتماد الطلب كمدفوع.')}</div><button disabled className="vortex-button-primary mt-5 w-full">{tr('Submit for manual review · Disabled','إرسال للمراجعة اليدوية · غير متاح')}</button></aside>
       </div>}
+
+      {isCheckoutResult && <section className="mx-auto max-w-2xl">
+        <div className="vortex-card p-6 md:p-8">
+          <div className="flex h-12 w-12 items-center justify-center rounded-full border border-vortex-yellow/25 bg-vortex-yellow/[0.07]">
+            <Clock3 className="h-5 w-5 text-vortex-yellow" />
+          </div>
+          <p className="tech-label mt-6 text-vortex-yellow">{tr('CHECKOUT STATUS / PREVIEW','حالة إتمام الطلب / معاينة')}</p>
+          <h2 className="mt-3 text-xl font-bold text-white">{key === 'checkout-success' ? tr('Confirmation is not active yet','التأكيد غير مفعّل حالياً') : tr('No checkout action was performed','لم يتم تنفيذ إجراء لإتمام الطلب')}</h2>
+          <p className="mt-3 text-sm leading-7 text-vortex-muted">{key === 'checkout-success'
+            ? tr('This is a preview route only. No order is confirmed and no payment has been received. A real confirmation must come from a verified server-side payment review.','هذا مسار للمعاينة فقط. لم يتم تأكيد أي طلب ولم يتم استلام أي دفعة. يجب أن يأتي التأكيد الفعلي من مراجعة موثقة للدفع على الخادم.')
+            : tr('This is a preview route only. No payment was processed and no order status was changed.','هذا مسار للمعاينة فقط. لم تتم معالجة أي دفعة ولم تتغير حالة أي طلب.')}</p>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <Link href="/marketplace" className="vortex-button-primary inline-flex h-11 items-center justify-center px-5 text-sm">{tr('Return to marketplace','العودة إلى السوق')}</Link>
+            <Link href="/orders" className="inline-flex h-11 items-center justify-center rounded-lg border border-white/10 px-5 text-sm text-white">{tr('View my orders','عرض طلباتي')}</Link>
+          </div>
+        </div>
+      </section>}
 
       {isBuyerArea && <><section><SectionHeading eyebrow={tr('ACCOUNT','الحساب')} title={tr('Account workspace','مساحة حسابك')} description={tr('Your account pages are ready for authenticated profile, order and preference data.','صفحات حسابك جاهزة لعرض بيانات الملف الشخصي والطلبات والتفضيلات بعد تفعيل تسجيل الدخول.')}/><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{tiles.map(tile=>{const Icon=tile.icon;return <Link key={tile.href} href={tile.href} className="vortex-card p-5"><Icon className="h-5 w-5 text-vortex-yellow"/><h2 className="mt-4 font-semibold text-white">{tile.title}</h2><p className="mt-2 text-sm leading-6 text-vortex-muted">{tile.description}</p><ArrowUpRight className="mt-5 h-4 w-4 text-vortex-red"/></Link>})}</div></section>{key==='orders'?<EmptyPanel title={tr('No orders to show','لا توجد طلبات للعرض')} description={tr('Your purchases and their status timelines will appear here after authenticated order data is connected.','ستظهر مشترياتك ومراحل تنفيذها هنا بعد ربط بيانات الطلبات الآمنة.')}/>:key==='wishlist'?<EmptyPanel title={tr('No saved listings','لا توجد عروض محفوظة')} description={tr('Saved products will appear here when the wishlist feature is connected.','ستظهر المنتجات المحفوظة هنا بعد تفعيل قائمة المحفوظات.')}/>:null}</>}
 
