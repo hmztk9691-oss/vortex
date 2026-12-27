@@ -1,0 +1,99 @@
+import { Search, Gamepad2 } from 'lucide-react';
+import { Link } from '@/i18n/navigation';
+import { games, type GameSeed } from '@/lib/mock-data';
+import { attachGameArtwork } from '@/lib/game-artwork';
+import { GameCard } from '@/components/marketplace/game-card';
+import { createClient } from '@/lib/supabase/server';
+import { isSupabaseConfigured } from '@/lib/supabase/config';
+
+export default async function GamesDirectoryPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const ar = locale === 'ar';
+  let directory: GameSeed[] = games;
+
+  if (isSupabaseConfigured()) {
+    try {
+      const supabase = await createClient();
+      const { data, error } = await supabase
+        .from('games')
+        .select('id, slug, name')
+        .eq('is_active', true)
+        .order('name', { ascending: true });
+      if (!error && data?.length) {
+        const imageBySlug = new Map(games.map((game) => [game.slug, game.imageUrl]));
+        directory = data.map((game) => ({
+          ...game,
+          imageUrl: imageBySlug.get(game.slug) ?? '',
+        }));
+      } else if (error) {
+        console.error('[games.directory] query failed', { code: error.code });
+      }
+    } catch (error) {
+      console.error('[games.directory] request failed', {
+        name: error instanceof Error ? error.name : 'UnknownError',
+      });
+    }
+  }
+
+  const gamesWithArtwork = await attachGameArtwork(directory);
+
+  return (
+    <main className="min-h-[70vh]">
+      <section className="border-b border-white/[0.06] bg-grid-dots">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 md:py-14 lg:px-8">
+          <p className="tech-label mb-3 text-vortex-red">VORTEX / {ar ? 'دليل الألعاب' : 'GAME DIRECTORY'}</p>
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
+              <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl border border-vortex-red/25 bg-vortex-red/10">
+                <Gamepad2 className="h-5 w-5 text-vortex-red" />
+              </div>
+              <h1 className="vortex-section-title font-display text-3xl font-black text-white md:text-5xl">
+                {ar ? 'كل الألعاب' : 'Explore all games'}
+              </h1>
+              <p className="mt-4 text-sm leading-7 text-vortex-muted md:text-base">
+                {ar
+                  ? 'اختر لعبتك للوصول إلى التصنيفات والعروض المنشورة الخاصة بها. كل غلاف مرتبط بعنوان اللعبة نفسه.'
+                  : 'Choose a game to explore its categories and published offers. Each cover is matched to its game title.'}
+              </p>
+              <p className="mt-3 text-xs text-vortex-muted">
+                {ar ? `${gamesWithArtwork.length} لعبة في الدليل` : `${gamesWithArtwork.length} games in the directory`}
+              </p>
+            </div>
+            <form action={`/${locale}/search`} method="get" className="flex w-full max-w-md gap-2">
+              <label className="relative min-w-0 flex-1">
+                <span className="sr-only">{ar ? 'ابحث عن لعبة' : 'Search games'}</span>
+                <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-vortex-muted" />
+                <input
+                  name="q"
+                  maxLength={80}
+                  placeholder={ar ? 'ابحث عن لعبة...' : 'Search games...'}
+                  className="h-12 w-full rounded-lg border border-white/10 bg-black/40 ps-10 pe-4 text-sm text-white outline-none focus:border-vortex-red"
+                />
+              </label>
+              <button type="submit" className="vortex-button-primary h-12 shrink-0 px-4 text-sm">
+                {ar ? 'بحث' : 'Search'}
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 py-9 sm:px-6 lg:px-8">
+        <div className="mb-6 flex items-center justify-between gap-4">
+          <div>
+            <h2 className="text-lg font-bold text-white">{ar ? 'تصفح حسب اللعبة' : 'Browse by game'}</h2>
+            <p className="mt-1 text-xs text-vortex-muted">{ar ? 'الألعاب النشطة في السوق' : 'Active games in the marketplace'}</p>
+          </div>
+          <Link href="/marketplace" className="text-xs font-semibold text-vortex-red hover:text-white">
+            {ar ? 'العودة للسوق' : 'Back to marketplace'}
+          </Link>
+        </div>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+          {gamesWithArtwork.map((game) => (
+            <GameCard key={game.id} game={game} label={ar ? 'استكشف اللعبة' : 'Explore game'} />
+          ))}
+        </div>
+      </section>
+    </main>
+  );
+}
