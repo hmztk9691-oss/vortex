@@ -2,9 +2,9 @@ import { Link } from '@/i18n/navigation';
 import { games } from '@/lib/mock-data';
 import { GameCard } from '@/components/marketplace/game-card';
 import {
-  ArrowUpRight, ShieldCheck, Gamepad2, CreditCard, Package,
-  Headphones, Users, Search, LockKeyhole, CircleHelp, MessageCircle,
-  ChevronDown, FileText, Mail, Layers3, Sparkles
+  ArrowUpRight, ShieldCheck, CreditCard, Package, Headphones, Users,
+  Search, LockKeyhole, MessageCircle, ChevronDown, FileText, Mail,
+  Layers3, Sparkles, Clock3, Zap
 } from 'lucide-react';
 
 type Props = { locale: string; segments: string[] };
@@ -61,9 +61,7 @@ export function StorePageExperience({ locale, segments }: Props) {
   const sub = segments[1] ?? '';
   const game = key === 'games' ? games.find((item) => item.slug === sub) : undefined;
   const category = key === 'categories' ? categoryData[ar ? 'ar' : 'en'].find((item) => item.slug === sub) : undefined;
-  const categoryIcon = category?.icon ?? Package;
   const categoriesList = categoryData[ar ? 'ar' : 'en'];
-  const localePrefix = ar ? '/ar' : '/en';
   const headerTitle = key === 'marketplace' ? t.marketplace[1]
     : key === 'categories' ? (category?.title ?? t.categories[1])
     : key === 'offers' ? t.offers[1]
