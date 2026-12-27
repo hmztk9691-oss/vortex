@@ -28,7 +28,7 @@ export async function updateSupabaseSession(
       },
       setAll(cookiesToSet, headers) {
         cookiesToSet.forEach(({ name, value, options }) => {
-          request.cookies.set(name, value, { ...authCookieOptions, ...options });
+          request.cookies.set(name, value);
         });
 
         response = NextResponse.next({ request });
