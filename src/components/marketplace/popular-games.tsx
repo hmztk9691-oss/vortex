@@ -29,7 +29,7 @@ export async function PopularGames() {
         {/* No per-card Reveal — single parent reveal = smoother scroll */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {games.map((game) => (
-            <GameCard key={game.id} game={game} />
+            <GameCard key={game.id} game={game} label={t('exploreGame')} />
           ))}
         </div>
       </div>
