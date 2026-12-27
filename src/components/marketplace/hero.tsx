@@ -40,7 +40,7 @@ export async function Hero() {
                 className="h-12 w-full rounded-xl bg-transparent ps-11 pe-4 text-sm text-white outline-none placeholder:text-vortex-muted focus:ring-1 focus:ring-vortex-red/60"
               />
             </div>
-            <button type="submit" className="h-12 rounded-xl border border-vortex-red bg-vortex-red px-7 text-sm font-extrabold text-vortex-black transition-colors hover:bg-[#FF4545]">
+            <button type="submit" className="h-12 rounded-xl border border-vortex-red bg-vortex-red px-7 text-sm font-extrabold text-white transition-colors hover:bg-vortex-red-hover">
               {tc('search')}
             </button>
           </form>
@@ -60,7 +60,7 @@ export async function Hero() {
           <div className="vortex-card relative overflow-hidden p-5 sm:p-6">
             <div className="mb-8 flex items-center justify-between">
               <div>
-                <span className="tech-label text-vortex-red">{t("heroCardEyebrow")}</span>
+                <span className="tech-label text-vortex-platinum">{t("heroCardEyebrow")}</span>
                 <h2 className="mt-2 font-display text-xl font-bold text-white">{t("heroCardTitle")}</h2>
               </div>
               <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-vortex-red/25 bg-vortex-red/10 text-vortex-red">
