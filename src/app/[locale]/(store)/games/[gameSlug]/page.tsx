@@ -137,7 +137,7 @@ export default async function GameDetailPage({
           <div className="grid items-center gap-7 md:grid-cols-[minmax(0,1fr)_minmax(260px,0.8fr)]">
             <div>
               <p className="tech-label text-vortex-red">VORTEX / {ar ? 'مركز اللعبة' : 'GAME HUB'}</p>
-              <h1 className="vortex-section-title mt-4 text-3xl font-black text-white md:text-5xl">{game.name}</h1>
+              <h1 className="vortex-section-title mt-4 text-4xl font-black text-white md:text-6xl">{game.name}</h1>
               <p className="mt-4 max-w-2xl text-sm leading-7 text-vortex-muted">
                 {ar
                   ? 'استكشف تصنيفات اللعبة والعروض المنشورة من البائعين. الأسعار المعروضة يحددها البائعون.'

@@ -58,10 +58,10 @@ export default async function MarketplacePage({ params }: { params: Promise<{ lo
 
   return (
     <main className="min-h-[70vh]">
-      <section className="border-b border-white/[0.06] bg-grid-dots">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 md:py-14 lg:px-8">
+      <section className="page-intro bg-grid-dots">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
           <p className="tech-label text-vortex-red">VORTEX / {ar ? 'السوق' : 'MARKETPLACE'}</p>
-          <h1 className="vortex-section-title mt-3 text-3xl font-black text-white md:text-5xl">{ar ? 'سوق الألعاب' : 'Gaming marketplace'}</h1>
+          <h1 className="vortex-section-title mt-3 text-4xl font-black text-white md:text-6xl">{ar ? 'سوق الألعاب' : 'Gaming marketplace'}</h1>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-vortex-muted">{ar ? 'تصفح العروض النشطة التي نشرها البائعون بعد المراجعة. كل سعر يحدده صاحبه.' : 'Browse active offers published by sellers after review. Every price is set by its seller.'}</p>
           <form action={`/${locale}/search`} method="get" className="mt-7 flex max-w-xl gap-2">
             <label className="relative min-w-0 flex-1"><span className="sr-only">{ar ? 'ابحث في السوق' : 'Search marketplace'}</span><Search className="absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-vortex-muted"/><input name="q" maxLength={80} placeholder={ar ? 'ابحث عن لعبة أو منتج...' : 'Search games or listings...'} className="h-12 w-full rounded-lg border border-white/10 bg-black/40 ps-10 pe-4 text-sm text-white outline-none focus:border-vortex-red"/></label>

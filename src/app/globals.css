@@ -399,3 +399,27 @@ input::placeholder, textarea::placeholder {
 @media (prefers-reduced-motion: reduce) {
   .vortex-card, .vortex-button-primary { transition: none; }
 }
+
+
+/* Shared page-heading rhythm for every storefront route. */
+.page-intro {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--vortex-border);
+  background:
+    radial-gradient(ellipse at 88% 0%, rgba(179,19,53,.10), transparent 34rem),
+    linear-gradient(120deg, rgba(255,255,255,.018), transparent 55%),
+    var(--vortex-black-2);
+}
+.page-intro h1 {
+  font-size: clamp(2.15rem, 5vw, 3.75rem);
+  line-height: 1.13;
+  letter-spacing: -.035em;
+}
+html[lang="ar"] .page-intro h1 {
+  font-family: var(--font-arabic), var(--font-inter), sans-serif;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+main h2 { letter-spacing: -.018em; }
+html[lang="ar"] main h2 { letter-spacing: 0; }

@@ -95,7 +95,7 @@ export default async function ProductDetailPage({
 
   return (
     <main className="min-h-[70vh]">
-      <section className="border-b border-white/[0.06] bg-grid-dots">
+      <section className="page-intro bg-grid-dots">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
           <nav aria-label={ar ? 'مسار الصفحة' : 'Breadcrumb'} className="mb-7 flex flex-wrap items-center gap-2 text-xs text-vortex-muted">
             <Link href="/games" className="hover:text-white">{ar ? 'الألعاب' : 'Games'}</Link>
@@ -115,7 +115,7 @@ export default async function ProductDetailPage({
                 <span className="rounded-full border border-white/10 px-3 py-1.5 text-[11px] text-vortex-muted">{game.name}</span>
                 <span className="rounded-full border border-white/10 px-3 py-1.5 text-[11px] text-vortex-muted">{category.name}</span>
               </div>
-              <h1 className="vortex-section-title mt-5 max-w-3xl text-3xl font-black text-white md:text-5xl">{row.title}</h1>
+              <h1 className="vortex-section-title mt-5 max-w-3xl text-4xl font-black text-white md:text-6xl">{row.title}</h1>
               <p className="mt-6 whitespace-pre-line text-sm leading-8 text-vortex-muted">{row.description}</p>
             </div>
 

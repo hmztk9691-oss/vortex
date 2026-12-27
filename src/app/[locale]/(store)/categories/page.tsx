@@ -23,10 +23,10 @@ export default async function CategoriesPage({ params }: { params: Promise<{ loc
 
   return (
     <main className="min-h-[70vh]">
-      <section className="border-b border-white/[0.06] bg-grid-dots">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 md:py-14 lg:px-8">
+      <section className="page-intro bg-grid-dots">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
           <p className="tech-label text-vortex-red">VORTEX / {ar ? 'التصنيفات' : 'CATEGORIES'}</p>
-          <h1 className="vortex-section-title mt-3 text-3xl font-black text-white md:text-5xl">{ar ? 'اختر نوع المنتج' : 'Choose a category'}</h1>
+          <h1 className="vortex-section-title mt-3 text-4xl font-black text-white md:text-6xl">{ar ? 'اختر نوع المنتج' : 'Choose a category'}</h1>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-vortex-muted">{ar ? 'كل تصنيف يجمع نفس نوع العروض عبر الألعاب المختلفة. اختر التصنيف ثم استعرض العروض النشطة.' : 'Each category groups the same type of offer across different games. Choose one to browse active listings.'}</p>
         </div>
       </section>

@@ -115,14 +115,14 @@ export default async function GameCategoryPage({
 
   return (
     <main className="min-h-[70vh]">
-      <section className="border-b border-white/[0.06] bg-grid-dots">
+      <section className="page-intro bg-grid-dots">
         <div className="mx-auto max-w-7xl px-4 py-9 sm:px-6 md:py-12 lg:px-8">
           <Link href={`/games/${game.slug}`} className="mb-7 inline-flex items-center gap-2 text-xs font-semibold text-vortex-muted hover:text-white">
             <ArrowLeft className="h-4 w-4 rtl:rotate-180" />
             {ar ? 'العودة إلى اللعبة' : `Back to ${game.name}`}
           </Link>
           <p className="tech-label text-vortex-red">VORTEX / {ar ? 'تصنيف اللعبة' : 'GAME CATEGORY'}</p>
-          <h1 className="vortex-section-title mt-4 text-3xl font-black text-white md:text-5xl">{category.name}</h1>
+          <h1 className="vortex-section-title mt-4 text-4xl font-black text-white md:text-6xl">{category.name}</h1>
           <p className="mt-3 text-sm text-vortex-muted">{game.name}</p>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-vortex-muted">
             {ar ? 'العروض المنشورة والنشطة فقط تظهر هنا. يحدد كل بائع سعر عرضه.' : 'Only active, published listings appear here. Each seller sets their own listing price.'}

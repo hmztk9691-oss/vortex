@@ -18,10 +18,10 @@ export default async function AccountDashboard({ params }: { params: Promise<{ l
 
   return (
     <main className="min-h-[70vh]">
-      <section className="border-b border-white/[0.06] bg-grid-dots">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 md:py-14 lg:px-8">
+      <section className="page-intro bg-grid-dots">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
           <p className="tech-label text-vortex-red">VORTEX / {ar ? 'مساحة الحساب' : 'ACCOUNT SPACE'}</p>
-          <h1 className="vortex-section-title mt-3 text-3xl font-black text-white md:text-5xl">{ar ? 'حسابك في VORTEX' : 'Your VORTEX account'}</h1>
+          <h1 className="vortex-section-title mt-3 text-4xl font-black text-white md:text-6xl">{ar ? 'حسابك في VORTEX' : 'Your VORTEX account'}</h1>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-vortex-muted">{auth ? (ar ? 'كل أدوات حسابك وروابطك الأساسية في مكان واحد.' : 'Your account tools and essential destinations in one place.') : (ar ? 'استكشف الموقع بحرية. سجّل الدخول عند تفعيل الوصول إلى الحسابات والطلبات.' : 'Explore the marketplace freely. Sign in when account and order access is enabled.')}</p>
         </div>
       </section>
