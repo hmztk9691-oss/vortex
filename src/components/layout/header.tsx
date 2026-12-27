@@ -1,7 +1,7 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { LocaleSwitcher } from './locale-switcher';
-import { Search, ShoppingCart } from 'lucide-react';
+import { Search, ShoppingCart, UserRound, Store } from 'lucide-react';
 
 export async function Header() {
   const locale = await getLocale();
@@ -24,12 +24,14 @@ export async function Header() {
             <Link href="/cart" aria-label={tc('cart')} className="inline-flex h-9 w-9 items-center justify-center text-vortex-muted transition-colors hover:text-white">
               <ShoppingCart className="h-4 w-4" />
             </Link>
-            <LocaleSwitcher />
-            <Link href="/login" className="inline-flex h-9 items-center px-3 text-sm font-medium text-vortex-muted transition-colors hover:text-white">
-              {t('login')}
+            <LocaleSwitcher className="px-1.5 sm:px-2.5 [&>span]:hidden sm:[&>span]:inline" />
+            <Link href="/login" aria-label={t('login')} className="inline-flex h-9 w-9 items-center justify-center text-vortex-muted transition-colors hover:text-white sm:w-auto sm:px-3">
+              <UserRound className="h-4 w-4 sm:hidden" />
+              <span className="hidden text-sm font-medium sm:inline">{t('login')}</span>
             </Link>
-            <Link href="/become-seller" className="vortex-button-primary inline-flex h-9 items-center px-3 text-xs sm:px-4 sm:text-sm">
-              {locale === 'ar' ? 'ابدأ البيع' : 'Sell on VORTEX'}
+            <Link href="/become-seller" aria-label={locale === 'ar' ? 'ابدأ البيع' : 'Sell on VORTEX'} className="vortex-button-primary inline-flex h-9 w-9 items-center justify-center sm:w-auto sm:px-4">
+              <Store className="h-4 w-4 sm:hidden" />
+              <span className="hidden text-xs sm:inline sm:text-sm">{locale === 'ar' ? 'ابدأ البيع' : 'Sell on VORTEX'}</span>
             </Link>
           </div>
         </div>
