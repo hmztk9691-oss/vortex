@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight, Layers3 } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/supabase/config';
+import { popularGameSlugs } from '@/lib/mock-data';
 
 type ListingRow = {
   id: string;
@@ -28,6 +29,7 @@ export default async function GameCategoryPage({
 }) {
   const { locale, gameSlug, categorySlug } = await params;
   const ar = locale === 'ar';
+  if (!popularGameSlugs.includes(gameSlug as (typeof popularGameSlugs)[number])) notFound();
   if (!isSupabaseConfigured()) {
     return (
       <main className="mx-auto flex min-h-[60vh] max-w-3xl items-center px-4 py-16">
