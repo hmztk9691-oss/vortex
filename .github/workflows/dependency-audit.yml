@@ -39,8 +39,8 @@ jobs:
 
       - name: Report production dependency advisories
         run: |
-          pnpm audit --prod --json > audit-report.json || true
+          pnpm audit --json > audit-report.json || true
           node -e 'const fs = require("node:fs"); const report = JSON.parse(fs.readFileSync("audit-report.json", "utf8")); const advisories = report.advisories || {}; const counts = {}; for (const [name, item] of Object.entries(advisories)) { console.log(`${item.severity}: ${name} — ${item.title} (range: ${item.range})`); counts[item.severity] = (counts[item.severity] || 0) + 1; } console.log("Advisory summary:", JSON.stringify(counts));'
 
       - name: Enforce high and critical severity threshold
-        run: pnpm audit --prod --audit-level high
+        run: pnpm audit --audit-level high
