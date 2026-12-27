@@ -1,73 +1,80 @@
-# VORTEX — Phase 01 Readiness
+# VORTEX — Production Readiness
 
-## Repository and CI
+## Current release
 
-- Work branch: `fix/phase-01-stabilization`
+- Repository: `hmztk9691-oss/vortex`
 - Production branch: `main`
-- Open draft PR: #1
-- Dependency management: pnpm 9.15.9
-- Supported Node.js: 22.18+
-- Application Validation, Dependency Security Audit, and CodeQL must be checked against the current head commit before merge.
+- Production Worker: `vortex`
+- Production URL: https://vortex.hmztk9691.workers.dev
+- Arabic entry point: https://vortex.hmztk9691.workers.dev/ar
+- English entry point: https://vortex.hmztk9691.workers.dev/en
+- Health endpoint: https://vortex.hmztk9691.workers.dev/api/health
+- Latest observed Cloudflare deployment: Worker version 42, routed to 100% of traffic.
+- Worker auth binding: `AUTH_SIGNUP_ENABLED=false`.
+- Latest application validation for commit `d1a80a12046894ff9466e936199c1850c220fffb`: Prisma Client generation, localization contract check, TypeScript, ESLint, and Cloudflare production build all passed.
+- A later documentation-only commit updates this readiness record. Its own workflow must be checked separately.
+- A browser-based visual smoke test of production routes has not been completed in this audit.
 
-## Cloudflare Preview
+## Implemented marketplace surfaces
 
-- Worker: `vortex`
-- Preview URL: https://fix-phase-01-stabilization-vortex.hmztk9691.workers.dev
-- User confirmed the homepage renders normally on mobile.
-- Preview must remain disconnected from production database.
-- Production `workers.dev` remains disabled; Preview URLs are enabled.
-- Homepage rendering does not verify Auth, database access, or transactions.
-- No production deployment or PR merge has occurred.
+- Localized storefront and landing page.
+- Game directory with search and matching artwork where available.
+- Dedicated game detail pages and game-category pages.
+- Marketplace and category listing directories.
+- Product/listing detail route.
+- Buyer order-history page.
+- Account dashboard and account-area routes.
+- Seller center with draft creation and seller-owned listing management.
+- Help, community, about, contact, terms, and privacy content pages.
+- Simplified desktop navigation and mobile bottom navigation.
+- Unknown store paths return not-found rather than generic fallback content.
 
-## Current routes
+## Catalog and seller rules
 
-- `/[locale]`: marketplace landing page, mock data.
-- `/[locale]/admin/overview`: mock data; requires verified JWT with `app_metadata.role=admin`.
-- `GET /api/health`: public, no database access.
-- `POST /api/auth/sign-up`: gated off until identity migration/RLS verification.
-- `POST /api/auth/sign-in`: strict Zod, exact origin, body cap, Cloudflare auth limiter.
-- `POST /api/auth/sign-out`: verified session, exact origin, Cloudflare auth limiter.
-- `GET /api/auth/me`: verified user ID and trusted role claim.
-- `GET /api/listings`: active public listings, strict query validation, API rate limit.
-- `POST /api/listings`: seller/admin only; creates DRAFT listings with seller ID derived from JWT.
-- `GET /api/orders`: authenticated; results restricted by participant RLS.
-- `POST /api/orders`: authenticated; calls atomic `create_order` RPC with buyer-scoped idempotency key; direct order INSERT is denied.
-- `GET/POST /api/seller-applications`: authenticated; can read/submit only own application.
-- `GET /api/seller-applications`: authenticated; reads the current user's application only.
-- `POST /api/seller-applications`: authenticated; submits one seller application; user ID is derived from verified claims.
+- Current catalog: 102 curated games and 408 categories.
+- Current active seller listings: 0.
+- Seller-defined prices are stored in EGP; no market price is invented.
+- New seller listings remain drafts until approved.
+- Game artwork is displayed only when a relevant image exists; no unrelated placeholder artwork is forced onto games.
+- Buyer-facing game and category pages show actual active listings only.
 
-## Security baseline
+## Authentication and payments
 
-- Supabase Auth handles password hashing and JWT/refresh lifecycle.
-- Server sessions use HttpOnly cookies; Secure in production; SameSite=Lax.
-- JWT claims verified by `auth.getClaims()`; roles trusted only from `app_metadata`.
-- Strict Zod schemas reject unknown properties; JSON request bodies are byte-limited.
-- Cloudflare auth rate limiter: 5 requests/60s/IP/location. General API limiter: 60 requests/60s/IP/location. Counters are per Cloudflare location, not globally atomic.
-- Next.js sets security headers; no wildcard CORS is enabled.
-- See `docs/BACKEND-SECURITY-BASELINE.md` and `docs/AUTH-SECURITY.md`.
+- Public registration remains disabled.
+- Do not enable sign-up until account provisioning, email confirmation, RLS, and abuse controls are reviewed and tested.
+- Checkout is still a preview/information surface; it does not yet create a payable order or produce a verified amount/reference.
+- Payment gateways are not integrated or enabled.
+- Manual transfer details are informational only. A screenshot, transfer reference, or button click must never automatically confirm payment; authorized staff must verify funds.
+- Commission percentage has not been selected. Do not assume a default rate.
+- Seller payout processing is not active.
+- Keep payment and seller-payout activation blocked until order accounting, commission snapshots, reconciliation, and staff verification are implemented and tested.
 
-## Database and RLS
+## Database and security
 
-- Current Supabase project `vortex` is production; no separate free staging project is available.
-- Existing `public.users` is empty, uses text/CUID IDs, and has RLS enabled with no policies.
-- `supabase/sql/marketplace-rls-draft.sql` contains proposed Auth UUID mapping, marketplace tables, and table-specific RLS policies. It is review-only and NOT applied.
-- Do not add Preview database bindings to production.
-- Listings and orders handlers are present but remain inactive until the SQL/RLS draft is applied and verified in a separate staging project.
+- The production Supabase project contains the active game/category catalog used by the storefront.
+- Do not apply new production schema migrations as part of routine UI work.
+- Any new schema change must be reviewed as a migration, tested against an isolated staging database, and explicitly approved before production application.
+- Keep RLS enabled and fail-closed on exposed tables.
+- Keep service-role credentials server-side only.
+- Trust authorization roles only from verified server-side claims and protected app metadata.
+- Preserve origin/CSRF checks, request validation, rate limiting, and no-store behavior on sensitive API routes.
+- Do not connect a preview environment to production data.
 
-## Remaining gates
+## Required before a public transactional launch
 
-1. Review and test SQL draft against a separate staging database.
-2. Apply the SQL/RLS draft in staging and integration-test listings, orders, and seller applications; then build messaging and admin APIs.
-3. Add order/payment idempotency and state transitions.
-4. Select Paymob or Fawry and implement signed webhook verification.
-5. Select storage policy and implement secure uploads.
-6. Add password recovery, email confirmation, MFA, seller approval, and audit logging.
-7. Run buyer/seller/admin and cross-account IDOR integration tests.
-8. Verify current Preview build and runtime before merge.
-9. Do not merge PR #1 or deploy production without explicit approval.
+1. Complete browser-based smoke tests for Arabic and English routes on mobile and desktop.
+2. Exercise authentication and account recovery in a separate test environment; keep public sign-up disabled until approved.
+3. Test seller listing submission, editing, moderation, and publication with separate buyer/seller/admin accounts.
+4. Verify buyer/seller order visibility and cross-account access controls.
+5. Complete order lifecycle, cancellation/dispute handling, idempotency, and immutable price snapshots.
+6. Define commission rules and snapshot the selected rate per order before calculating seller balances.
+7. Implement payment-provider integration only after contracts are completed, including signed webhook verification and reconciliation.
+8. Implement staff-only manual payment verification and an auditable payout workflow.
+9. Complete secure media upload rules and operational monitoring.
+10. Review the latest CI, dependency audit, and CodeQL results before each release.
 
-## Data safety
+## Operational guardrails
 
-- No customer data inserted.
-- No hosted database schema or RLS policy changed.
-- Keep Preview isolated from production data.
+- Do not claim that payment, registration, order checkout, or seller payouts are live until their complete end-to-end flows are implemented and verified.
+- Do not fabricate products, sellers, listing prices, transaction statuses, or payment confirmations.
+- Do not make production database or account-security changes without explicit approval.
