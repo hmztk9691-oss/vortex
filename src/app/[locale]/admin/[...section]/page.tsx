@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import {
-  CreditCard, Wallet, ReceiptText, ShieldCheck, FileSearch
+  CreditCard, Wallet, ReceiptText, ShieldCheck
 } from 'lucide-react';
 
 const sections = ['users','sellers','seller-applications','products','categories','games','coupons','orders','payments','refunds','disputes','commissions','payouts','kyc','support','audit-logs','reports','settings'];
@@ -33,9 +33,6 @@ const descriptions: Record<string,string> = {
 };
 function Metric({label,detail}:{label:string;detail:string}) {
   return <div className="vortex-card p-4"><p className="text-xs text-vortex-muted">{label}</p><p className="mt-3 vortex-section-title font-display text-2xl font-black text-white">—</p><p className="mt-2 text-[11px] leading-4 text-vortex-muted">{detail}</p></div>;
-}
-function EmptyState({title,description}:{title:string;description:string}) {
-  return <div className="vortex-card px-5 py-10 text-center"><FileSearch className="mx-auto h-6 w-6 text-vortex-muted"/><h3 className="mt-3 text-sm font-semibold text-white">{title}</h3><p className="mx-auto mt-2 max-w-lg text-xs leading-5 text-vortex-muted">{description}</p></div>;
 }
 function TableShell({title,columns,empty}:{title:string;columns:string[];empty:string}) {
   return <section className="vortex-card p-4 sm:p-5"><div className="mb-4 flex flex-wrap items-center justify-between gap-2"><h3 className="font-semibold text-white">{title}</h3><span className="text-xs text-vortex-muted">Live records not connected</span></div><div className="overflow-x-auto"><table className="w-full min-w-[560px] text-sm"><thead><tr className="border-b border-white/10 text-start text-xs text-vortex-muted">{columns.map(column=><th key={column} className="px-3 py-3 text-start font-medium">{column}</th>)}</tr></thead><tbody><tr><td colSpan={columns.length} className="px-3 py-10 text-center text-xs text-vortex-muted">{empty}</td></tr></tbody></table></div></section>;
