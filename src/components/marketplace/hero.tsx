@@ -71,7 +71,7 @@ export async function Hero() {
             <div className="relative mb-5 overflow-hidden rounded-xl border border-white/10 bg-vortex-black-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg"
+                src="https://cdn.cloudflare.steamstatic.com/steam/apps/730/library_hero.jpg"
                 alt={locale === 'ar' ? 'صورة لعبة كاونتر سترايك ٢' : 'Counter-Strike 2 game artwork'}
                 className="aspect-[16/8] w-full object-cover"
                 loading="eager"
