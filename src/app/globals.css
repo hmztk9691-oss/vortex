@@ -259,7 +259,7 @@ html { scroll-behavior: auto; }
   border-radius: 0.75rem;
   background: var(--vortex-red);
   padding-inline: 1.25rem;
-  color: var(--vortex-black);
+  color: var(--vortex-white);
   font-size: 0.875rem;
   font-weight: 800;
   transition: background-color 160ms ease, border-color 160ms ease;
