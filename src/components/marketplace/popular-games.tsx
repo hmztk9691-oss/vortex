@@ -9,13 +9,13 @@ import { GameCard } from './game-card';
 
 export async function PopularGames() {
   const t = await getTranslations('home.popularGames');
-  const databaseConfigured = isSupabaseConfigured();
-  let featuredGames: GameSeed[] = databaseConfigured
-    ? []
-    : popularGameSlugs.slice(0, 8).map((slug) => games.find((game) => game.slug === slug)).filter((game): game is GameSeed => Boolean(game));
-  let failed = false;
+  const fallbackGames = popularGameSlugs
+    .slice(0, 8)
+    .map((slug) => games.find((game) => game.slug === slug))
+    .filter((game): game is GameSeed => Boolean(game));
+  let featuredGames: GameSeed[] = fallbackGames;
 
-  if (databaseConfigured) {
+  if (isSupabaseConfigured()) {
     try {
       const supabase = await createClient();
       const { data, error } = await supabase
@@ -25,29 +25,28 @@ export async function PopularGames() {
         .in('slug', [...popularGameSlugs.slice(0, 8)]);
 
       if (error) {
-        failed = true;
-        console.error('[home.games] query failed', { code: error.code });
-      } else {
+        console.error('[home.games] query failed; using curated fallback', { code: error.code });
+      } else if (data?.length) {
         const imageBySlug = new Map(games.map((game) => [game.slug, game.imageUrl]));
-        const activeBySlug = new Map((data ?? []).map((game) => [game.slug, game]));
+        const activeBySlug = new Map(data.map((game) => [game.slug, game]));
         featuredGames = popularGameSlugs.slice(0, 8).flatMap((slug) => {
           const game = activeBySlug.get(slug);
+          const fallback = games.find((item) => item.slug === slug);
           return game
             ? [{ ...game, imageUrl: imageBySlug.get(game.slug) ?? '' }]
-            : [];
+            : fallback
+              ? [fallback]
+              : [];
         });
       }
     } catch (error) {
-      failed = true;
-      console.error('[home.games] request failed', {
+      console.error('[home.games] request failed; using curated fallback', {
         name: error instanceof Error ? error.name : 'UnknownError',
       });
     }
   }
 
-  const gamesWithArtwork = failed
-    ? []
-    : await attachGameArtwork(featuredGames);
+  const gamesWithArtwork = await attachGameArtwork(featuredGames);
 
   return (
     <section className="page-section border-t border-white/[0.06]">
@@ -68,17 +67,12 @@ export async function PopularGames() {
           </Link>
         </div>
 
-        {failed ? (
-          <div role="alert" className="vortex-card p-6 text-center text-sm leading-6 text-vortex-muted">
-            {t('loadError')}
-          </div>
-        ) : gamesWithArtwork.length === 0 ? (
+        {gamesWithArtwork.length === 0 ? (
           <div className="vortex-card p-8 text-center">
             <Gamepad2 className="mx-auto h-7 w-7 text-vortex-red" />
             <p className="mt-3 text-sm text-vortex-muted">{t('empty')}</p>
           </div>
         ) : (
-          /* No per-card Reveal — keep scrolling smooth on mobile. */
           <div className="grid grid-cols-2 gap-3.5 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
             {gamesWithArtwork.map((game) => (
               <GameCard key={game.id} game={game} label={t('exploreGame')} />
