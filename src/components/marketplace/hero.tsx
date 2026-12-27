@@ -11,13 +11,13 @@ export async function Hero() {
     <section className="relative isolate overflow-hidden border-b border-white/[0.07] bg-vortex-black">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-grid-dots opacity-70" />
       <div aria-hidden="true" className="pointer-events-none absolute -end-28 top-8 h-72 w-72 rounded-full border border-vortex-red/20" />
-      <div aria-hidden="true" className="pointer-events-none absolute -end-16 top-20 h-48 w-48 rounded-full border border-vortex-yellow/10" />
+      <div aria-hidden="true" className="pointer-events-none absolute -end-16 top-20 h-48 w-48 rounded-full border border-vortex-red/10" />
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 md:py-20 lg:grid-cols-12 lg:px-8 lg:py-24">
         <div className="lg:col-span-7">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-vortex-yellow/25 bg-vortex-yellow/[0.07] px-3 py-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-vortex-yellow" />
-            <span className="text-[10px] font-bold tracking-[0.2em] text-vortex-yellow">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-vortex-red/25 bg-vortex-red/[0.07] px-3 py-1.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-vortex-red" />
+            <span className="text-[10px] font-bold tracking-[0.2em] text-vortex-red">
               {t('heroBadge')}
             </span>
           </div>
@@ -37,10 +37,10 @@ export async function Hero() {
                 name="q"
                 placeholder={t('heroSearchPlaceholder')}
                 aria-label={t('heroSearchPlaceholder')}
-                className="h-12 w-full rounded-xl bg-transparent ps-11 pe-4 text-sm text-white outline-none placeholder:text-vortex-muted focus:ring-1 focus:ring-vortex-yellow/60"
+                className="h-12 w-full rounded-xl bg-transparent ps-11 pe-4 text-sm text-white outline-none placeholder:text-vortex-muted focus:ring-1 focus:ring-vortex-red/60"
               />
             </div>
-            <button type="submit" className="h-12 rounded-xl border border-vortex-yellow bg-vortex-yellow px-7 text-sm font-extrabold text-vortex-black transition-colors hover:bg-[#FFE04A]">
+            <button type="submit" className="h-12 rounded-xl border border-vortex-red bg-vortex-red px-7 text-sm font-extrabold text-vortex-black transition-colors hover:bg-[#FF4545]">
               {tc('search')}
             </button>
           </form>
@@ -60,10 +60,10 @@ export async function Hero() {
           <div className="vortex-card relative overflow-hidden p-5 sm:p-6">
             <div className="mb-8 flex items-center justify-between">
               <div>
-                <span className="tech-label text-vortex-yellow">{t("heroCardEyebrow")}</span>
+                <span className="tech-label text-vortex-red">{t("heroCardEyebrow")}</span>
                 <h2 className="mt-2 font-display text-xl font-bold text-white">{t("heroCardTitle")}</h2>
               </div>
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-vortex-yellow/25 bg-vortex-yellow/10 text-vortex-yellow">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-vortex-red/25 bg-vortex-red/10 text-vortex-red">
                 <Gamepad2 className="h-5 w-5" />
               </span>
             </div>
@@ -79,25 +79,25 @@ export async function Hero() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
               <div className="absolute inset-x-4 bottom-4">
-                <span className="text-[10px] font-bold tracking-[0.2em] text-vortex-yellow">{t("heroDiscoverGames")}</span>
+                <span className="text-[10px] font-bold tracking-[0.2em] text-vortex-red">{t("heroDiscoverGames")}</span>
                 <p className="mt-1 font-display text-lg font-black text-white">{t("heroCardTagline")}</p>
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div className="vortex-card rounded-xl p-3">
-                <ShieldCheck className="mb-2 h-5 w-5 text-vortex-yellow" />
+                <ShieldCheck className="mb-2 h-5 w-5 text-vortex-red" />
                 <p className="text-xs font-bold text-white">{t("heroTrustTitle")}</p>
                 <p className="mt-1 text-[11px] leading-5 text-vortex-muted">{t("heroTrustDescription")}</p>
               </div>
               <div className="rounded-xl border border-white/[0.08] bg-white/[0.025] p-3">
-                <Zap className="mb-2 h-5 w-5 text-vortex-yellow" />
+                <Zap className="mb-2 h-5 w-5 text-vortex-red" />
                 <p className="text-xs font-bold text-white">{t("heroBuiltTitle")}</p>
                 <p className="mt-1 text-[11px] leading-5 text-vortex-muted">{t("heroBuiltDescription")}</p>
               </div>
             </div>
 
-            <Link href="/games" className="mt-4 inline-flex w-full items-center justify-between rounded-xl border border-white/10 px-4 py-3 text-sm font-semibold text-white transition-colors hover:border-vortex-yellow/40 hover:text-vortex-yellow">
+            <Link href="/games" className="mt-4 inline-flex w-full items-center justify-between rounded-xl border border-white/10 px-4 py-3 text-sm font-semibold text-white transition-colors hover:border-vortex-red/40 hover:text-vortex-red">
               {t("heroExploreGames")}
               <ArrowRight className="h-4 w-4 rtl:rotate-180" />
             </Link>
