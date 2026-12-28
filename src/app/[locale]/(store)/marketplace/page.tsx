@@ -28,10 +28,10 @@ const categories = {
 } as const;
 
 const categoryAccent = {
-  cyan: 'border-vortex-border-strong bg-vortex-black-3 text-vortex-red',
-  lime: 'border-vortex-border-strong bg-vortex-black-3 text-vortex-yellow',
-  violet: 'border-vortex-border-strong bg-vortex-black-3 text-vortex-white',
-  coral: 'border-vortex-red/20 bg-vortex-black-2 text-vortex-red',
+  cyan: 'border-border bg-muted text-primary',
+  lime: 'border-border bg-muted text-primary',
+  violet: 'border-border bg-muted text-foreground',
+  coral: 'border-primary/20 bg-card text-primary',
 };
 
 function price(value: number, currency: string, ar: boolean) {
@@ -74,40 +74,40 @@ export default async function MarketplacePage({ params }: { params: Promise<{ lo
       : (ar ? 'خدمة ألعاب' : 'Gaming service');
 
   return (
-    <main className="min-h-[70vh] bg-vortex-black">
-      <section className="relative overflow-hidden border-b border-vortex-border bg-vortex-black-2">
-        <div aria-hidden="true" className="pointer-events-none absolute end-0 top-0 h-full w-[38%] border-s border-vortex-border bg-vortex-black-3" />
+    <main className="min-h-[70vh] bg-background">
+      <section className="relative overflow-hidden border-b border-border bg-card">
+        <div aria-hidden="true" className="pointer-events-none absolute end-0 top-0 h-full w-[38%] border-s border-border bg-muted" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[1.2fr_.8fr] lg:px-8">
           <div>
-            <p className="font-mono text-[10px] font-bold tracking-[0.22em] text-vortex-red">VORTEX / {ar ? 'السوق' : 'MARKETPLACE'}</p>
-            <h1 className="vortex-section-title mt-4 max-w-3xl text-4xl font-black text-white md:text-6xl">{ar ? 'سوق الألعاب' : 'The gaming marketplace'}</h1>
-            <p className="mt-5 max-w-2xl text-sm leading-7 text-vortex-muted md:text-base">{ar ? 'اكتشف الألعاب والتصنيفات والعروض المنشورة من البائعين في تجربة واحدة واضحة.' : 'Discover games, categories and seller-published offers in one focused experience.'}</p>
+            <p className="font-mono text-[10px] font-bold tracking-[0.22em] text-primary">VORTEX / {ar ? 'السوق' : 'MARKETPLACE'}</p>
+            <h1 className="vortex-section-title mt-4 max-w-3xl text-4xl font-black text-foreground md:text-6xl">{ar ? 'سوق الألعاب' : 'The gaming marketplace'}</h1>
+            <p className="mt-5 max-w-2xl text-sm leading-7 text-muted-foreground md:text-base">{ar ? 'اكتشف الألعاب والتصنيفات والعروض المنشورة من البائعين في تجربة واحدة واضحة.' : 'Discover games, categories and seller-published offers in one focused experience.'}</p>
             <form action={`/${locale}/search`} method="get" className="mt-7 flex max-w-xl gap-2">
               <label className="relative min-w-0 flex-1">
                 <span className="sr-only">{ar ? 'ابحث في السوق' : 'Search marketplace'}</span>
-                <Search className="absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-vortex-red/70" />
-                <input name="q" maxLength={80} placeholder={ar ? 'ابحث عن لعبة أو منتج...' : 'Search games or listings...'} className="h-12 w-full rounded-xl border border-vortex-border bg-vortex-black ps-10 pe-4 text-sm text-white outline-none placeholder:text-vortex-muted focus:border-vortex-red/50" />
+                <Search className="absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-primary/70" />
+                <input name="q" maxLength={80} placeholder={ar ? 'ابحث عن لعبة أو منتج...' : 'Search games or listings...'} className="h-12 w-full rounded-xl border border-border bg-background ps-10 pe-4 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-ring" />
               </label>
-              <button type="submit" className="h-12 shrink-0 rounded-xl border border-vortex-red/30 bg-vortex-red px-5 text-sm font-extrabold text-vortex-black transition-colors hover:bg-vortex-yellow">{ar ? 'بحث' : 'Search'}</button>
+              <button type="submit" className="h-12 shrink-0 rounded-xl border border-primary/30 bg-primary px-5 text-sm font-extrabold text-primary-foreground transition-colors hover:bg-primary/90">{ar ? 'بحث' : 'Search'}</button>
             </form>
             <div className="mt-5 flex flex-wrap gap-3">
-              <Link href="/games" className="inline-flex items-center gap-2 rounded-lg border border-vortex-border-strong bg-vortex-black-3 px-4 py-2.5 text-xs font-bold text-vortex-white">{ar ? 'دليل الألعاب' : 'Game directory'} <ArrowRight className="h-4 w-4 rtl:rotate-180" /></Link>
-              <Link href="/categories" className="inline-flex items-center gap-2 rounded-lg border border-vortex-border-strong bg-vortex-black px-4 py-2.5 text-xs font-bold text-white">{ar ? 'كل التصنيفات' : 'All categories'} <ArrowUpRight className="h-4 w-4" /></Link>
+              <Link href="/games" className="inline-flex items-center gap-2 rounded-lg border border-border bg-muted px-4 py-2.5 text-xs font-bold text-foreground">{ar ? 'دليل الألعاب' : 'Game directory'} <ArrowRight className="h-4 w-4 rtl:rotate-180" /></Link>
+              <Link href="/categories" className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-4 py-2.5 text-xs font-bold text-foreground">{ar ? 'كل التصنيفات' : 'All categories'} <ArrowUpRight className="h-4 w-4" /></Link>
             </div>
           </div>
-          <div className="relative rounded-3xl border border-vortex-border bg-vortex-black p-5 sm:p-7">
+          <div className="relative rounded-3xl border border-border bg-background p-5 sm:p-7">
             <div className="flex items-center justify-between">
               <div>
-                <p className="font-mono text-[10px] font-bold tracking-[0.2em] text-vortex-white">{ar ? 'اكتشف المزيد' : 'DISCOVER MORE'}</p>
-                <h2 className="mt-2 text-xl font-black text-white">{ar ? 'كل شيء يبدأ من لعبتك' : 'Start with your game'}</h2>
+                <p className="font-mono text-[10px] font-bold tracking-[0.2em] text-foreground">{ar ? 'اكتشف المزيد' : 'DISCOVER MORE'}</p>
+                <h2 className="mt-2 text-xl font-black text-foreground">{ar ? 'كل شيء يبدأ من لعبتك' : 'Start with your game'}</h2>
               </div>
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-vortex-border-strong bg-vortex-black-3 text-vortex-red"><Gamepad2 className="h-6 w-6" /></span>
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-border bg-muted text-primary"><Gamepad2 className="h-6 w-6" /></span>
             </div>
             <div className="mt-6 grid grid-cols-2 gap-3">
-              <div className="rounded-2xl border border-vortex-border bg-vortex-black-3 p-4"><Gamepad2 className="h-5 w-5 text-vortex-red" /><p className="mt-4 text-sm font-bold text-white">{ar ? 'الألعاب' : 'Games'}</p><p className="mt-1 text-[11px] text-vortex-muted">{ar ? 'اكتشف دليل الألعاب' : 'Explore the directory'}</p></div>
-              <div className="rounded-2xl border border-vortex-border bg-vortex-black-3 p-4"><Layers3 className="h-5 w-5 text-vortex-yellow" /><p className="mt-4 text-sm font-bold text-white">{ar ? 'التصنيفات' : 'Categories'}</p><p className="mt-1 text-[11px] text-vortex-muted">{ar ? 'حدد نوع العرض' : 'Narrow your search'}</p></div>
+              <div className="rounded-2xl border border-border bg-muted p-4"><Gamepad2 className="h-5 w-5 text-primary" /><p className="mt-4 text-sm font-bold text-foreground">{ar ? 'الألعاب' : 'Games'}</p><p className="mt-1 text-[11px] text-muted-foreground">{ar ? 'اكتشف دليل الألعاب' : 'Explore the directory'}</p></div>
+              <div className="rounded-2xl border border-border bg-muted p-4"><Layers3 className="h-5 w-5 text-primary" /><p className="mt-4 text-sm font-bold text-foreground">{ar ? 'التصنيفات' : 'Categories'}</p><p className="mt-1 text-[11px] text-muted-foreground">{ar ? 'حدد نوع العرض' : 'Narrow your search'}</p></div>
             </div>
-            <p className="mt-5 border-t border-vortex-border pt-4 text-xs leading-6 text-vortex-muted">{ar ? 'نعرض العروض المنشورة فقط. لن تظهر منتجات أو أسعار تجريبية.' : 'Only published listings are shown. No sample products or invented prices.'}</p>
+            <p className="mt-5 border-t border-border pt-4 text-xs leading-6 text-muted-foreground">{ar ? 'نعرض العروض المنشورة فقط. لن تظهر منتجات أو أسعار تجريبية.' : 'Only published listings are shown. No sample products or invented prices.'}</p>
           </div>
         </div>
       </section>
@@ -115,16 +115,16 @@ export default async function MarketplacePage({ params }: { params: Promise<{ lo
       <div className="mx-auto max-w-7xl space-y-14 px-4 py-12 sm:px-6 lg:px-8">
         <section>
           <div className="mb-6 flex items-end justify-between gap-4">
-            <div><p className="font-mono text-[10px] font-bold tracking-[0.2em] text-vortex-red">{ar ? 'تصفح حسب النوع' : 'BROWSE BY TYPE'}</p><h2 className="mt-2 text-2xl font-black text-white">{ar ? 'التصنيفات' : 'Explore categories'}</h2></div>
-            <Link href="/categories" className="text-xs font-bold text-vortex-red hover:text-vortex-yellow">{ar ? 'كل التصنيفات' : 'View all'}</Link>
+            <div><p className="font-mono text-[10px] font-bold tracking-[0.2em] text-primary">{ar ? 'تصفح حسب النوع' : 'BROWSE BY TYPE'}</p><h2 className="mt-2 text-2xl font-black text-foreground">{ar ? 'التصنيفات' : 'Explore categories'}</h2></div>
+            <Link href="/categories" className="text-xs font-bold text-primary hover:text-primary">{ar ? 'كل التصنيفات' : 'View all'}</Link>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {categories[ar ? 'ar' : 'en'].map(([name, description, slug, accent], index) => (
-              <Link key={slug} href={`/categories/${slug}`} className="group rounded-2xl border border-vortex-border bg-vortex-black-2 p-5 transition-colors hover:border-vortex-border-strong">
-                <div className="flex items-center justify-between"><span className={`rounded-lg border px-3 py-2 font-mono text-xs font-black ${categoryAccent[accent]}`}>0{index + 1}</span><ArrowUpRight className="h-4 w-4 text-vortex-muted transition-colors group-hover:text-vortex-red" /></div>
-                <h3 className="mt-5 text-sm font-extrabold text-white">{name}</h3>
-                <p className="mt-2 text-xs leading-6 text-vortex-muted">{description}</p>
-                <span className="mt-5 inline-flex items-center gap-2 text-xs font-bold text-vortex-red">{ar ? 'استكشف' : 'Explore'} <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" /></span>
+              <Link key={slug} href={`/categories/${slug}`} className="group rounded-2xl border border-border bg-card p-5 transition-colors hover:border-border">
+                <div className="flex items-center justify-between"><span className={`rounded-lg border px-3 py-2 font-mono text-xs font-black ${categoryAccent[accent]}`}>0{index + 1}</span><ArrowUpRight className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-primary" /></div>
+                <h3 className="mt-5 text-sm font-extrabold text-foreground">{name}</h3>
+                <p className="mt-2 text-xs leading-6 text-muted-foreground">{description}</p>
+                <span className="mt-5 inline-flex items-center gap-2 text-xs font-bold text-primary">{ar ? 'استكشف' : 'Explore'} <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" /></span>
               </Link>
             ))}
           </div>
@@ -132,33 +132,33 @@ export default async function MarketplacePage({ params }: { params: Promise<{ lo
 
         <section>
           <div className="mb-6 flex items-end justify-between gap-4">
-            <div><p className="font-mono text-[10px] font-bold tracking-[0.2em] text-vortex-white">{ar ? 'كتالوج البائعين' : 'SELLER CATALOGUE'}</p><h2 className="mt-2 text-2xl font-black text-white">{ar ? 'العروض المنشورة' : 'Published listings'}</h2></div>
-            <span className="rounded-lg border border-vortex-border bg-vortex-black-3 px-3 py-1.5 text-xs font-bold text-vortex-white">{listings.length}</span>
+            <div><p className="font-mono text-[10px] font-bold tracking-[0.2em] text-foreground">{ar ? 'كتالوج البائعين' : 'SELLER CATALOGUE'}</p><h2 className="mt-2 text-2xl font-black text-foreground">{ar ? 'العروض المنشورة' : 'Published listings'}</h2></div>
+            <span className="rounded-lg border border-border bg-muted px-3 py-1.5 text-xs font-bold text-foreground">{listings.length}</span>
           </div>
           {failed ? (
-            <div role="alert" className="rounded-2xl border border-vortex-red/20 bg-vortex-black-2 p-8 text-center text-sm text-vortex-red">{ar ? 'تعذر تحميل السوق حالياً.' : 'The marketplace could not be loaded right now.'}</div>
+            <div role="alert" className="rounded-2xl border border-primary/20 bg-card p-8 text-center text-sm text-primary">{ar ? 'تعذر تحميل السوق حالياً.' : 'The marketplace could not be loaded right now.'}</div>
           ) : listings.length === 0 ? (
-            <div className="rounded-3xl border border-vortex-border bg-vortex-black-2 px-6 py-12 text-center">
-              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-vortex-border-strong bg-vortex-black-3 text-vortex-white"><Store className="h-6 w-6" /></span>
-              <h3 className="mt-5 text-lg font-black text-white">{ar ? 'لا توجد عروض منشورة حالياً' : 'No published listings yet'}</h3>
-              <p className="mx-auto mt-2 max-w-lg text-sm leading-7 text-vortex-muted">{ar ? 'ستظهر العروض هنا بعد اعتماد البائعين ونشر منتجاتهم. لن نعرض منتجات أو أسعاراً تجريبية.' : 'Listings will appear after seller approval and publication. No sample products or prices are shown.'}</p>
+            <div className="rounded-3xl border border-border bg-card px-6 py-12 text-center">
+              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-border bg-muted text-foreground"><Store className="h-6 w-6" /></span>
+              <h3 className="mt-5 text-lg font-black text-foreground">{ar ? 'لا توجد عروض منشورة حالياً' : 'No published listings yet'}</h3>
+              <p className="mx-auto mt-2 max-w-lg text-sm leading-7 text-muted-foreground">{ar ? 'ستظهر العروض هنا بعد اعتماد البائعين ونشر منتجاتهم. لن نعرض منتجات أو أسعاراً تجريبية.' : 'Listings will appear after seller approval and publication. No sample products or prices are shown.'}</p>
             </div>
           ) : (
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {listings.map((item) => (
-                <Link key={item.id} href={`/products/${item.id}`} className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-vortex-border bg-vortex-black-2 transition-colors hover:border-vortex-red/55">
-                  <div className="relative aspect-[16/9] overflow-hidden bg-vortex-black-3">
+                <Link key={item.id} href={`/products/${item.id}`} className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-primary/55">
+                  <div className="relative aspect-[16/9] overflow-hidden bg-muted">
                     <GameCardImage src={gameArtworkBySlug.get(item.games?.slug ?? '') ?? ''} alt={item.games?.name ?? item.title} fit="cover" />
                     <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
-                    <span className="absolute start-3 top-3 rounded-md border border-white/15 bg-vortex-black/85 px-2.5 py-1 text-[10px] font-bold text-vortex-white">{type(item.listing_type)}</span>
-                    <span className="absolute bottom-3 start-3 text-xs font-bold text-white">{item.games?.name}</span>
+                    <span className="absolute start-3 top-3 rounded-md border border-white/15 bg-background/85 px-2.5 py-1 text-[10px] font-bold text-foreground">{type(item.listing_type)}</span>
+                    <span className="absolute bottom-3 start-3 text-xs font-bold text-foreground">{item.games?.name}</span>
                   </div>
                   <div className="flex flex-1 flex-col p-4 sm:p-5">
-                    <h3 className="line-clamp-2 min-h-10 text-sm font-extrabold text-white transition-colors group-hover:text-vortex-red">{item.title}</h3>
-                    <p className="mt-2 line-clamp-2 min-h-10 text-xs leading-6 text-vortex-muted">{item.description}</p>
-                    <div className="mt-5 flex items-center justify-between gap-3 border-t border-vortex-border pt-4">
-                      <span className="text-base font-black text-vortex-yellow">{price(item.price_minor, item.currency, ar)}</span>
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-vortex-red">{ar ? 'التفاصيل' : 'Details'} <ArrowUpRight className="h-3.5 w-3.5" /></span>
+                    <h3 className="line-clamp-2 min-h-10 text-sm font-extrabold text-foreground transition-colors group-hover:text-primary">{item.title}</h3>
+                    <p className="mt-2 line-clamp-2 min-h-10 text-xs leading-6 text-muted-foreground">{item.description}</p>
+                    <div className="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4">
+                      <span className="text-base font-black text-primary">{price(item.price_minor, item.currency, ar)}</span>
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-primary">{ar ? 'التفاصيل' : 'Details'} <ArrowUpRight className="h-3.5 w-3.5" /></span>
                     </div>
                   </div>
                 </Link>
@@ -167,7 +167,7 @@ export default async function MarketplacePage({ params }: { params: Promise<{ lo
           )}
         </section>
 
-        <div className="flex items-center gap-3 rounded-xl border border-vortex-border bg-vortex-black-3 px-4 py-4 text-xs leading-6 text-vortex-muted"><ShieldCheck className="h-5 w-5 shrink-0 text-vortex-red" />{ar ? 'العروض النشطة فقط تظهر للمشترين. الأسعار يحددها البائعون ولا يحددها الموقع.' : 'Only active listings are visible to buyers. Sellers set their prices; the platform does not.'}</div>
+        <div className="flex items-center gap-3 rounded-xl border border-border bg-muted px-4 py-4 text-xs leading-6 text-muted-foreground"><ShieldCheck className="h-5 w-5 shrink-0 text-primary" />{ar ? 'العروض النشطة فقط تظهر للمشترين. الأسعار يحددها البائعون ولا يحددها الموقع.' : 'Only active listings are visible to buyers. Sellers set their prices; the platform does not.'}</div>
       </div>
     </main>
   );
