@@ -285,7 +285,7 @@ export async function StoreSectionPage({locale,segments,searchQuery = ''}:Props)
     : detailCategory?.[1] ?? data[1];
   const tiles = buyerTiles[lang];
   const pageEyebrow = tr('VORTEX / MARKETPLACE','VORTEX / السوق');
-  const dedicatedPages = ['marketplace','categories','community','about','contact','help','terms','privacy'];
+  const dedicatedPages = ['community','about','contact','help','terms','privacy'];
   if (dedicatedPages.includes(key) || (key === 'games' && Boolean(sub))) {
     return <StorePageExperience locale={locale} segments={segments} />;
   }
