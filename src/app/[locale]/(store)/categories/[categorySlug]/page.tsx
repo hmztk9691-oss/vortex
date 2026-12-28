@@ -31,18 +31,10 @@ const labels = {
 } as const;
 
 function price(value: number, currency: string, ar: boolean) {
-  return new Intl.NumberFormat(ar ? 'ar-EG' : 'en-EG', {
-    style: 'currency',
-    currency,
-    maximumFractionDigits: 2,
-  }).format(value / 100);
+  return new Intl.NumberFormat(ar ? 'ar-EG' : 'en-EG', { style: 'currency', currency, maximumFractionDigits: 2 }).format(value / 100);
 }
 
-export default async function CategoryListingsPage({
-  params,
-}: {
-  params: Promise<{ locale: string; categorySlug: string }>;
-}) {
+export default async function CategoryListingsPage({ params }: { params: Promise<{ locale: string; categorySlug: string }> }) {
   const { locale, categorySlug } = await params;
   const ar = locale === 'ar';
   const category = labels[ar ? 'ar' : 'en'][categorySlug as keyof typeof labels.en];
@@ -74,77 +66,34 @@ export default async function CategoryListingsPage({
   }
 
   return (
-    <main className="min-h-[70vh]">
-      {/* Hero */}
-      <section className="relative isolate overflow-hidden border-b border-white/[0.06] bg-vortex-black">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-grid-dots opacity-60" />
-        <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 md:py-14 lg:px-8">
-          <Link
-            href="/categories"
-            className="mb-8 inline-flex items-center gap-2 text-xs font-semibold text-vortex-muted transition-colors hover:text-white"
-          >
-            <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
-            {ar ? 'كل التصنيفات' : 'All categories'}
-          </Link>
-
-          <div className="flex items-center gap-3">
-            <span className="h-px w-8 bg-vortex-red" aria-hidden="true" />
-            <p className="tech-label text-vortex-red">VORTEX / {ar ? 'نتائج التصنيف' : 'CATEGORY RESULTS'}</p>
-          </div>
+    <main className="min-h-[70vh] bg-[#080d16]">
+      <section className="border-b border-white/10 bg-[#0d1724]">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 md:py-14 lg:px-8">
+          <Link href="/categories" className="mb-8 inline-flex items-center gap-2 text-xs font-bold text-[#9aacc0] transition-colors hover:text-cyan-100"><ArrowLeft className="h-4 w-4 rtl:rotate-180" />{ar ? 'كل التصنيفات' : 'All categories'}</Link>
+          <p className="font-mono text-[10px] font-bold tracking-[0.2em] text-cyan-200">VORTEX / {ar ? 'نتائج التصنيف' : 'CATEGORY RESULTS'}</p>
           <h1 className="vortex-section-title mt-4 text-4xl font-black text-white md:text-6xl">{category[0]}</h1>
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-vortex-muted">{category[1]}</p>
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-[#a5b7ca]">{category[1]}</p>
         </div>
       </section>
 
-      {/* Results */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-14 lg:px-8">
         {failed ? (
-          <div role="alert" className="vortex-card p-8 text-center text-sm text-vortex-muted">
-            {ar ? 'تعذر تحميل العروض حالياً.' : 'Listings could not be loaded right now.'}
-          </div>
+          <div role="alert" className="rounded-2xl border border-rose-200/15 bg-[#241722] p-8 text-center text-sm text-rose-100">{ar ? 'تعذر تحميل العروض حالياً.' : 'Listings could not be loaded right now.'}</div>
         ) : listings.length === 0 ? (
-          <div className="vortex-card flex flex-col items-center px-6 py-14 text-center">
-            <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-vortex-red/25 bg-vortex-red/10">
-              <Layers3 className="h-5 w-5 text-vortex-red" aria-hidden="true" />
-            </span>
-            <h2 className="mt-5 text-base font-bold text-white">
-              {ar ? 'لا توجد عروض منشورة في هذا التصنيف' : 'No published listings in this category'}
-            </h2>
-            <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-vortex-muted">
-              {ar
-                ? 'ستظهر العروض هنا بعد اعتمادها ونشرها من البائعين.'
-                : 'Seller offers will appear here after review and publication.'}
-            </p>
-            <Link href="/games" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-vortex-red hover:text-white">
-              <Gamepad2 className="h-4 w-4" aria-hidden="true" />
-              {ar ? 'استكشف الألعاب' : 'Explore games'}
-              <ArrowUpRight className="h-4 w-4 rtl:rotate-180" />
-            </Link>
+          <div className="flex flex-col items-center rounded-3xl border border-white/10 bg-[#111a27] px-6 py-14 text-center">
+            <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-violet-200/20 bg-[#211f37] text-violet-100"><Layers3 className="h-6 w-6" /></span>
+            <h2 className="mt-5 text-lg font-black text-white">{ar ? 'لا توجد عروض منشورة في هذا التصنيف' : 'No published listings in this category'}</h2>
+            <p className="mx-auto mt-2 max-w-lg text-sm leading-7 text-[#9aacc0]">{ar ? 'ستظهر العروض هنا بعد اعتمادها ونشرها من البائعين.' : 'Seller offers will appear here after review and publication.'}</p>
+            <Link href="/games" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-cyan-100 hover:text-lime-100"><Gamepad2 className="h-4 w-4" />{ar ? 'استكشف الألعاب' : 'Explore games'}<ArrowUpRight className="h-4 w-4 rtl:rotate-180" /></Link>
           </div>
         ) : (
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {listings.map((item) => (
-              <Link
-                key={item.id}
-                href={`/products/${item.id}`}
-                className="vortex-card group flex flex-col p-5 transition-colors hover:border-vortex-red/40"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="truncate rounded-full border border-vortex-red/25 bg-vortex-red/[0.07] px-2.5 py-1 text-[10px] font-semibold text-vortex-red">
-                    {item.games?.name}
-                  </span>
-                  <span className="truncate text-[10px] text-vortex-muted">{item.categories?.name}</span>
-                </div>
-                <h3 className="mt-5 line-clamp-2 text-sm font-bold text-white transition-colors group-hover:text-vortex-red">
-                  {item.title}
-                </h3>
-                <p className="mt-2 line-clamp-2 min-h-10 text-xs leading-5 text-vortex-muted">{item.description}</p>
-                <div className="mt-5 flex items-center justify-between border-t border-white/[0.07] pt-4">
-                  <span className="text-sm font-black text-white">{price(item.price_minor, item.currency, ar)}</span>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-vortex-red">
-                    {ar ? 'التفاصيل' : 'Details'} <ArrowUpRight className="h-3.5 w-3.5 rtl:rotate-180" />
-                  </span>
-                </div>
+              <Link key={item.id} href={`/products/${item.id}`} className="group flex flex-col rounded-2xl border border-white/10 bg-[#111a27] p-5 transition-colors hover:border-cyan-200/35">
+                <div className="flex items-center justify-between gap-2"><span className="truncate rounded-md border border-cyan-200/20 bg-[#10232f] px-2.5 py-1 text-[10px] font-bold text-cyan-100">{item.games?.name}</span><span className="truncate text-[10px] text-[#91a4b8]">{item.categories?.name}</span></div>
+                <h3 className="mt-5 line-clamp-2 text-sm font-extrabold text-white group-hover:text-cyan-100">{item.title}</h3>
+                <p className="mt-2 line-clamp-2 min-h-10 text-xs leading-6 text-[#91a4b8]">{item.description}</p>
+                <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4"><span className="text-base font-black text-lime-100">{price(item.price_minor, item.currency, ar)}</span><span className="inline-flex items-center gap-1 text-[11px] font-bold text-cyan-100">{ar ? 'التفاصيل' : 'Details'} <ArrowUpRight className="h-3.5 w-3.5 rtl:rotate-180" /></span></div>
               </Link>
             ))}
           </div>
