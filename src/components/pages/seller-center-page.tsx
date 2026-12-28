@@ -44,7 +44,7 @@ export async function SellerCenterPage({ locale, section = 'dashboard' }: { loca
   if (!sections.includes(section as Section)) notFound();
   const current = section as Section;
   const auth = isSupabaseConfigured() ? await getAuthorizationContext() : null;
-  const allowed = Boolean(auth && (auth.role === 'seller' || auth.role === 'admin'));
+  const allowed = Boolean(auth && auth.role === 'seller');
 
   let games: { id: string; name: string }[] = [];
   let categories: { id: string; game_id: string; name: string }[] = [];
