@@ -23,7 +23,7 @@ export default function AdminMfaPage() {
 
   const copy = ar ? {
     title: 'تأمين حساب المدير',
-    intro: 'اربط تطبيق مصادقة بحسابك ثم أكّد الرمز. لن يتم فرض MFA على لوحة الإدارة قبل اكتمال الاختبار.',
+    intro: 'استخدم تطبيق المصادقة لتأكيد الجلسة. تتطلب لوحة الإدارة والعمليات الحساسة مستوى AAL2.',
     status: 'حالة الحماية',
     level: 'مستوى الجلسة',
     enrolled: 'تطبيق المصادقة مرتبط',
@@ -43,7 +43,7 @@ export default function AdminMfaPage() {
     pending: 'في انتظار التأكيد',
   } : {
     title: 'Administrator account security',
-    intro: 'Connect an authenticator app and verify a code. MFA will not be enforced across the admin area until the flow is fully tested.',
+    intro: 'Verify this session with your authenticator. The admin workspace and privileged actions require AAL2.',
     status: 'Protection status',
     level: 'Session assurance',
     enrolled: 'Authenticator factor connected',
