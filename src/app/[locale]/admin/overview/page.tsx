@@ -9,6 +9,7 @@ const destinations = [
   { href: '/admin/payouts', en: 'Seller payouts', ar: 'مستحقات البائعين', detailEn: 'Reconcile partial and batched payouts.', detailAr: 'تسوية المستحقات والدفعات الجزئية والمجمعة.', icon: Wallet },
   { href: '/admin/users', en: 'User accounts', ar: 'حسابات المستخدمين', detailEn: 'Account and role review workspace.', detailAr: 'مراجعة الحسابات والأدوار والصلاحيات.', icon: Users },
   { href: '/admin/reports', en: 'Reports & audit', ar: 'التقارير وسجل المراجعة', detailEn: 'Build reporting from verified records.', detailAr: 'التقارير المبنية على السجلات المعتمدة.', icon: Activity },
+  { href: '/admin/security/mfa', en: 'Account security', ar: 'أمان الحساب', detailEn: 'Set up and verify administrator multi-factor authentication.', detailAr: 'إعداد وتأكيد المصادقة متعددة العوامل لحساب المدير.', icon: ShieldCheck },
 ];
 
 export default async function AdminOverviewPage() {
