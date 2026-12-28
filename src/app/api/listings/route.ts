@@ -196,8 +196,6 @@ export async function POST(request: NextRequest) {
         description: parsed.data.description,
         price_minor: parsed.data.priceMinor,
         listing_type: parsed.data.listingType,
-        currency: 'EGP',
-        status: 'DRAFT',
       })
       .select('id, title, status, price_minor, currency, created_at')
       .single();
