@@ -2,6 +2,9 @@ import { Link } from '@/i18n/navigation';
 import { ArrowRight, ArrowUpRight, Search, ShieldCheck, Store, Gamepad2, Layers3 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/supabase/config';
+import { games } from '@/lib/mock-data';
+import { GameCardImage } from '@/components/marketplace/game-card-image';
+import { attachGameArtwork } from '@/lib/game-artwork';
 
 type Listing = {
   id: string; title: string; description: string; price_minor: number; currency: string; listing_type: string;
@@ -60,6 +63,9 @@ export default async function MarketplacePage({ params }: { params: Promise<{ lo
   } else {
     failed = true;
   }
+
+  const gamesWithArtwork = await attachGameArtwork(games);
+  const gameArtworkBySlug = new Map(gamesWithArtwork.map((game) => [game.slug, game.imageUrl]));
 
   const type = (value: string) => value === 'GAME_TOPUP'
     ? (ar ? 'شحن ألعاب' : 'Game top-up')
@@ -140,11 +146,21 @@ export default async function MarketplacePage({ params }: { params: Promise<{ lo
           ) : (
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {listings.map((item) => (
-                <Link key={item.id} href={`/products/${item.id}`} className="group flex flex-col rounded-2xl border border-vortex-border bg-vortex-black-2 p-5 transition-colors hover:border-vortex-red/35">
-                  <div className="flex items-center justify-between gap-2"><span className="rounded-md border border-vortex-border-strong bg-vortex-black-3 px-2.5 py-1 text-[10px] font-bold text-vortex-red">{type(item.listing_type)}</span><span className="truncate text-[11px] text-vortex-muted">{item.games?.name}</span></div>
-                  <h3 className="mt-5 line-clamp-2 text-sm font-extrabold text-white group-hover:text-vortex-red">{item.title}</h3>
-                  <p className="mt-2 line-clamp-2 min-h-10 text-xs leading-6 text-vortex-muted">{item.description}</p>
-                  <div className="mt-5 flex items-center justify-between border-t border-vortex-border pt-4"><span className="text-base font-black text-vortex-yellow">{price(item.price_minor, item.currency, ar)}</span><span className="inline-flex items-center gap-1 text-[11px] font-bold text-vortex-red">{ar ? 'التفاصيل' : 'Details'} <ArrowUpRight className="h-3.5 w-3.5" /></span></div>
+                <Link key={item.id} href={`/products/${item.id}`} className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-vortex-border bg-vortex-black-2 transition-colors hover:border-vortex-red/55">
+                  <div className="relative aspect-[16/9] overflow-hidden bg-vortex-black-3">
+                    <GameCardImage src={gameArtworkBySlug.get(item.games?.slug ?? '') ?? ''} alt={item.games?.name ?? item.title} fit="cover" />
+                    <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                    <span className="absolute start-3 top-3 rounded-md border border-white/15 bg-vortex-black/85 px-2.5 py-1 text-[10px] font-bold text-vortex-white">{type(item.listing_type)}</span>
+                    <span className="absolute bottom-3 start-3 text-xs font-bold text-white">{item.games?.name}</span>
+                  </div>
+                  <div className="flex flex-1 flex-col p-4 sm:p-5">
+                    <h3 className="line-clamp-2 min-h-10 text-sm font-extrabold text-white transition-colors group-hover:text-vortex-red">{item.title}</h3>
+                    <p className="mt-2 line-clamp-2 min-h-10 text-xs leading-6 text-vortex-muted">{item.description}</p>
+                    <div className="mt-5 flex items-center justify-between gap-3 border-t border-vortex-border pt-4">
+                      <span className="text-base font-black text-vortex-yellow">{price(item.price_minor, item.currency, ar)}</span>
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-vortex-red">{ar ? 'التفاصيل' : 'Details'} <ArrowUpRight className="h-3.5 w-3.5" /></span>
+                    </div>
+                  </div>
                 </Link>
               ))}
             </div>
