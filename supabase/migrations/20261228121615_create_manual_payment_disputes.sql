@@ -40,7 +40,7 @@ create table public.manual_payment_submissions (
 
 create unique index manual_payment_transfer_reference_unique
   on public.manual_payment_submissions (
-    lower(regexp_replace(btrim(transfer_reference), '\\s+', '', 'g'))
+    lower(regexp_replace(btrim(transfer_reference), '\s+', '', 'g'))
   );
 
 create unique index manual_payment_one_active_per_order
@@ -179,7 +179,7 @@ create table public.manual_refunds (
 
 create unique index manual_refunds_paid_reference_unique
   on public.manual_refunds (
-    lower(regexp_replace(btrim(external_transfer_reference), '\\s+', '', 'g'))
+    lower(regexp_replace(btrim(external_transfer_reference), '\s+', '', 'g'))
   )
   where status = 'PAID' and external_transfer_reference is not null;
 
