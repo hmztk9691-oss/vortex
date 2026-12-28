@@ -92,7 +92,7 @@ export default async function GameCategoryPage({
     return (
       <ErrorPanel
         ar={ar}
-        href={\`/games/\${game.slug}\`}
+        href={`/games/${game.slug}`}
         action={ar ? 'العودة إلى اللعبة' : 'Back to game'}
         title={ar ? 'تعذر تحميل التصنيف' : 'Unable to load this category'}
         description={ar ? 'تعذر تحميل بيانات التصنيف حالياً.' : 'The category data could not be loaded right now.'}
@@ -115,7 +115,7 @@ export default async function GameCategoryPage({
     return (
       <ErrorPanel
         ar={ar}
-        href={\`/games/\${game.slug}\`}
+        href={`/games/${game.slug}`}
         action={ar ? 'العودة إلى اللعبة' : 'Back to game'}
         title={ar ? 'تعذر تحميل العروض' : 'Unable to load listings'}
         description={ar ? 'لم نتمكن من تحميل العروض لهذا التصنيف. لم نعرضه كأنه فارغ.' : 'Listings could not be loaded for this category. The error is not being presented as an empty result.'}
@@ -138,11 +138,11 @@ export default async function GameCategoryPage({
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-grid-dots opacity-60" />
         <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 md:py-14 lg:px-8">
           <Link
-            href={\`/games/\${game.slug}\`}
+            href={`/games/${game.slug}`}
             className="mb-8 inline-flex items-center gap-2 text-xs font-semibold text-vortex-muted transition-colors hover:text-white"
           >
             <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
-            {ar ? 'العودة إلى اللعبة' : \`Back to \${game.name}\`}
+            {ar ? 'العودة إلى اللعبة' : `Back to ${game.name}`}
           </Link>
 
           <div className="flex items-center gap-3">
@@ -168,7 +168,7 @@ export default async function GameCategoryPage({
           <div>
             <h2 className="text-lg font-bold text-white">{ar ? 'العروض المتاحة' : 'Available listings'}</h2>
             <p className="mt-1 text-xs text-vortex-muted">
-              {ar ? \`\${listings.length} عرض منشور\` : \`\${listings.length} published listings\`}
+              {ar ? `${listings.length} عرض منشور` : `${listings.length} published listings`}
             </p>
           </div>
         </div>
@@ -178,7 +178,7 @@ export default async function GameCategoryPage({
             {listings.map((listing) => (
               <Link
                 key={listing.id}
-                href={\`/products/\${listing.id}\`}
+                href={`/products/${listing.id}`}
                 className="vortex-card group flex flex-col p-5 transition-colors hover:border-vortex-red/40"
               >
                 <span className="w-fit rounded-full border border-vortex-red/25 bg-vortex-red/[0.07] px-2.5 py-1 text-[10px] font-semibold text-vortex-red">
