@@ -19,7 +19,7 @@ export async function Hero() {
           <h1 className="font-display text-4xl font-black leading-tight sm:text-5xl lg:text-6xl">{t('heroTitle')}</h1>
           <p className="mt-4 max-w-xl text-base text-vortex-muted">{t('heroSubtitle')}</p>
 
-          <form action={\`/\${locale}/search\`} method="get" className="mt-6 flex max-w-xl items-center gap-2 rounded-2xl border border-vortex-border-strong bg-vortex-black-2 p-1.5 focus-within:border-vortex-yellow">
+          <form action={`/${locale}/search`} method="get" className="mt-6 flex max-w-xl items-center gap-2 rounded-2xl border border-vortex-border-strong bg-vortex-black-2 p-1.5 focus-within:border-vortex-yellow">
             <Search className="ms-2 h-5 w-5 shrink-0 text-vortex-muted" aria-hidden="true" />
             <input type="search" name="q" placeholder={t('heroSearchPlaceholder')} aria-label={t('heroSearchPlaceholder')} className="h-11 min-w-0 flex-1 bg-transparent text-base outline-none" />
             <button type="submit" className="vortex-button-primary h-11 px-5 text-sm">{tc('search')}</button>
@@ -34,7 +34,7 @@ export async function Hero() {
 
         <div className="grid min-w-0 grid-cols-2 gap-3">
           {art.map((game, index) => (
-            <Link key={game.slug} href={\`/games/\${game.slug}\`} className={\`relative block overflow-hidden rounded-2xl border border-vortex-border hover:border-vortex-red \${index === 0 ? 'col-span-2' : ''}\`}>
+            <Link key={game.slug} href={`/games/${game.slug}`} className={`relative block overflow-hidden rounded-2xl border border-vortex-border hover:border-vortex-red ${index === 0 ? 'col-span-2' : ''}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={game.imageUrl} alt={game.name} width={460} height={215} className="aspect-[460/215] w-full object-cover" />
               <span className="absolute bottom-2 start-2 rounded-lg bg-vortex-black/90 px-2.5 py-1 text-xs font-bold">{game.name}</span>
