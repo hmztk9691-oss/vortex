@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import type { GameSeed } from '@/lib/mock-data';
+import { GameCardImage } from './game-card-image';
 
 export function GameCard({ game }: { game: GameSeed }) {
   return (
@@ -16,18 +17,7 @@ export function GameCard({ game }: { game: GameSeed }) {
           </span>
         </div>
         {game.imageUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={game.imageUrl}
-            alt={game.name}
-            className={`absolute inset-0 h-full w-full transition-transform duration-200 group-hover:scale-[1.02] ${game.imageFit === 'contain' ? 'object-contain p-3' : 'object-cover'}`}
-            loading="lazy"
-            decoding="async"
-            referrerPolicy="no-referrer"
-            onError={(event) => {
-              event.currentTarget.style.display = 'none';
-            }}
-          />
+          <GameCardImage src={game.imageUrl} alt={game.name} fit={game.imageFit} />
         ) : null}
       </div>
       <div className="p-3.5">
