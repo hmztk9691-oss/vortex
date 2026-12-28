@@ -64,7 +64,7 @@ const copy = {
     metrics:['إجمالي السجلات','بانتظار المراجعة','آخر تحديث'],
     metricDetails:['تُحمّل من مصدر بيانات معتمد','تتطلب مراجعة المسؤول','نشاط موثق في سجل المراجعة'],
     titles:{
-      users:'المستخدمون',sellers:'البائعون','seller-applications':'طلبات البائعين',products:'المنتجات',
+      users:'المستخدمون',sellers:'البائعون','seller-applications':'طلبات البائعين',products:'المنتجات',reviews:'التقييمات',
       categories:'التصنيفات',games:'الألعاب',coupons:'قسائم الخصم',orders:'الطلبات',payments:'مراجعة المدفوعات',
       refunds:'المبالغ المستردة',disputes:'النزاعات',commissions:'قواعد العمولة',payouts:'مستحقات البائعين',
       kyc:'التحقق من البائعين',support:'الدعم','audit-logs':'سجل المراجعة',reports:'التقارير',settings:'الإعدادات'
