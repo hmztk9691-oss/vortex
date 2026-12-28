@@ -121,13 +121,13 @@ export default async function ProductDetailPage({
           <nav aria-label={ar ? 'مسار الصفحة' : 'Breadcrumb'} className="mb-6 flex flex-wrap items-center gap-2 text-xs text-vortex-muted">
             <Link href="/games" className="transition-colors hover:text-white">{ar ? 'الألعاب' : 'Games'}</Link>
             <span aria-hidden="true">/</span>
-            <Link href={\`/games/\${game.slug}\`} className="transition-colors hover:text-white">{game.name}</Link>
+            <Link href={`/games/${game.slug}`} className="transition-colors hover:text-white">{game.name}</Link>
             <span aria-hidden="true">/</span>
-            <Link href={\`/games/\${game.slug}/\${category.slug}\`} className="transition-colors hover:text-white">{category.name}</Link>
+            <Link href={`/games/${game.slug}/${category.slug}`} className="transition-colors hover:text-white">{category.name}</Link>
           </nav>
 
           <Link
-            href={\`/games/\${game.slug}/\${category.slug}\`}
+            href={`/games/${game.slug}/${category.slug}`}
             className="mb-8 inline-flex items-center gap-2 text-xs font-semibold text-vortex-muted transition-colors hover:text-white"
           >
             <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
