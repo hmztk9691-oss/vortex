@@ -1,9 +1,13 @@
+import { getLocale } from 'next-intl/server';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import type { GameSeed } from '@/lib/mock-data';
 import { GameCardImage } from './game-card-image';
 
-export function GameCard({ game }: { game: GameSeed }) {
+export async function GameCard({ game }: { game: GameSeed }) {
+  const locale = await getLocale();
+  const exploreLabel = locale === 'ar' ? 'استكشف اللعبة' : 'Explore game';
+
   return (
     <Link
       href={`/games/${game.slug}`}
@@ -25,7 +29,7 @@ export function GameCard({ game }: { game: GameSeed }) {
           {game.name}
         </h3>
         <div className="mt-3 flex items-center justify-between border-t border-white/[0.07] pt-3 text-[11px] font-semibold text-vortex-muted transition-colors group-hover:text-vortex-yellow">
-          <span>Explore game</span>
+          <span>{exploreLabel}</span>
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
         </div>
       </div>
