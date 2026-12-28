@@ -1,16 +1,27 @@
 import { Link } from '@/i18n/navigation';
-import { ArrowUpRight, BadgeCheck, Boxes, CircleHelp, ClipboardCheck, Store } from 'lucide-react';
+import {
+  ArrowUpRight,
+  BadgeCheck,
+  Boxes,
+  ClipboardCheck,
+  CircleHelp,
+  CreditCard,
+  Gem,
+  Headset,
+  KeyRound,
+  Store,
+} from 'lucide-react';
 
 const copy = {
   en: {
     eyebrow: 'MARKETPLACE / DISCOVERY',
-        categories: 'Explore by category',
+    categories: 'Explore by category',
     categoryDescription: 'Choose the kind of digital product or service you need.',
     items: [
-      ['Digital accounts', 'Accounts and digital access listings.', 'digital-accounts'],
-      ['Top-ups & gift cards', 'Game currency and digital balance.', 'top-ups'],
-      ['Gaming services', 'Player services with seller-defined terms.', 'gaming-services'],
-      ['Items & collectibles', 'In-game items and digital collectibles.', 'items'],
+      ['Digital accounts', 'Accounts and digital access listings.', 'digital-accounts', KeyRound],
+      ['Top-ups & gift cards', 'Game currency and digital balance.', 'top-ups', CreditCard],
+      ['Gaming services', 'Player services with seller-defined terms.', 'gaming-services', Headset],
+      ['Items & collectibles', 'In-game items and digital collectibles.', 'items', Gem],
     ],
     process: 'A clearer way to shop',
     processDescription: 'Know what you are looking at before placing an order.',
@@ -28,13 +39,13 @@ const copy = {
   },
   ar: {
     eyebrow: 'السوق / اكتشف',
-        categories: 'تصفح حسب التصنيف',
+    categories: 'تصفح حسب التصنيف',
     categoryDescription: 'اختر نوع المنتج الرقمي أو الخدمة التي تبحث عنها.',
     items: [
-      ['الحسابات الرقمية', 'حسابات ومنتجات الوصول الرقمي.', 'digital-accounts'],
-      ['الشحن وبطاقات الهدايا', 'عملات الألعاب والأرصدة الرقمية.', 'top-ups'],
-      ['خدمات الألعاب', 'خدمات اللاعبين بشروط يحددها البائع.', 'gaming-services'],
-      ['العناصر والمقتنيات', 'عناصر الألعاب والمقتنيات الرقمية.', 'items'],
+      ['الحسابات الرقمية', 'حسابات ومنتجات الوصول الرقمي.', 'digital-accounts', KeyRound],
+      ['الشحن وبطاقات الهدايا', 'عملات الألعاب والأرصدة الرقمية.', 'top-ups', CreditCard],
+      ['خدمات الألعاب', 'خدمات اللاعبين بشروط يحددها البائع.', 'gaming-services', Headset],
+      ['العناصر والمقتنيات', 'عناصر الألعاب والمقتنيات الرقمية.', 'items', Gem],
     ],
     process: 'تسوق بخطوات أوضح',
     processDescription: 'اعرف تفاصيل العرض قبل إنشاء أي طلب.',
@@ -52,71 +63,112 @@ const copy = {
   },
 } as const;
 
+function SectionHeader({ eyebrow, title, description }: { eyebrow: string; title: string; description: string }) {
+  return (
+    <div className="mb-10 max-w-2xl">
+      <div className="flex items-center gap-3">
+        <span className="h-px w-8 bg-vortex-red" aria-hidden="true" />
+        <p className="tech-label text-vortex-red">{eyebrow}</p>
+      </div>
+      <h2 className="vortex-section-title mt-4 text-2xl font-black text-white md:text-3xl">{title}</h2>
+      <p className="mt-3 text-sm leading-7 text-vortex-muted">{description}</p>
+    </div>
+  );
+}
+
 export function HomeSections({ locale }: { locale: string }) {
   const ar = locale === 'ar';
   const t = copy[ar ? 'ar' : 'en'];
 
   return (
     <>
-      <section className="border-t border-white/[0.06] py-16 md:py-20">
+      <section className="border-t border-white/[0.06] py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 max-w-2xl">
-            <p className="tech-label text-vortex-red">{t.eyebrow}</p>
-            <h2 className="vortex-section-title mt-3 text-2xl font-black text-white md:text-3xl">{t.categories}</h2>
-            <p className="mt-3 text-sm leading-7 text-vortex-muted">{t.categoryDescription}</p>
-          </div>
+          <SectionHeader eyebrow={t.eyebrow} title={t.categories} description={t.categoryDescription} />
+
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {t.items.map(([title, description, slug], index) => (
-              <Link key={slug} href={`/categories/${slug}`} className="vortex-card group p-5 transition-colors hover:border-vortex-red/40">
-                <span className="font-display text-xs font-bold text-vortex-red">{String(index + 1).padStart(2, '0')}</span>
-                <h3 className="mt-5 text-sm font-bold text-white transition-colors group-hover:text-vortex-red">{title}</h3>
+            {t.items.map(([title, description, slug, Icon], index) => (
+              <Link
+                key={slug}
+                href={\`/categories/\${slug}\`}
+                className="vortex-card group relative flex flex-col overflow-hidden p-5 transition-colors hover:border-vortex-red/40"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-vortex-red/25 bg-vortex-red/10 text-vortex-red">
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <span className="font-display text-xs font-bold text-white/25">{String(index + 1).padStart(2, '0')}</span>
+                </div>
+                <h3 className="mt-6 text-sm font-bold text-white transition-colors group-hover:text-vortex-red">{title}</h3>
                 <p className="mt-2 min-h-10 text-xs leading-6 text-vortex-muted">{description}</p>
-                <span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-vortex-red">{ar ? 'استكشف' : 'Explore'} <ArrowUpRight className="h-3.5 w-3.5" /></span>
+                <span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-vortex-red">
+                  {ar ? 'استكشف' : 'Explore'} <ArrowUpRight className="h-3.5 w-3.5 rtl:rotate-180" />
+                </span>
               </Link>
             ))}
           </div>
+
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/categories" className="inline-flex h-11 items-center justify-center rounded-xl border border-white/15 px-5 text-sm font-semibold text-white transition-colors hover:border-vortex-red/40">{ar ? 'كل التصنيفات' : 'All categories'}</Link>
-            <Link href="/marketplace" className="vortex-button-primary h-11 px-5">{ar ? 'فتح السوق' : 'Open marketplace'} <ArrowUpRight className="h-4 w-4" /></Link>
+            <Link
+              href="/categories"
+              className="inline-flex h-11 items-center justify-center rounded-xl border border-white/15 px-5 text-sm font-semibold text-white transition-colors hover:border-vortex-red/40"
+            >
+              {ar ? 'كل التصنيفات' : 'All categories'}
+            </Link>
+            <Link href="/marketplace" className="vortex-button-primary h-11 px-5">
+              {ar ? 'فتح السوق' : 'Open marketplace'} <ArrowUpRight className="h-4 w-4 rtl:rotate-180" />
+            </Link>
           </div>
         </div>
       </section>
 
-      <section className="border-t border-white/[0.06] bg-white/[0.015] py-16 md:py-20">
+      <section className="border-t border-white/[0.06] bg-white/[0.015] py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 max-w-2xl">
-            <p className="tech-label text-vortex-red">{ar ? 'كيف يعمل السوق' : 'HOW IT WORKS'}</p>
-            <h2 className="vortex-section-title mt-3 text-2xl font-black text-white md:text-3xl">{t.process}</h2>
-            <p className="mt-3 text-sm leading-7 text-vortex-muted">{t.processDescription}</p>
-          </div>
-          <div className="grid gap-3 md:grid-cols-3">
+          <SectionHeader
+            eyebrow={ar ? 'كيف يعمل السوق' : 'HOW IT WORKS'}
+            title={t.process}
+            description={t.processDescription}
+          />
+
+          <ol className="grid gap-3 md:grid-cols-3">
             {t.steps.map(([title, description, Icon], index) => (
-              <article key={String(title)} className="vortex-card p-5">
+              <li key={String(title)} className="vortex-card relative p-6">
                 <div className="flex items-center justify-between">
-                  <span className="font-display text-xs font-bold text-vortex-red">{String(index + 1).padStart(2, '0')}</span>
-                  <Icon className="h-5 w-5 text-vortex-red" />
+                  <span className="font-display text-3xl font-black text-white/[0.12]">{String(index + 1).padStart(2, '0')}</span>
+                  <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/[0.04] text-vortex-red">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
                 </div>
-                <h3 className="mt-6 text-sm font-bold text-white">{title}</h3>
+                <h3 className="mt-8 text-sm font-bold text-white">{title}</h3>
                 <p className="mt-2 text-xs leading-6 text-vortex-muted">{description}</p>
-              </article>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      <section className="border-t border-white/[0.06] py-14">
+      <section className="border-t border-white/[0.06] py-16 md:py-20">
         <div className="mx-auto grid max-w-7xl gap-3 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
-          <div className="vortex-card flex flex-col items-start p-6 sm:p-7">
-            <Store className="h-6 w-6 text-vortex-red" />
-            <h2 className="mt-4 text-lg font-bold text-white">{t.sellers}</h2>
+          <div className="vortex-card relative flex flex-col items-start overflow-hidden p-6 sm:p-8">
+            <span aria-hidden="true" className="absolute inset-y-0 start-0 w-1 bg-vortex-red" />
+            <Store className="h-6 w-6 text-vortex-red" aria-hidden="true" />
+            <h2 className="mt-5 text-lg font-bold text-white">{t.sellers}</h2>
             <p className="mt-2 max-w-xl text-sm leading-7 text-vortex-muted">{t.sellerDescription}</p>
-            <Link href="/become-seller" className="vortex-button-primary mt-5 h-11 px-5">{t.sellerAction} <ArrowUpRight className="h-4 w-4" /></Link>
+            <Link href="/become-seller" className="vortex-button-primary mt-6 h-11 px-5">
+              {t.sellerAction} <ArrowUpRight className="h-4 w-4 rtl:rotate-180" />
+            </Link>
           </div>
-          <div className="vortex-card flex flex-col items-start p-6 sm:p-7">
-            <CircleHelp className="h-6 w-6 text-vortex-red" />
-            <h2 className="mt-4 text-lg font-bold text-white">{t.help}</h2>
+
+          <div className="vortex-card flex flex-col items-start p-6 sm:p-8">
+            <CircleHelp className="h-6 w-6 text-vortex-muted" aria-hidden="true" />
+            <h2 className="mt-5 text-lg font-bold text-white">{t.help}</h2>
             <p className="mt-2 max-w-xl text-sm leading-7 text-vortex-muted">{t.helpDescription}</p>
-            <Link href="/help" className="mt-5 inline-flex h-11 items-center gap-2 rounded-xl border border-white/15 px-5 text-sm font-semibold text-white transition-colors hover:border-vortex-red/40">{t.helpAction} <ArrowUpRight className="h-4 w-4" /></Link>
+            <Link
+              href="/help"
+              className="mt-6 inline-flex h-11 items-center gap-2 rounded-xl border border-white/15 px-5 text-sm font-semibold text-white transition-colors hover:border-vortex-red/40"
+            >
+              {t.helpAction} <ArrowUpRight className="h-4 w-4 rtl:rotate-180" />
+            </Link>
           </div>
         </div>
       </section>
