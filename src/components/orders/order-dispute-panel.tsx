@@ -40,7 +40,6 @@ export function OrderDisputePanel({ orderId, userId, locale }: Props) {
   const [error, setError] = useState('');
 
   const load = useCallback(async () => {
-    setError('');
     try {
       const response = await fetch('/api/orders/' + orderId + '/disputes', {
         method: 'GET',
@@ -50,6 +49,7 @@ export function OrderDisputePanel({ orderId, userId, locale }: Props) {
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || (ar ? 'تعذر تحميل النزاع.' : 'Unable to load dispute.'));
+      setError('');
       setDispute(result.data?.dispute ?? null);
       setEvents(Array.isArray(result.data?.events) ? result.data.events : []);
     } catch (reason) {
