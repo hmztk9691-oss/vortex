@@ -9,9 +9,9 @@ type Application = {
   submitted_at: string;
 };
 
-type Props = { locale: 'ar' | 'en' };
+type Props = { locale: 'ar' | 'en'; enabled: boolean };
 
-export function SellerApplicationForm({ locale }: Props) {
+export function SellerApplicationForm({ locale, enabled }: Props) {
   const ar = locale === 'ar';
   const [businessName, setBusinessName] = useState('');
   const [about, setAbout] = useState('');
@@ -73,6 +73,16 @@ export function SellerApplicationForm({ locale }: Props) {
 
   if (loading) {
     return <div className="rounded-xl border border-white/10 p-5 text-sm text-vortex-muted">{ar ? 'جارٍ تحميل حالة الطلب...' : 'Loading application status...'}</div>;
+  }
+
+  if (!enabled) {
+    return (
+      <div className="rounded-xl border border-white/10 bg-white/[0.025] p-5">
+        <p className="text-xs font-bold tracking-wider text-vortex-red">{ar ? 'التقديم غير متاح حالياً' : 'APPLICATIONS CURRENTLY CLOSED'}</p>
+        <h3 className="mt-3 text-base font-bold text-white">{ar ? 'سيتم فتح استقبال طلبات البائعين لاحقاً' : 'Seller applications are not open yet'}</h3>
+        <p className="mt-2 text-sm leading-6 text-vortex-muted">{ar ? 'نراجع جاهزية السوق قبل استقبال طلبات جديدة. لن يتم إرسال بيانات أو إنشاء طلب أثناء إغلاق التقديم.' : 'We are completing marketplace readiness checks before accepting new applications. No application is submitted while this gate is closed.'}</p>
+      </div>
+    );
   }
 
   if (application) {
