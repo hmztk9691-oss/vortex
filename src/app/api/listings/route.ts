@@ -166,7 +166,7 @@ export async function POST(request: NextRequest) {
 
     const { data: category, error: categoryError } = await supabase
       .from('categories')
-      .select('id')
+      .select('id, slug')
       .eq('id', parsed.data.categoryId)
       .eq('game_id', parsed.data.gameId)
       .eq('is_active', true)
@@ -182,6 +182,20 @@ export async function POST(request: NextRequest) {
     if (!category) {
       return NextResponse.json(
         { error: 'Select an active category belonging to the chosen game.' },
+        { status: 400, headers: NO_STORE },
+      );
+    }
+
+    const categoryListingTypes: Record<string, 'GAME_TOPUP' | 'DIGITAL_ITEM' | 'SERVICE'> = {
+      'digital-accounts': 'DIGITAL_ITEM',
+      'top-ups': 'GAME_TOPUP',
+      'gaming-services': 'SERVICE',
+      items: 'DIGITAL_ITEM',
+    };
+    const expectedListingType = categoryListingTypes[category.slug];
+    if (!expectedListingType || parsed.data.listingType !== expectedListingType) {
+      return NextResponse.json(
+        { error: 'Listing type must match the selected category.' },
         { status: 400, headers: NO_STORE },
       );
     }
