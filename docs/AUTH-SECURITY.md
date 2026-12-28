@@ -33,8 +33,7 @@ Migration `20261228113200_auth_profile_backfill_and_sync.sql` is applied to the 
 - Enable email confirmation and configure the exact redirect URLs before opening public signup.
 - Configure a trusted custom SMTP provider and verify confirmation/recovery email delivery.
 - Enable leaked-password protection.
-- TOTP enrollment is enabled for the administrator account. Admin pages, admin read/review APIs, and privileged admin order transitions require AAL2.
-
+- TOTP enrollment is enabled for the administrator account. Admin pages, admin read/review APIs, privileged admin order transitions, and direct Data API admin RLS paths require AAL2.
 
 ## MFA and AAL2 enforcement
 
@@ -42,9 +41,10 @@ Migration `20261228113200_auth_profile_backfill_and_sync.sql` is applied to the 
 - `getAuthorizationContext()` reads the signed `aal` claim from verified Supabase JWT claims and fails closed to `aal1` when the claim is missing or unexpected.
 - The admin layout checks the trusted admin role only so the MFA challenge page remains reachable. The admin overview and catch-all admin workspaces call `requireAdmin()`, which redirects AAL1 sessions to the MFA page.
 - Admin listing and seller-application read/review APIs require AAL2. Admin order transitions are rejected at the API boundary for AAL1 sessions.
-- Database migration `enforce_aal2_for_admin_operations` adds a private, non-exposed `private.assert_admin_aal2()` guard to `review_listing`, `review_seller_application`, and the admin branch of `transition_order`. The order guard runs before order lookup to avoid disclosing record existence to an AAL1 admin.
-- The helper is not executable by `anon` or `authenticated` directly. Existing RPCs retain `SECURITY DEFINER` and an empty `search_path`.
-- Verification passed: TypeScript, lint, localization contract, Cloudflare production build, dependency security audit, and isolated SQL tests proving AAL1 rejection and AAL2 passage for both review RPCs. The order guard's source position was verified to precede order lookup.
+- Database migration `enforce_aal2_for_admin_operations` adds a private `private.assert_admin_aal2()` guard to `review_listing`, `review_seller_application`, and the admin branch of `transition_order`. The order guard runs before order lookup to avoid disclosing record existence to an AAL1 admin.
+- Migrations `20261228110655_enforce_aal2_in_admin_rls_policies.sql` and `20261228110700_allow_public_policy_checks_for_admin_aal2_helper.sql` add `private.is_admin_aal2()` and apply it to all admin-specific RLS policy paths, including privileged catalog reads/writes, audit logs, listings, orders, messages, payments, reviews, and seller applications.
+- The RLS helper is `SECURITY DEFINER`, has an empty `search_path`, and returns only a boolean based on the signed JWT role and AAL claims. Its execute permission is limited to `anon` and `authenticated` because policies on public-read tables must evaluate it; `PUBLIC` cannot execute it. The separate `private.assert_admin_aal2()` guard remains non-executable directly by `anon` or `authenticated`.
+- Isolated SQL checks passed: anonymous users retain active catalog visibility; buyer and seller contexts cannot see protected admin/order/payment/application data; an AAL1 admin does not satisfy the helper; an AAL2 admin does. Tests used mocked claims and rolled-back transactions; no business records were changed.
 
 ## Role model
 
