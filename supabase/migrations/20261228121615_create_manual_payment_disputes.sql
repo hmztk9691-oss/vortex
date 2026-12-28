@@ -67,7 +67,7 @@ create table public.payment_verification_events (
   foreign key (submission_id, order_id)
     references public.manual_payment_submissions(id, order_id) on delete restrict,
   check (
-    (decision = 'CONFIRMED' and received_amount_minor > 0)
+    (decision = 'CONFIRMED' and received_amount_minor is not null and received_amount_minor > 0)
     or
     (decision <> 'CONFIRMED' and received_amount_minor is null)
   ),
@@ -168,6 +168,7 @@ create table public.manual_refunds (
   check (
     (status = 'PAID'
       and external_transfer_reference is not null
+      and btrim(external_transfer_reference) <> ''
       and char_length(btrim(external_transfer_reference)) between 5 and 128
       and processed_by is not null
       and processed_at is not null)
