@@ -79,10 +79,13 @@ export async function GET(request: NextRequest) {
         bySubmission.set(event.submission_id, current);
       }
       return NextResponse.json({
-        data: records.map((item) => ({
-          ...item,
-          verification_events: bySubmission.get((item as { id: string }).id) ?? [],
-        })),
+        data: records.map((item) => {
+          const record = item as Record<string, unknown>;
+          return {
+            ...record,
+            verification_events: bySubmission.get(String(record.id)) ?? [],
+          };
+        }),
       }, { headers: NO_STORE });
     }
 
@@ -105,10 +108,13 @@ export async function GET(request: NextRequest) {
         byDispute.set(event.dispute_id, current);
       }
       return NextResponse.json({
-        data: records.map((item) => ({
-          ...item,
-          events: byDispute.get((item as { id: string }).id) ?? [],
-        })),
+        data: records.map((item) => {
+          const record = item as Record<string, unknown>;
+          return {
+            ...record,
+            events: byDispute.get(String(record.id)) ?? [],
+          };
+        }),
       }, { headers: NO_STORE });
     }
 
