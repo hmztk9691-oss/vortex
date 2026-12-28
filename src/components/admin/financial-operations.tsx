@@ -8,10 +8,18 @@ type Payment = {
   id: string; order_id: string; buyer_id: string; transfer_reference: string;
   claimed_amount_minor: number; currency: string; status: string; buyer_message: string | null;
   submitted_at: string; reviewed_at: string | null;
+  verification_events?: Array<{
+    id: string; reviewer_id: string; decision: string; received_amount_minor: number | null;
+    currency: string; internal_note: string | null; created_at: string;
+  }>;
 };
 type Dispute = {
   id: string; order_id: string; opened_by: string; reason: string; status: string;
   resolution: string | null; resolution_note: string | null; created_at: string; resolved_at: string | null;
+  events?: Array<{
+    id: string; event_type: string; visibility: string; actor_id: string | null;
+    body: string | null; metadata: Record<string, unknown>; created_at: string;
+  }>;
 };
 type Refund = {
   id: string; order_id: string; dispute_id: string; requested_by: string; amount_minor: number;
@@ -47,6 +55,8 @@ const labels = {
     disputeCaution: 'A buyer-favour resolution keeps the order in DISPUTED until the full refund is paid.',
     aal: 'Admin MFA (AAL2) is required for every review action.',
     piastres: 'Amounts are stored in integer piastres; display values are EGP.',
+    history: 'Audit history', noHistory: 'No review events have been recorded yet.',
+    reviewer: 'Reviewer', internal: 'Staff-only note', actor: 'Actor',
   },
   ar: {
     eyebrow: 'VORTEX / العمليات المالية',
@@ -74,6 +84,8 @@ const labels = {
     disputeCaution: 'القرار لصالح المشتري يبقي الطلب في حالة DISPUTED حتى دفع الاسترداد بالكامل.',
     aal: 'يتطلب كل إجراء مراجعة إدارية مع التحقق الثنائي AAL2.',
     piastres: 'تُخزن المبالغ بالقروش كأعداد صحيحة، وتُعرض بالجنيه المصري.',
+    history: 'سجل المراجعة', noHistory: 'لم يتم تسجيل أحداث مراجعة حتى الآن.',
+    reviewer: 'المراجع', internal: 'ملاحظة داخلية للفريق', actor: 'المنفذ',
   },
 };
 
@@ -186,6 +198,46 @@ export function FinancialOperations({ type, locale }: { type: OperationType; loc
             {type === 'disputes' && <div className="sm:col-span-2 lg:col-span-3">{meta(t.reason, (item as Dispute).reason)}</div>}
             {type === 'refunds' && <div className="sm:col-span-2 lg:col-span-3">{meta(t.reason, (item as Refund).reason)}</div>}
           </div>
+          {type === 'payments' && (
+            <section className="space-y-3 rounded-lg border border-white/10 bg-black/20 p-3">
+              <h4 className="text-xs font-bold text-white">{t.history}</h4>
+              {(item as Payment).verification_events?.length ? (
+                <ol className="space-y-3">
+                  {(item as Payment).verification_events?.map(event => (
+                    <li key={event.id} className="border-s-2 border-vortex-red/40 ps-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="text-xs font-semibold text-white">{event.decision.replaceAll('_', ' ')}</span>
+                        <time className="text-[10px] text-vortex-muted">{date(event.created_at)}</time>
+                      </div>
+                      <p className="mt-1 text-[10px] text-vortex-muted">{t.reviewer}: {event.reviewer_id}</p>
+                      {event.received_amount_minor !== null && <p className="mt-1 text-xs text-white">{t.received}: {formatMoney(event.received_amount_minor, locale)}</p>}
+                      {event.internal_note && <p className="mt-2 whitespace-pre-wrap text-xs leading-5 text-vortex-muted">{t.internal}: {event.internal_note}</p>}
+                    </li>
+                  ))}
+                </ol>
+              ) : <p className="text-xs text-vortex-muted">{t.noHistory}</p>}
+            </section>
+          )}
+          {type === 'disputes' && (
+            <section className="space-y-3 rounded-lg border border-white/10 bg-black/20 p-3">
+              <h4 className="text-xs font-bold text-white">{t.history}</h4>
+              {(item as Dispute).events?.length ? (
+                <ol className="space-y-3">
+                  {(item as Dispute).events?.map(event => (
+                    <li key={event.id} className="border-s-2 border-vortex-red/40 ps-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="text-xs font-semibold text-white">{event.event_type.replaceAll('_', ' ')}</span>
+                        <time className="text-[10px] text-vortex-muted">{date(event.created_at)}</time>
+                      </div>
+                      <p className="mt-1 text-[10px] text-vortex-muted">{t.actor}: {event.actor_id || '—'} · {event.visibility}</p>
+                      {event.body && <p className="mt-2 whitespace-pre-wrap text-xs leading-5 text-vortex-muted">{event.body}</p>}
+                      {event.metadata?.resolution && <p className="mt-1 text-xs text-white">{t.resolution}: {String(event.metadata.resolution).replaceAll('_', ' ')}</p>}
+                    </li>
+                  ))}
+                </ol>
+              ) : <p className="text-xs text-vortex-muted">{t.noHistory}</p>}
+            </section>
+          )}
           {type === 'payments' && ['SUBMITTED', 'UNDER_REVIEW'].includes(item.status) && (
             <div className="space-y-3">
               <div className="grid gap-3 sm:grid-cols-2">
