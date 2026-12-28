@@ -59,7 +59,7 @@ export async function POST(request: NextRequest) {
   if (!auth) {
     return NextResponse.json({ error: 'Authentication required.' }, { status: 401, headers: NO_STORE });
   }
-  if (auth.role !== 'seller' && auth.role !== 'admin') {
+  if (auth.role !== 'seller') {
     return NextResponse.json({ error: 'Seller access is required.' }, { status: 403, headers: NO_STORE });
   }
 
