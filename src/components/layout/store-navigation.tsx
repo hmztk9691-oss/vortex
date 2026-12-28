@@ -1,36 +1,41 @@
 'use client';
 
+import type { CSSProperties } from 'react';
 import { useLocale } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
 import {
-  Home, Store, Gamepad2, ShoppingBag, Heart, LayoutDashboard, Headset, UserRound
+  Home, Store, Gamepad2, ShoppingBag, Heart, LayoutDashboard,
+  Headset, UserRound, Package, Tags, ChevronRight,
 } from 'lucide-react';
+import {
+  Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent,
+  SidebarGroupLabel, SidebarHeader, SidebarMenu, SidebarMenuButton,
+  SidebarMenuItem, SidebarProvider,
+} from '@/components/ui/sidebar';
 
-const groups = [
-  {
-    en: 'DISCOVER', ar: 'اكتشف',
-    items: [
-      { href: '/', en: 'Home', ar: 'الرئيسية', icon: Home },
-      { href: '/marketplace', en: 'Marketplace', ar: 'السوق', icon: Store },
-      { href: '/games', en: 'Games', ar: 'الألعاب', icon: Gamepad2 },
-    ],
-  },
-  {
-    en: 'YOUR ACCOUNT', ar: 'حسابك',
-    items: [
-      { href: '/dashboard', en: 'Overview', ar: 'نظرة عامة', icon: LayoutDashboard },
-      { href: '/orders', en: 'My orders', ar: 'طلباتي', icon: ShoppingBag },
-      { href: '/wishlist', en: 'Saved items', ar: 'المحفوظات', icon: Heart },
-      { href: '/profile', en: 'Profile', ar: 'الملف الشخصي', icon: UserRound },
-      { href: '/help', en: 'Help center', ar: 'مركز المساعدة', icon: Headset },
-    ],
-  },
-  {
-    en: 'SELLER CENTER', ar: 'مركز البائع',
-    items: [
-      { href: '/seller/dashboard', en: 'Open seller center', ar: 'فتح مركز البائع', icon: Store },
-    ],
-  },
+type StoreNavItem = { href: string; en: string; ar: string; icon: typeof Home };
+type StoreNavGroup = { en: string; ar: string; items: StoreNavItem[] };
+
+const groups: StoreNavGroup[] = [
+  { en: 'DISCOVER', ar: 'اكتشف', items: [
+    { href: '/', en: 'Home', ar: 'الرئيسية', icon: Home },
+    { href: '/marketplace', en: 'Marketplace', ar: 'السوق', icon: Store },
+    { href: '/games', en: 'Games', ar: 'الألعاب', icon: Gamepad2 },
+    { href: '/categories', en: 'Categories', ar: 'التصنيفات', icon: Tags },
+  ]},
+  { en: 'YOUR ACCOUNT', ar: 'حسابك', items: [
+    { href: '/dashboard', en: 'Overview', ar: 'نظرة عامة', icon: LayoutDashboard },
+    { href: '/orders', en: 'My orders', ar: 'طلباتي', icon: ShoppingBag },
+    { href: '/wishlist', en: 'Saved items', ar: 'المحفوظات', icon: Heart },
+    { href: '/profile', en: 'Profile', ar: 'الملف الشخصي', icon: UserRound },
+  ]},
+  { en: 'SELLER CENTER', ar: 'مركز البائع', items: [
+    { href: '/seller', en: 'Seller dashboard', ar: 'لوحة البائع', icon: Package },
+    { href: '/become-seller', en: 'Become a seller', ar: 'ابدأ البيع', icon: Store },
+  ]},
+  { en: 'SUPPORT', ar: 'الدعم', items: [
+    { href: '/help', en: 'Help center', ar: 'مركز المساعدة', icon: Headset },
+  ]},
 ];
 
 const mobileItems = [
@@ -45,43 +50,75 @@ function isActive(pathname: string, href: string) {
   return href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(href + '/');
 }
 
+export function StoreSidebarProvider({ children }: { children: React.ReactNode }) {
+  return (
+    <SidebarProvider style={{ '--sidebar-width': '17rem', '--sidebar-width-icon': '3.25rem' } as CSSProperties}>
+      {children}
+    </SidebarProvider>
+  );
+}
+
 export function StoreNavigation() {
   const locale = useLocale();
   const pathname = usePathname();
   const isArabic = locale === 'ar';
+  const rtl = isArabic;
 
   return (
     <>
-      <aside className="vortex-desktop-nav fixed inset-y-16 start-0 z-40 hidden w-60 border-e lg:block">
-        <nav aria-label={isArabic ? 'التنقل الرئيسي' : 'Main navigation'} className="h-full overflow-y-auto px-3 py-6">
+      <Sidebar side={rtl ? 'right' : 'left'} variant="inset" collapsible="icon">
+        <SidebarHeader className="px-4 py-4">
+          <Link href="/" className="flex items-center gap-3 rounded-lg px-2 py-2">
+            <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+              <Gamepad2 className="size-5" />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-sm font-black tracking-[0.18em]">VORTEX</span>
+              <span className="block text-[10px] font-medium tracking-[0.16em] text-muted-foreground">
+                {isArabic ? 'سوق الألعاب' : 'GAMING MARKETPLACE'}
+              </span>
+            </span>
+          </Link>
+        </SidebarHeader>
+        <SidebarContent className="px-2">
           {groups.map((group) => (
-            <section key={group.en} className="mb-7">
-              <h2 className="mb-3 px-3 text-[10px] font-semibold tracking-[0.18em] text-vortex-muted">
+            <SidebarGroup key={group.en} className="py-1">
+              <SidebarGroupLabel className="px-3 text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">
                 {isArabic ? group.ar : group.en}
-              </h2>
-              <ul className="space-y-1">
-                {group.items.map((item) => {
-                  const active = isActive(pathname, item.href);
-                  const Icon = item.icon;
-                  return (
-                    <li key={item.href}>
-                      <Link
-                        href={item.href}
-                        aria-current={active ? 'page' : undefined}
-                        className={`flex min-h-11 items-center gap-3 rounded-lg border px-3 text-sm transition-colors ${active ? 'border-vortex-red/30 bg-vortex-red/15 text-white' : 'border-transparent text-vortex-muted hover:bg-white/[0.04] hover:text-white'}`}
-                      >
-                        <Icon className="h-[18px] w-[18px] shrink-0" />
-                        <span>{isArabic ? item.ar : item.en}</span>
-                        {active && <span className="ms-auto h-1.5 w-1.5 rounded-full bg-vortex-red" />}
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
+              </SidebarGroupLabel>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  {group.items.map((item) => {
+                    const Icon = item.icon;
+                    const active = isActive(pathname, item.href);
+                    return (
+                      <SidebarMenuItem key={item.href}>
+                        <SidebarMenuButton
+                          render={<Link href={item.href} aria-current={active ? 'page' : undefined} />}
+                          isActive={active}
+                          tooltip={isArabic ? item.ar : item.en}
+                          className="h-10 rounded-lg px-3 data-[active]:bg-primary/12 data-[active]:text-primary"
+                        >
+                          <Icon className="size-4" />
+                          <span>{isArabic ? item.ar : item.en}</span>
+                        </SidebarMenuButton>
+                      </SidebarMenuItem>
+                    );
+                  })}
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </SidebarGroup>
           ))}
-        </nav>
-      </aside>
+        </SidebarContent>
+        <SidebarFooter className="border-t border-sidebar-border p-3">
+          <div className="rounded-xl border border-sidebar-border bg-sidebar-accent/50 p-3">
+            <p className="text-xs font-semibold">VORTEX</p>
+            <p className="mt-1 text-[11px] leading-5 text-muted-foreground">
+              {isArabic ? 'اكتشف الألعاب والعروض والخدمات من البائعين.' : 'Discover games, offers, and services from sellers.'}
+            </p>
+          </div>
+        </SidebarFooter>
+      </Sidebar>
 
       <nav
         aria-label={isArabic ? 'التنقل الرئيسي' : 'Main navigation'}
