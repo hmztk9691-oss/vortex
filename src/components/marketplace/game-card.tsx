@@ -3,44 +3,39 @@ import { Link } from '@/i18n/navigation';
 import type { GameSeed } from '@/lib/mock-data';
 
 export function GameCard({ game }: { game: GameSeed }) {
-  const initials = game.name
-    .split(/\\s+/)
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join('')
-    .toUpperCase();
-  const contained = game.imageFit === 'contain';
-
   return (
     <Link
       href={`/games/${game.slug}`}
-      className="group vortex-card game-card block"
+      className="group vortex-card overflow-hidden block card-hover"
       aria-label={game.name}
     >
-      <div className={`game-card-art relative aspect-[16/10] overflow-hidden ${contained ? 'game-card-art-contained' : ''}`}>
+      <div className="relative aspect-[16/9] overflow-hidden bg-vortex-black-3">
         {game.imageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={game.imageUrl}
             alt={game.name}
-            className={`h-full w-full transition-transform duration-300 group-hover:scale-[1.045] ${contained ? 'game-card-image-contain' : 'game-card-image-cover'}`}
+            className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
             loading="lazy"
             decoding="async"
             referrerPolicy="no-referrer"
           />
         ) : (
-          <div className="flex h-full items-center justify-center">
-            <div className="game-card-initials">{initials}</div>
+          <div className="flex h-full items-center justify-center bg-vortex-black-3">
+            <span className="font-display text-3xl font-bold tracking-wide text-white/25">
+              {game.name}
+            </span>
           </div>
         )}
-        <div className="game-card-art-shade" />
-        <span className="game-card-kicker">VORTEX / GAME</span>
       </div>
-      <div className="game-card-footer">
-        <h3 className="min-w-0 truncate text-[13px] font-bold text-white sm:text-sm">{game.name}</h3>
-        <span className="game-card-arrow" aria-hidden="true">
-          <ArrowUpRight className="h-4 w-4" />
-        </span>
+      <div className="p-3.5">
+        <h3 className="truncate font-display text-sm font-bold text-white">
+          {game.name}
+        </h3>
+        <div className="mt-3 flex items-center justify-between border-t border-white/[0.07] pt-3 text-[11px] font-semibold text-vortex-muted transition-colors group-hover:text-vortex-yellow">
+          <span>Explore game</span>
+          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+        </div>
       </div>
     </Link>
   );
