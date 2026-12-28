@@ -8,7 +8,7 @@ import { createClient } from '@/lib/supabase/server';
 
 const paramsSchema = z.object({ orderId: z.string().uuid() }).strict();
 const bodySchema = z.object({
-  action: z.enum(['CANCEL', 'START_WORK', 'CONFIRM_COMPLETION', 'OPEN_DISPUTE']),
+  action: z.enum(['CANCEL', 'START_WORK', 'CONFIRM_COMPLETION']),
 }).strict();
 const NO_STORE = { 'Cache-Control': 'no-store, max-age=0' };
 
