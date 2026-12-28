@@ -2,12 +2,14 @@ import { notFound } from 'next/navigation';
 import { Link } from '@/i18n/navigation';
 import { ArrowLeft, ClipboardList, ShieldCheck } from 'lucide-react';
 import { OrderConversation } from '@/components/orders/order-conversation';
+import { OrderReviewForm } from '@/components/orders/order-review-form';
 import { getAuthorizationContext } from '@/lib/auth/authorization';
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/supabase/config';
 
 type OrderRow = {
   id: string;
+  buyer_id: string;
   listing_id: string;
   quantity: number;
   unit_price_minor: number;
@@ -62,7 +64,7 @@ export default async function OrderDetailPage({
   const supabase = await createClient();
   const { data, error } = await supabase
     .from('orders')
-    .select('id, listing_id, quantity, unit_price_minor, total_price_minor, currency, status, created_at, updated_at')
+    .select('id, buyer_id, listing_id, quantity, unit_price_minor, total_price_minor, currency, status, created_at, updated_at')
     .eq('id', orderId)
     .maybeSingle();
 
@@ -84,6 +86,24 @@ export default async function OrderDetailPage({
     .limit(50);
   if (messagesError) console.error('[order.detail.messages] query failed', { code: messagesError.code });
   const initialMessages = messagesError ? [] : (initialMessageRows ?? []).reverse();
+
+  const isBuyer = order.buyer_id === auth.userId;
+  let existingReview: { id: string; rating: number; body: string; created_at: string; is_published: boolean } | null = null;
+  let reviewLookupFailed = false;
+  if (order.status === 'COMPLETED' && isBuyer) {
+    const { data: reviewData, error: reviewError } = await supabase
+      .from('reviews')
+      .select('id, rating, body, created_at, is_published')
+      .eq('order_id', order.id)
+      .eq('buyer_id', auth.userId)
+      .maybeSingle();
+    if (reviewError) {
+      reviewLookupFailed = true;
+      console.error('[order.detail.review] lookup failed', { code: reviewError.code });
+    } else {
+      existingReview = reviewData;
+    }
+  }
 
   return (
     <main className="min-h-[70vh]">
@@ -108,6 +128,15 @@ export default async function OrderDetailPage({
               <div><p className="text-[10px] text-vortex-muted">{ar ? 'آخر تحديث' : 'Last updated'}</p><p className="mt-1 text-xs text-white">{new Date(order.updated_at).toLocaleString(ar ? 'ar-EG' : 'en-EG')}</p></div>
             </div>
           </article>
+          {order.status === 'COMPLETED' && isBuyer && (
+            reviewLookupFailed ? (
+              <div role="alert" className="vortex-card p-5 text-xs leading-6 text-vortex-muted">
+                {ar ? 'تعذر التحقق من حالة تقييم هذا الطلب. لن نعرض نموذجاً قد يؤدي إلى إرسال تقييم مكرر.' : 'Review status could not be checked. The form is hidden to avoid submitting a duplicate review.'}
+              </div>
+            ) : (
+              <OrderReviewForm orderId={order.id} locale={ar ? 'ar' : 'en'} initialReview={existingReview} />
+            )
+          )}
           <div className="rounded-xl border border-white/10 p-4 text-xs leading-6 text-vortex-muted"><ShieldCheck className="mb-2 h-4 w-4 text-vortex-red" />{ar ? 'لا يتم تغيير حالة الدفع تلقائياً من المحادثة أو من إرسال إيصال. تتم المراجعة عبر مسؤول مخوّل.' : 'Payment status is never changed by chat messages or receipt uploads. An authorized operator must review it.'}</div>
         </div>
         <OrderConversation orderId={order.id} userId={auth.userId} locale={locale} initialMessages={initialMessages} />
