@@ -1,4 +1,5 @@
 import { Link } from '@/i18n/navigation';
+import { requireAdmin } from '@/lib/auth/authorization';
 import { ShieldCheck, ClipboardList } from 'lucide-react';
 import { SellerApplicationReview } from '@/components/admin/seller-application-review';
 import { ListingModeration } from '@/components/admin/listing-moderation';
@@ -96,6 +97,7 @@ const copy = {
 
 export default async function AdminSectionPage({params}:{params:Promise<{locale:string;section?:string[]}>}) {
   const {locale,section=[]}=await params;
+  await requireAdmin(locale);
   const lang=locale==='ar'?'ar':'en';
   const c=copy[lang];
   const key=section[0] ?? '';
