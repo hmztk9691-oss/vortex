@@ -78,6 +78,13 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  if (process.env.SELLER_APPLICATIONS_ENABLED !== 'true') {
+    return NextResponse.json(
+      { error: 'Seller applications are not open yet.' },
+      { status: 503, headers: NO_STORE },
+    );
+  }
+
   const context = await getAuthorizationContext();
   if (!context) {
     return NextResponse.json(
