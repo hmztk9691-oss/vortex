@@ -231,7 +231,7 @@ export function FinancialOperations({ type, locale }: { type: OperationType; loc
                       </div>
                       <p className="mt-1 text-[10px] text-vortex-muted">{t.actor}: {event.actor_id || '—'} · {event.visibility}</p>
                       {event.body && <p className="mt-2 whitespace-pre-wrap text-xs leading-5 text-vortex-muted">{event.body}</p>}
-                      {event.metadata?.resolution && <p className="mt-1 text-xs text-white">{t.resolution}: {String(event.metadata.resolution).replaceAll('_', ' ')}</p>}
+                      {typeof event.metadata?.resolution === 'string' && <p className="mt-1 text-xs text-white">{t.resolution}: {event.metadata.resolution.replaceAll('_', ' ')}</p>}
                     </li>
                   ))}
                 </ol>
