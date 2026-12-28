@@ -3,8 +3,9 @@ import { requireAdmin } from '@/lib/auth/authorization';
 import { ShieldCheck, ClipboardList } from 'lucide-react';
 import { SellerApplicationReview } from '@/components/admin/seller-application-review';
 import { ListingModeration } from '@/components/admin/listing-moderation';
+import { ReviewModeration } from '@/components/admin/review-moderation';
 
-const sections = ['users','sellers','seller-applications','products','categories','games','coupons','orders','payments','refunds','disputes','commissions','payouts','kyc','support','audit-logs','reports','settings'];
+const sections = ['users','sellers','seller-applications','products','categories','games','coupons','orders','reviews','payments','refunds','disputes','commissions','payouts','kyc','support','audit-logs','reports','settings'];
 
 const copy = {
   en: {
@@ -19,7 +20,7 @@ const copy = {
     metrics:['Total records','Pending review','Recently updated'],
     metricDetails:['Loaded from an authorized data source','Requires staff attention','Audit-backed activity'],
     titles:{
-      users:'Users',sellers:'Sellers','seller-applications':'Seller applications',products:'Products',
+      users:'Users',sellers:'Sellers','seller-applications':'Seller applications',products:'Products',reviews:'Reviews',
       categories:'Categories',games:'Games',coupons:'Coupons',orders:'Orders',payments:'Payment review',
       refunds:'Refunds',disputes:'Disputes',commissions:'Commission rules',payouts:'Seller payouts',
       kyc:'Seller verification',support:'Support','audit-logs':'Audit log',reports:'Reports',settings:'Settings'
@@ -29,6 +30,7 @@ const copy = {
       sellers:'Review seller accounts, store status and marketplace eligibility.',
       'seller-applications':'Process seller applications with documented review decisions.',
       products:'Moderate submitted listings and publication status.',
+      reviews:'Review buyer feedback and control public publication after moderation.',
       categories:'Organize marketplace categories and visibility.',
       games:'Manage the game catalogue and its marketplace relationships.',
       coupons:'Configure promotional rules with explicit validity and usage limits.',
@@ -72,6 +74,7 @@ const copy = {
       sellers:'مراجعة حسابات البائعين وحالة المتاجر وأهلية البيع في السوق.',
       'seller-applications':'مراجعة طلبات الانضمام واتخاذ قرارات موثقة.',
       products:'مراجعة المنتجات المقدمة وحالة نشرها.',
+      reviews:'مراجعة تقييمات المشترين والتحكم في نشرها للعامة بعد المراجعة.',
       categories:'تنظيم تصنيفات السوق والتحكم في ظهورها.',
       games:'إدارة قائمة الألعاب وارتباطها بعروض السوق.',
       coupons:'إعداد قواعد الخصم مع تحديد الصلاحية وحدود الاستخدام.',
@@ -112,6 +115,14 @@ export default async function AdminSectionPage({params}:{params:Promise<{locale:
       <p className="max-w-2xl text-sm leading-6 text-vortex-muted">{description}</p>
     </header>
     <SellerApplicationReview locale={lang} />
+  </div>;
+  if (key === 'reviews') return <div className="space-y-6">
+    <header className="space-y-2">
+      <p className="tech-label text-vortex-red">{c.eyebrow}</p>
+      <h2 className="vortex-section-title text-2xl font-black text-white">{title}</h2>
+      <p className="max-w-2xl text-sm leading-6 text-vortex-muted">{description}</p>
+    </header>
+    <ReviewModeration locale={lang} />
   </div>;
   if (key === 'products') return <div className="space-y-6">
     <header className="space-y-2">
