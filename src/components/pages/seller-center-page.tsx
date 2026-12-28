@@ -171,7 +171,7 @@ export async function SellerCenterPage({ locale, section = 'dashboard' }: { loca
                   <article key={order.id} className="vortex-card flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
                     <div className="min-w-0">
                       <p className="text-[10px] text-vortex-muted">{tr('Order reference', 'رقم الطلب')}</p>
-                      <p className="mt-1 break-all font-mono text-xs text-white">{order.id}</p>
+                      <Link href={`/orders/${order.id}`} className="mt-1 inline-flex break-all font-mono text-xs text-white underline decoration-vortex-red/50 underline-offset-4 hover:text-vortex-red">{order.id} · {tr("Details & chat", "التفاصيل والمحادثة")}</Link>
                       <p className="mt-2 text-xs text-vortex-muted">{tr('Quantity', 'الكمية')}: {order.quantity} · {new Date(order.created_at).toLocaleDateString(ar ? 'ar-EG' : 'en-EG')}</p>
                     </div>
                     <div className="flex items-center justify-between gap-4 sm:flex-col sm:items-end">
