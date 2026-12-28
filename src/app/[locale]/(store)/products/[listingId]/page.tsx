@@ -150,7 +150,7 @@ export default async function ProductDetailPage({
   return (
     <main className="min-h-[70vh]">
       {/* Header */}
-      <section className="relative isolate overflow-hidden border-b border-white/[0.06] bg-vortex-black">
+      <section className="relative isolate border-b border-white/[0.06] bg-vortex-black">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-grid-dots opacity-60" />
         <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 md:py-12 lg:px-8">
           <nav aria-label={ar ? 'مسار الصفحة' : 'Breadcrumb'} className="mb-6 flex flex-wrap items-center gap-2 text-xs text-vortex-muted">
@@ -169,7 +169,7 @@ export default async function ProductDetailPage({
             {ar ? 'العودة للعروض' : 'Back to listings'}
           </Link>
 
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">
+          <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-full border border-vortex-red/30 bg-vortex-red/10 px-3 py-1.5 text-[11px] font-semibold text-vortex-red">
@@ -178,14 +178,17 @@ export default async function ProductDetailPage({
                 <span className="rounded-full border border-white/10 px-3 py-1.5 text-[11px] text-vortex-muted">{game.name}</span>
                 <span className="rounded-full border border-white/10 px-3 py-1.5 text-[11px] text-vortex-muted">{category.name}</span>
               </div>
-              <h1 className="vortex-section-title mt-6 max-w-3xl text-4xl font-black leading-tight text-white md:text-6xl">
+              <h1 className="vortex-section-title mt-5 max-w-3xl break-words text-3xl text-white md:text-5xl">
                 {row.title}
               </h1>
-              <p className="mt-6 max-w-3xl whitespace-pre-line text-sm leading-8 text-vortex-muted">{row.description}</p>
+              <a href="#buy" className="mt-4 flex items-center justify-between rounded-xl border border-vortex-border-strong px-4 py-3 lg:hidden">
+                <span className="text-xl font-black text-vortex-yellow">{formatPrice(row.price_minor, row.currency, ar ? 'ar' : 'en')}</span>
+                <span className="text-sm font-bold text-vortex-red">{ar ? 'تفاصيل الشراء' : 'Purchase details'}</span>
+              </a>
+              <p className="vortex-card mt-6 max-w-3xl whitespace-pre-line break-words p-5 text-sm leading-8 text-vortex-muted">{row.description}</p>
             </div>
 
-            <aside className="vortex-card relative h-fit overflow-hidden p-6">
-              <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-vortex-red" />
+            <aside id="buy" className="vortex-card scroll-mt-24 border-t-4 border-t-vortex-red p-6 lg:sticky lg:top-24">
               <div className="mb-5 flex items-center gap-3 border-b border-white/10 pb-5">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-vortex-red/25 bg-vortex-red/10 text-vortex-red">
                   <UserRound className="h-5 w-5" aria-hidden="true" />
@@ -196,12 +199,12 @@ export default async function ProductDetailPage({
                     {sellerProfile?.display_name ?? (ar ? 'بائع معتمد' : 'Verified seller')}
                   </p>
                 </div>
-                <span className="ml-auto rounded-full border border-vortex-red/25 px-2 py-1 text-[10px] font-semibold text-vortex-red">
+                <span className="ms-auto rounded-full border border-vortex-red/25 px-2 py-1 text-[10px] font-semibold text-vortex-red">
                   {ar ? 'معتمد' : 'Verified'}
                 </span>
               </div>
               <p className="tech-label text-vortex-red">{ar ? 'سعر البائع' : 'SELLER PRICE'}</p>
-              <p className="mt-3 text-4xl font-black text-white">{formatPrice(row.price_minor, row.currency, ar ? 'ar' : 'en')}</p>
+              <p className="mt-3 text-4xl font-black text-vortex-yellow">{formatPrice(row.price_minor, row.currency, ar ? 'ar' : 'en')}</p>
               <p className="mt-3 text-xs leading-6 text-vortex-muted">
                 {ar
                   ? 'السعر يحدده البائع ويُحفظ مع الطلب عند إنشائه.'
