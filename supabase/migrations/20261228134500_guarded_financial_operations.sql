@@ -621,6 +621,7 @@ as $function$
 declare
   v_actor uuid := auth.uid();
   v_refund public.manual_refunds%rowtype;
+  v_order public.orders%rowtype;
   v_next_status text;
 begin
   perform private.assert_admin_aal2();
@@ -664,6 +665,16 @@ begin
       raise exception 'an approved refund and valid outgoing transfer reference are required' using errcode = '22023';
     end if;
     v_next_status := 'PAID';
+  end if;
+
+  if v_next_status = 'PAID' then
+    select * into v_order
+    from public.orders o
+    where o.id = v_refund.order_id
+    for update;
+    if not found or v_order.status <> 'DISPUTED' or v_refund.amount_minor <> v_order.total_price_minor then
+      raise exception 'refund must match a disputed order total' using errcode = '22023';
+    end if;
   end if;
 
   update public.manual_refunds
