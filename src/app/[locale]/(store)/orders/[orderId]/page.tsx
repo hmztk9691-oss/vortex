@@ -76,6 +76,14 @@ export default async function OrderDetailPage({
   }
   if (!data) notFound();
   const order = data as OrderRow;
+  const { data: initialMessageRows, error: messagesError } = await supabase
+    .from('order_messages')
+    .select('id, order_id, sender_id, body, created_at')
+    .eq('order_id', order.id)
+    .order('created_at', { ascending: false })
+    .limit(50);
+  if (messagesError) console.error('[order.detail.messages] query failed', { code: messagesError.code });
+  const initialMessages = messagesError ? [] : (initialMessageRows ?? []).reverse();
 
   return (
     <main className="min-h-[70vh]">
@@ -102,7 +110,7 @@ export default async function OrderDetailPage({
           </article>
           <div className="rounded-xl border border-white/10 p-4 text-xs leading-6 text-vortex-muted"><ShieldCheck className="mb-2 h-4 w-4 text-vortex-red" />{ar ? 'لا يتم تغيير حالة الدفع تلقائياً من المحادثة أو من إرسال إيصال. تتم المراجعة عبر مسؤول مخوّل.' : 'Payment status is never changed by chat messages or receipt uploads. An authorized operator must review it.'}</div>
         </div>
-        <OrderConversation orderId={order.id} userId={auth.userId} locale={locale} />
+        <OrderConversation orderId={order.id} userId={auth.userId} locale={locale} initialMessages={initialMessages} />
       </section>
     </main>
   );
