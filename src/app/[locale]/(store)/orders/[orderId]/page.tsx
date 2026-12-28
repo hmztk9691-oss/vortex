@@ -5,6 +5,7 @@ import { OrderConversation } from '@/components/orders/order-conversation';
 import { OrderReviewForm } from '@/components/orders/order-review-form';
 import { OrderActions } from '@/components/orders/order-actions';
 import { ManualPaymentForm } from '@/components/orders/manual-payment-form';
+import { OrderDisputePanel } from '@/components/orders/order-dispute-panel';
 import { getAuthorizationContext } from '@/lib/auth/authorization';
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/supabase/config';
@@ -140,6 +141,7 @@ export default async function OrderDetailPage({
             enabled={process.env.ORDER_CREATION_ENABLED === 'true'}
             locale={ar ? 'ar' : 'en'}
           />
+          {(isBuyer || isSeller) && <OrderDisputePanel orderId={order.id} userId={auth.userId} locale={ar ? 'ar' : 'en'} />}
           {order.status === 'PENDING_PAYMENT' && isBuyer && (
             <ManualPaymentForm orderId={order.id} totalMinor={order.total_price_minor} locale={ar ? 'ar' : 'en'} />
           )}
