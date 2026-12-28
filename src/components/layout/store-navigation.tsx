@@ -4,8 +4,8 @@ import type { CSSProperties } from 'react';
 import { useLocale } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
 import {
-  Home, Store, Gamepad2, Heart, LayoutDashboard,
-  Headset, Package, Tags,
+  Home, Store, Gamepad2, ShoppingBag, Heart, LayoutDashboard,
+  Headset, UserRound, Package, Tags,
 } from 'lucide-react';
 import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent,
