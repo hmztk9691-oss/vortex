@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { LocaleSwitcher } from './locale-switcher';
 import { Search, ShoppingCart, UserRound, Store } from 'lucide-react';
+import { SidebarTrigger } from '@/components/ui/sidebar';
 export async function Header() {
   const locale = await getLocale();
   const t = await getTranslations('nav');
@@ -10,10 +11,13 @@ export async function Header() {
     <header className="vortex-topbar sticky top-0 z-50 border-b">
       <div className="mx-auto max-w-[1440px] px-3 sm:px-5 lg:px-8">
         <div className="flex h-[60px] items-center justify-between gap-2 sm:h-16 sm:gap-4">
-          <Link href="/" className="flex min-w-0 shrink-0 items-center gap-2.5">
+          <div className="flex min-w-0 shrink-0 items-center gap-2.5">
+            <SidebarTrigger className="lg:hidden" />
+            <Link href="/" className="flex min-w-0 shrink-0 items-center gap-2.5">
             <span className="h-6 w-1 rounded-full bg-vortex-red sm:h-7 sm:w-1.5" />
             <span className="brand-wordmark text-lg text-white sm:text-xl">VORTEX</span>
-          </Link>
+            </Link>
+          </div>
           <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <Link href="/search" aria-label={tc('search')} className="vortex-topbar-action"><Search className="h-[18px] w-[18px]" /></Link>
             <Link href="/cart" aria-label={tc('cart')} className="vortex-topbar-action"><ShoppingCart className="h-[18px] w-[18px]" /></Link>
