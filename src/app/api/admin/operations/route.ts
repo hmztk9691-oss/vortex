@@ -6,11 +6,6 @@ import { isSupabaseConfigured } from '@/lib/supabase/config';
 import { createClient } from '@/lib/supabase/server';
 
 const NO_STORE = { 'Cache-Control': 'no-store, max-age=0' };
-const SELECTS = {
-  payments: 'id, order_id, buyer_id, transfer_reference, claimed_amount_minor, currency, status, buyer_message, submitted_at, reviewed_by, reviewed_at, updated_at',
-  disputes: 'id, order_id, opened_by, reason, order_status_before_dispute, status, resolution, resolution_note, resolved_by, resolved_at, created_at, updated_at',
-  refunds: 'id, order_id, dispute_id, requested_by, amount_minor, currency, reason, status, external_transfer_reference, processed_by, processed_at, created_at, updated_at',
-} as const;
 
 export async function GET(request: NextRequest) {
   const rate = await checkRateLimit(request, 'api');
@@ -26,19 +21,41 @@ export async function GET(request: NextRequest) {
   if (values.length !== 1 || !['payments', 'disputes', 'refunds'].includes(values[0])) {
     return NextResponse.json({ error: 'Choose payments, disputes or refunds.' }, { status: 400, headers: NO_STORE });
   }
-  const type = values[0] as keyof typeof SELECTS;
 
+  const type = values[0];
   try {
     const supabase = await createClient();
-    const table = type === 'payments' ? 'manual_payment_submissions' : type === 'disputes' ? 'order_disputes' : 'manual_refunds';
-    const dateColumn = type === 'payments' ? 'submitted_at' : 'created_at';
-    const { data, error } = await supabase
-      .from(table)
-      .select(SELECTS[type])
-      .order(dateColumn, { ascending: false })
-      .limit(100);
-    if (error) {
-      console.error('[admin.operations.read] query failed', { type, code: error.code });
+    let data: unknown[] | null = null;
+    let errorCode: string | undefined;
+
+    if (type === 'payments') {
+      const result = await supabase
+        .from('manual_payment_submissions')
+        .select('id, order_id, buyer_id, transfer_reference, claimed_amount_minor, currency, status, buyer_message, submitted_at, reviewed_by, reviewed_at, updated_at')
+        .order('submitted_at', { ascending: false })
+        .limit(100);
+      data = result.data;
+      errorCode = result.error?.code;
+    } else if (type === 'disputes') {
+      const result = await supabase
+        .from('order_disputes')
+        .select('id, order_id, opened_by, reason, order_status_before_dispute, status, resolution, resolution_note, resolved_at, created_at, updated_at')
+        .order('created_at', { ascending: false })
+        .limit(100);
+      data = result.data;
+      errorCode = result.error?.code;
+    } else {
+      const result = await supabase
+        .from('manual_refunds')
+        .select('id, order_id, dispute_id, requested_by, amount_minor, currency, reason, status, external_transfer_reference, processed_at, created_at, updated_at')
+        .order('created_at', { ascending: false })
+        .limit(100);
+      data = result.data;
+      errorCode = result.error?.code;
+    }
+
+    if (errorCode) {
+      console.error('[admin.operations.read] query failed', { type, code: errorCode });
       return NextResponse.json({ error: 'Unable to load this operations queue.' }, { status: 503, headers: NO_STORE });
     }
     return NextResponse.json({ data: data ?? [] }, { headers: NO_STORE });
