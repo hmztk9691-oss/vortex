@@ -374,7 +374,7 @@ export async function StoreSectionPage({locale,segments,searchQuery = ''}:Props)
         <SectionHeading
           eyebrow={tr('SEARCH RESULTS','نتائج البحث')}
           title={normalizedQuery ? tr(`Results for “${normalizedQuery}”`, `نتائج البحث عن “${normalizedQuery}”`) : tr('Find games and products','ابحث عن الألعاب والمنتجات')}
-          description={tr('Search covers the current game directory and active published marketplace listings.','يشمل البحث دليل الألعاب الحالي والمنتجات المنشورة والنشطة في السوق.')}
+          description={tr('Search covers games, active listings and public seller names.','يشمل البحث الألعاب والعروض النشطة وأسماء البائعين العامة.')}
         />
         {catalogFailed
           ? <div role="alert" className="vortex-card p-7 text-center text-sm leading-6 text-vortex-muted">{tr('Search data could not be loaded. Please try again later.','تعذر تحميل بيانات البحث. حاول مرة أخرى لاحقاً.')}</div>
