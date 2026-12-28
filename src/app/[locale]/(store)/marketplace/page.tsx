@@ -151,7 +151,7 @@ export default async function MarketplacePage({ params }: { params: Promise<{ lo
           )}
         </section>
 
-        <div className="flex items-center gap-3 rounded-xl border border-vortex-border bg-[#10202a] px-4 py-4 text-xs leading-6 text-vortex-muteda4b7c8]"><ShieldCheck className="h-5 w-5 shrink-0 text-vortex-red" />{ar ? 'العروض النشطة فقط تظهر للمشترين. الأسعار يحددها البائعون ولا يحددها الموقع.' : 'Only active listings are visible to buyers. Sellers set their prices; the platform does not.'}</div>
+        <div className="flex items-center gap-3 rounded-xl border border-vortex-border bg-vortex-black-3 px-4 py-4 text-xs leading-6 text-vortex-muted"><ShieldCheck className="h-5 w-5 shrink-0 text-vortex-red" />{ar ? 'العروض النشطة فقط تظهر للمشترين. الأسعار يحددها البائعون ولا يحددها الموقع.' : 'Only active listings are visible to buyers. Sellers set their prices; the platform does not.'}</div>
       </div>
     </main>
   );
