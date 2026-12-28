@@ -57,10 +57,10 @@ async function fetchGooglePlayArtwork(packageName: string): Promise<string> {
     );
     if (!response.ok) return '';
     const html = await response.text();
-    const match = html.match(/<meta\\b[^>]*property=["']og:image["'][^>]*content=["']([^"']+)["']/i)
-      ?? html.match(/<meta\\b[^>]*content=["']([^"']+)["'][^>]*property=["']og:image["']/i)
-      ?? html.match(/<meta\\b[^>]*name=["']twitter:image["'][^>]*content=["']([^"']+)["']/i);
-    const image = match?.[1]?.replace(/&amp;/g, '&').replace(/\\u0026/g, '&') ?? '';
+    const match = html.match(/<meta\b[^>]*property=["']og:image["'][^>]*content=["']([^"']+)["']/i)
+      ?? html.match(/<meta\b[^>]*content=["']([^"']+)["'][^>]*property=["']og:image["']/i)
+      ?? html.match(/<meta\b[^>]*name=["']twitter:image["'][^>]*content=["']([^"']+)["']/i);
+    const image = match?.[1]?.replace(/&amp;/g, '&').replace(/\u0026/g, '&') ?? '';
     return image.startsWith('https://') ? image : '';
   } catch {
     return '';
