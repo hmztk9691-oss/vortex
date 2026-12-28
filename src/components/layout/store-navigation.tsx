@@ -4,8 +4,8 @@ import type { CSSProperties } from 'react';
 import { useLocale } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
 import {
-  Home, Store, Gamepad2, ShoppingBag, Heart, LayoutDashboard,
-  Headset, UserRound, Package, Tags,
+  Home, Store, Gamepad2, Heart, LayoutDashboard,
+  Headset, Package, Tags,
 } from 'lucide-react';
 import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent,
@@ -36,14 +36,6 @@ const groups: StoreNavGroup[] = [
   { en: 'SUPPORT', ar: 'الدعم', items: [
     { href: '/help', en: 'Help center', ar: 'مركز المساعدة', icon: Headset },
   ]},
-];
-
-const mobileItems = [
-  { href: '/', en: 'Home', ar: 'الرئيسية', icon: Home },
-  { href: '/marketplace', en: 'Explore', ar: 'استكشف', icon: Store },
-  { href: '/games', en: 'Games', ar: 'الألعاب', icon: Gamepad2 },
-  { href: '/orders', en: 'Orders', ar: 'طلباتي', icon: ShoppingBag },
-  { href: '/dashboard', en: 'Account', ar: 'حسابي', icon: UserRound },
 ];
 
 function isActive(pathname: string, href: string) {
@@ -120,7 +112,6 @@ export function StoreNavigation() {
         </SidebarFooter>
       </Sidebar>
 
-</nav>
     </>
   );
 }
