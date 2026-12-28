@@ -31,7 +31,7 @@ export async function GET(request: NextRequest) {
     if (type === 'payments') {
       const result = await supabase
         .from('manual_payment_submissions')
-        .select('id, order_id, buyer_id, transfer_reference, claimed_amount_minor, currency, status, buyer_message, submitted_at, reviewed_by, reviewed_at, updated_at')
+        .select('id, order_id, buyer_id, transfer_reference, claimed_amount_minor, currency, status, buyer_message, receipt_object_path, submitted_at, reviewed_by, reviewed_at, updated_at')
         .order('submitted_at', { ascending: false })
         .limit(100);
       data = result.data;
@@ -81,8 +81,10 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({
         data: records.map((item) => {
           const record = item as Record<string, unknown>;
+          const { receipt_object_path, ...safeRecord } = record;
           return {
-            ...record,
+            ...safeRecord,
+            receipt_available: Boolean(receipt_object_path),
             verification_events: bySubmission.get(String(record.id)) ?? [],
           };
         }),

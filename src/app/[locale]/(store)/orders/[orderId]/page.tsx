@@ -4,6 +4,7 @@ import { ArrowLeft, ClipboardList, ShieldCheck } from 'lucide-react';
 import { OrderConversation } from '@/components/orders/order-conversation';
 import { OrderReviewForm } from '@/components/orders/order-review-form';
 import { OrderActions } from '@/components/orders/order-actions';
+import { ManualPaymentForm } from '@/components/orders/manual-payment-form';
 import { getAuthorizationContext } from '@/lib/auth/authorization';
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/supabase/config';
@@ -139,6 +140,9 @@ export default async function OrderDetailPage({
             enabled={process.env.ORDER_CREATION_ENABLED === 'true'}
             locale={ar ? 'ar' : 'en'}
           />
+          {order.status === 'PENDING_PAYMENT' && isBuyer && (
+            <ManualPaymentForm orderId={order.id} totalMinor={order.total_price_minor} locale={ar ? 'ar' : 'en'} />
+          )}
           {order.status === 'COMPLETED' && isBuyer && (
             reviewLookupFailed ? (
               <div role="alert" className="vortex-card p-5 text-xs leading-6 text-vortex-muted">

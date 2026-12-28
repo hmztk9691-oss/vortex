@@ -2,12 +2,13 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, Clock3, CreditCard, RefreshCw, RotateCcw, ShieldCheck } from 'lucide-react';
+import { PaymentReceiptAccess } from '@/components/admin/payment-receipt-access';
 
 type OperationType = 'payments' | 'disputes' | 'refunds';
 type Payment = {
   id: string; order_id: string; buyer_id: string; transfer_reference: string;
   claimed_amount_minor: number; currency: string; status: string; buyer_message: string | null;
-  submitted_at: string; reviewed_at: string | null;
+  submitted_at: string; reviewed_at: string | null; receipt_available?: boolean;
   verification_events?: Array<{
     id: string; reviewer_id: string; decision: string; received_amount_minor: number | null;
     currency: string; internal_note: string | null; created_at: string;
@@ -198,6 +199,12 @@ export function FinancialOperations({ type, locale }: { type: OperationType; loc
             {type === 'disputes' && <div className="sm:col-span-2 lg:col-span-3">{meta(t.reason, (item as Dispute).reason)}</div>}
             {type === 'refunds' && <div className="sm:col-span-2 lg:col-span-3">{meta(t.reason, (item as Refund).reason)}</div>}
           </div>
+          {type === 'payments' && (item as Payment).receipt_available && (
+            <section className="rounded-lg border border-white/10 bg-black/20 p-3">
+              <p className="mb-3 text-xs text-vortex-muted">{ar ? 'الإيصال محفوظ في مساحة خاصة، والرابط مؤقت ويتطلب MFA.' : 'The receipt is stored privately. Its temporary link requires MFA.'}</p>
+              <PaymentReceiptAccess submissionId={item.id} locale={locale} />
+            </section>
+          )}
           {type === 'payments' && (
             <section className="space-y-3 rounded-lg border border-white/10 bg-black/20 p-3">
               <h4 className="text-xs font-bold text-white">{t.history}</h4>
