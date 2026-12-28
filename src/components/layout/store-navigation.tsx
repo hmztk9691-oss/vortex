@@ -120,31 +120,7 @@ export function StoreNavigation() {
         </SidebarFooter>
       </Sidebar>
 
-      <nav
-        aria-label={isArabic ? 'التنقل الرئيسي' : 'Main navigation'}
-        className="vortex-mobile-nav fixed inset-x-0 bottom-0 z-50 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:hidden"
-      >
-        <ul className="mx-auto grid max-w-lg grid-cols-5 gap-1">
-          {mobileItems.map((item) => {
-            const active = isActive(pathname, item.href);
-            const Icon = item.icon;
-            return (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  aria-current={active ? 'page' : undefined}
-                  className={`flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl text-[10px] font-medium transition-colors ${active ? 'text-white' : 'text-vortex-muted hover:text-vortex-white'}`}
-                >
-                  <span className={`flex h-8 w-10 items-center justify-center rounded-xl ${active ? 'bg-[#3B1924]' : 'bg-transparent'}`}>
-                    <Icon className={`h-[19px] w-[19px] ${active ? 'text-[#FF6B85]' : ''}`} />
-                  </span>
-                  <span>{isArabic ? item.ar : item.en}</span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
+</nav>
     </>
   );
 }
