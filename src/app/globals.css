@@ -659,3 +659,15 @@ html { scroll-behavior: auto; }
   .game-card-image-cover, .game-card-image-contain, .game-card-arrow { transition: none; }
 }
 
+
+
+/* PWA install control */
+.pwa-install-wrap{position:fixed;z-index:70;right:max(16px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
+.pwa-install-button{pointer-events:auto;display:inline-flex;align-items:center;gap:9px;padding:11px 15px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(13,13,13,.9);color:#fff;font-size:12px;font-weight:700;letter-spacing:.02em;box-shadow:0 8px 28px rgba(0,0,0,.32);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:border-color .2s,background .2s}
+.pwa-install-button:hover{border-color:rgba(164,0,0,.8);background:#171010}
+.pwa-install-button svg{color:#d7a0a0}
+.pwa-install-help{pointer-events:auto;position:relative;width:min(290px,calc(100vw - 32px));padding:17px 18px;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(12,12,12,.96);color:#fff;box-shadow:0 12px 36px rgba(0,0,0,.42);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.pwa-install-help strong{display:block;padding-right:22px;font-size:13px}
+.pwa-install-help p,.pwa-install-help span{display:block;margin-top:8px;color:rgba(255,255,255,.7);font-size:11px;line-height:1.65}
+.pwa-install-close{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:24px;height:24px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#fff}
+@media(prefers-reduced-motion:reduce){.pwa-install-button{transition:none}}
