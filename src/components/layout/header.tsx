@@ -12,7 +12,7 @@ export async function Header() {
       <div className="mx-auto max-w-[1440px] px-3 sm:px-5 lg:px-8">
         <div className="flex h-[60px] items-center justify-between gap-2 sm:h-16 sm:gap-4">
           <div className="flex min-w-0 shrink-0 items-center gap-2.5">
-            <SidebarTrigger className="lg:hidden" />
+            <SidebarTrigger className="-ms-1" />
             <Link href="/" className="flex min-w-0 shrink-0 items-center gap-2.5">
             <span className="h-6 w-1 rounded-full bg-vortex-red sm:h-7 sm:w-1.5" />
             <span className="brand-wordmark text-lg text-white sm:text-xl">VORTEX</span>
