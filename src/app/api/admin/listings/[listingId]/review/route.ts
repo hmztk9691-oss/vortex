@@ -22,6 +22,7 @@ export async function POST(
   const auth = await getAuthorizationContext();
   if (!auth) return NextResponse.json({ error: 'Authentication required.' }, { status: 401, headers: NO_STORE });
   if (auth.role !== 'admin') return NextResponse.json({ error: 'Administrator access required.' }, { status: 403, headers: NO_STORE });
+  if (auth.aal !== 'aal2') return NextResponse.json({ error: 'Multi-factor verification required.' }, { status: 403, headers: NO_STORE });
 
   const { listingId } = await context.params;
   if (!z.string().uuid().safeParse(listingId).success) return NextResponse.json({ error: 'Invalid listing.' }, { status: 400, headers: NO_STORE });
