@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { ArrowLeft, BadgeCheck, Gamepad2, Layers3, ShieldCheck, Star } from 'lucide-react';
+import { ArrowLeft, BadgeCheck, Gamepad2, Layers3, ShieldCheck, Star, UserRound } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/supabase/config';
@@ -130,6 +130,16 @@ export default async function ProductDetailPage({
   const publishedReviewCount = reviewCountError ? null : (reviewCount ?? 0);
   const sellerReviewRows = reviewsError ? [] : (recentReviews ?? []);
 
+  const { data: sellerProfile, error: sellerProfileError } = await supabase
+    .from('seller_public_profiles')
+    .select('display_name, avatar_url')
+    .eq('seller_id', row.seller_id)
+    .maybeSingle();
+
+  if (sellerProfileError) {
+    console.error('[product.detail] seller profile query failed', { code: sellerProfileError.code });
+  }
+
   const typeLabel =
     row.listing_type === 'GAME_TOPUP'
       ? (ar ? 'شحن ألعاب' : 'Game top-up')
@@ -176,6 +186,20 @@ export default async function ProductDetailPage({
 
             <aside className="vortex-card relative h-fit overflow-hidden p-6">
               <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-vortex-red" />
+              <div className="mb-5 flex items-center gap-3 border-b border-white/10 pb-5">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-vortex-red/25 bg-vortex-red/10 text-vortex-red">
+                  <UserRound className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[10px] font-semibold tracking-[0.15em] text-vortex-muted">{ar ? 'البائع' : 'SELLER'}</p>
+                  <p className="mt-1 truncate text-sm font-bold text-white">
+                    {sellerProfile?.display_name ?? (ar ? 'بائع معتمد' : 'Verified seller')}
+                  </p>
+                </div>
+                <span className="ml-auto rounded-full border border-vortex-red/25 px-2 py-1 text-[10px] font-semibold text-vortex-red">
+                  {ar ? 'معتمد' : 'Verified'}
+                </span>
+              </div>
               <p className="tech-label text-vortex-red">{ar ? 'سعر البائع' : 'SELLER PRICE'}</p>
               <p className="mt-3 text-4xl font-black text-white">{formatPrice(row.price_minor, row.currency, ar ? 'ar' : 'en')}</p>
               <p className="mt-3 text-xs leading-6 text-vortex-muted">
