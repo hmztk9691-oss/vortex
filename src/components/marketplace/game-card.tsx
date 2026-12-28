@@ -10,23 +10,25 @@ export function GameCard({ game }: { game: GameSeed }) {
       aria-label={game.name}
     >
       <div className="relative aspect-[16/9] overflow-hidden bg-vortex-black-3">
+        <div className="absolute inset-0 flex items-center justify-center bg-vortex-black-3">
+          <span className="font-display text-2xl font-bold tracking-wide text-white/25">
+            {game.name}
+          </span>
+        </div>
         {game.imageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={game.imageUrl}
             alt={game.name}
-            className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
+            className={`absolute inset-0 h-full w-full transition-transform duration-200 group-hover:scale-[1.02] ${game.imageFit === 'contain' ? 'object-contain p-3' : 'object-cover'}`}
             loading="lazy"
             decoding="async"
             referrerPolicy="no-referrer"
+            onError={(event) => {
+              event.currentTarget.style.display = 'none';
+            }}
           />
-        ) : (
-          <div className="flex h-full items-center justify-center bg-vortex-black-3">
-            <span className="font-display text-3xl font-bold tracking-wide text-white/25">
-              {game.name}
-            </span>
-          </div>
-        )}
+        ) : null}
       </div>
       <div className="p-3.5">
         <h3 className="truncate font-display text-sm font-bold text-white">
