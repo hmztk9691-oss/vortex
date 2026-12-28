@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, CheckCircle2, Clock3, CreditCard, RefreshCw, RotateCcw, ShieldCheck } from 'lucide-react';
+import { AlertTriangle, Clock3, CreditCard, RefreshCw, RotateCcw, ShieldCheck } from 'lucide-react';
 
 type OperationType = 'payments' | 'disputes' | 'refunds';
 type Payment = {
@@ -145,7 +145,7 @@ export function FinancialOperations({ type, locale }: { type: OperationType; loc
   }
   function button(label: string, onClick: () => void, variant: 'primary' | 'danger' | 'neutral' = 'neutral') {
     const styles = variant === 'primary' ? 'bg-vortex-red text-white hover:bg-red-800' : variant === 'danger' ? 'border border-red-500/30 text-red-200 hover:bg-red-500/10' : 'border border-white/15 text-white hover:bg-white/5';
-    return <button type="button" disabled={busyId !== null} onClick={onClick} className={`rounded-lg px-3 py-2 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-50 ${styles}`}>{busyId === null ? label : busyId === undefined ? label : label}</button>;
+    return <button type="button" disabled={busyId !== null} onClick={onClick} className={`rounded-lg px-3 py-2 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-50 ${styles}`}>{label}</button>;
   }
 
   if (loading) return <div className="vortex-card flex items-center gap-3 p-6 text-sm text-vortex-muted"><RefreshCw className="h-4 w-4 animate-spin" />{t.loading}</div>;
@@ -173,7 +173,7 @@ export function FinancialOperations({ type, locale }: { type: OperationType; loc
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-vortex-red/20 bg-vortex-red/10 text-vortex-red">{type === 'payments' ? <CreditCard className="h-4 w-4" /> : type === 'refunds' ? <RotateCcw className="h-4 w-4" /> : <AlertTriangle className="h-4 w-4" />}</div>
-              <div><p className="text-sm font-bold text-white">{type === 'payments' ? 'PAY-' : type === 'refunds' ? 'REF-' : 'DSP-'}{shortId(item.id)}</p><p className="mt-1 text-[10px] text-vortex-muted">{t.created}: {date(type === 'payments' ? (item as Payment).submitted_at : item.created_at)}</p></div>
+              <div><p className="text-sm font-bold text-white">{type === 'payments' ? 'PAY-' : type === 'refunds' ? 'REF-' : 'DSP-'}{shortId(item.id)}</p><p className="mt-1 text-[10px] text-vortex-muted">{t.created}: {date(type === 'payments' ? (item as Payment).submitted_at : (item as Dispute | Refund).created_at)}</p></div>
             </div>
             {statusBadge(item.status)}
           </div>
@@ -195,7 +195,7 @@ export function FinancialOperations({ type, locale }: { type: OperationType; loc
               <label className="block text-xs text-vortex-muted">{t.internalNote}<textarea value={notes[item.id] ?? ''} onChange={e=>setNotes(v=>({...v,[item.id]:e.target.value}))} maxLength={2000} rows={2} className="mt-2 w-full rounded-lg border border-white/15 bg-black/30 px-3 py-2.5 text-sm text-white outline-none focus:border-vortex-red/60" /></label>
               <div className="flex flex-wrap gap-2">
                 {button(t.markReview,()=>void act(item,{decision:'UNDER_REVIEW',internalNote:notes[item.id]||undefined}), 'neutral')}
-                {button(t.confirmPayment,()=>{const n=Number(amounts[item.id]); if(!Number.isFinite(n)||n<=0||!Number.isInteger(Math.round(n*100))){setError(t.enterAmount);return;} void act(item,{decision:'CONFIRMED',receivedAmountMinor:Math.round(n*100),internalNote:notes[item.id]||undefined,buyerMessage:buyerMessages[item.id]||undefined});},'primary')}
+                {button(t.confirmPayment,()=>{const n=Number(amounts[item.id]); if(!Number.isFinite(n)||n<=0||Math.abs(n*100-Math.round(n*100))>0.000001){setError(t.enterAmount);return;} void act(item,{decision:'CONFIRMED',receivedAmountMinor:Math.round(n*100),internalNote:notes[item.id]||undefined,buyerMessage:buyerMessages[item.id]||undefined});},'primary')}
                 {button(t.rejectPayment,()=>void act(item,{decision:'REJECTED',internalNote:notes[item.id]||undefined,buyerMessage:buyerMessages[item.id]||undefined}),'danger')}
               </div>
             </div>
