@@ -25,6 +25,10 @@ export async function POST(request: NextRequest, route: RouteContext) {
     return NextResponse.json({ error: 'Order management is not configured.' }, { status: 503, headers: NO_STORE });
   }
 
+  if (process.env.ORDER_CREATION_ENABLED !== 'true') {
+    return NextResponse.json({ error: 'Order management is not enabled yet.' }, { status: 503, headers: NO_STORE });
+  }
+
   const context = await getAuthorizationContext();
   if (!context) {
     return NextResponse.json({ error: 'Authentication required.' }, { status: 401, headers: NO_STORE });
