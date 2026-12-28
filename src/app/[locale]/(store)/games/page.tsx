@@ -59,7 +59,7 @@ export default async function GamesDirectoryPage({ params }: { params: Promise<{
               <p className="font-mono text-[10px] font-bold tracking-[0.18em] text-vortex-white">{ar ? 'بحث سريع' : 'QUICK SEARCH'}</p>
               <form action={`/${locale}/search`} method="get" className="mt-3 flex gap-2">
                 <label className="relative min-w-0 flex-1"><span className="sr-only">{ar ? 'ابحث عن لعبة' : 'Search games'}</span><Search className="absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-vortex-red/70" /><input name="q" maxLength={80} placeholder={ar ? 'ابحث عن لعبة...' : 'Search games...'} className="h-11 w-full rounded-lg border border-vortex-border bg-vortex-black ps-10 pe-3 text-sm text-vortex-white outline-none placeholder:text-vortex-muted focus:border-vortex-red" /></label>
-                <button type="submit" aria-label={ar ? 'بحث' : 'Search'} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-vortex-red/40 bg-cyan-200 text-vortex-black"><ArrowRight className="h-4 w-4 rtl:rotate-180" /></button>
+                <button type="submit" aria-label={ar ? 'بحث' : 'Search'} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-vortex-red/40 bg-vortex-red text-vortex-black"><ArrowRight className="h-4 w-4 rtl:rotate-180" /></button>
               </form>
               <div className="mt-4 flex items-center justify-between border-t border-vortex-border pt-3"><span className="text-xs text-vortex-muted">{ar ? 'ألعاب الدليل' : 'Games in directory'}</span><span className="font-mono text-sm font-black text-vortex-yellow">{gamesWithArtwork.length.toString().padStart(2, '0')}</span></div>
             </div>
