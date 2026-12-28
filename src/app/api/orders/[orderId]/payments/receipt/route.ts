@@ -59,6 +59,16 @@ export async function POST(request: NextRequest, route: RouteContext) {
     return NextResponse.json({ error: 'Only JPEG, PNG, WebP or PDF receipts are accepted.' }, { status: 415, headers: NO_STORE });
   }
 
+  const header = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+  const validSignature =
+    (file.type === 'image/jpeg' && header[0] === 0xff && header[1] === 0xd8 && header[2] === 0xff) ||
+    (file.type === 'image/png' && header.length >= 8 && header[0] === 0x89 && header[1] === 0x50 && header[2] === 0x4e && header[3] === 0x47 && header[4] === 0x0d && header[5] === 0x0a && header[6] === 0x1a && header[7] === 0x0a) ||
+    (file.type === 'image/webp' && header.length >= 12 && String.fromCharCode(...header.slice(0, 4)) === 'RIFF' && String.fromCharCode(...header.slice(8, 12)) === 'WEBP') ||
+    (file.type === 'application/pdf' && String.fromCharCode(...header.slice(0, 5)) === '%PDF-');
+  if (!validSignature) {
+    return NextResponse.json({ error: 'The file content does not match its declared receipt type.' }, { status: 415, headers: NO_STORE });
+  }
+
   try {
     const supabase = await createClient();
     const { data: submission, error: lookupError } = await supabase

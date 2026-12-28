@@ -42,8 +42,13 @@ export function ManualPaymentForm({ orderId, totalMinor, locale }: Props) {
     try {
       let id = submissionId;
       if (!id) {
-        const parsedAmount = Number(amount);
-        if (!Number.isFinite(parsedAmount) || parsedAmount <= 0 || !Number.isInteger(parsedAmount * 100)) {
+        const amountText = amount.trim();
+        if (!/^\\d+(?:\\.\\d{1,2})?$/.test(amountText)) {
+          throw new Error(ar ? 'أدخل مبلغاً صحيحاً بالجنيه وبحد أقصى منزلتين عشريتين.' : 'Enter a valid EGP amount with at most two decimal places.');
+        }
+        const amountParts = amountText.split('.');
+        const claimedAmountMinor = Number(amountParts[0]) * 100 + Number((amountParts[1] ?? '').padEnd(2, '0'));
+        if (!Number.isSafeInteger(claimedAmountMinor) || claimedAmountMinor <= 0) {
           throw new Error(ar ? 'أدخل مبلغاً صحيحاً بالجنيه.' : 'Enter a valid amount in EGP.');
         }
         const response = await fetch('/api/orders/' + orderId + '/payments', {
@@ -53,7 +58,7 @@ export function ManualPaymentForm({ orderId, totalMinor, locale }: Props) {
           cache: 'no-store',
           body: JSON.stringify({
             transferReference: reference.trim(),
-            claimedAmountMinor: Math.round(parsedAmount * 100),
+            claimedAmountMinor,
             buyerMessage: message.trim() || undefined,
           }),
         });
