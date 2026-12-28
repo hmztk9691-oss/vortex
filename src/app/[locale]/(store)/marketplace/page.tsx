@@ -4,6 +4,9 @@ import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/supabase/config';
 import { games } from '@/lib/mock-data';
 import { GameCardImage } from '@/components/marketplace/game-card-image';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { attachGameArtwork } from '@/lib/game-artwork';
 
 type Listing = {
@@ -86,9 +89,9 @@ export default async function MarketplacePage({ params }: { params: Promise<{ lo
               <label className="relative min-w-0 flex-1">
                 <span className="sr-only">{ar ? 'ابحث في السوق' : 'Search marketplace'}</span>
                 <Search className="absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-primary/70" />
-                <input name="q" maxLength={80} placeholder={ar ? 'ابحث عن لعبة أو منتج...' : 'Search games or listings...'} className="h-12 w-full rounded-xl border border-border bg-background ps-10 pe-4 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-ring" />
+                <Input name="q" maxLength={80} placeholder={ar ? 'ابحث عن لعبة أو منتج...' : 'Search games or listings...'} className="h-12 rounded-xl border-border bg-background ps-10 pe-4 text-sm placeholder:text-muted-foreground" />
               </label>
-              <button type="submit" className="h-12 shrink-0 rounded-xl border border-primary/30 bg-primary px-5 text-sm font-extrabold text-primary-foreground transition-colors hover:bg-primary/90">{ar ? 'بحث' : 'Search'}</button>
+              <Button type="submit" className="h-12 shrink-0 rounded-xl px-5 font-extrabold">{ar ? 'بحث' : 'Search'}</Button>
             </form>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link href="/games" className="inline-flex items-center gap-2 rounded-lg border border-border bg-muted px-4 py-2.5 text-xs font-bold text-foreground">{ar ? 'دليل الألعاب' : 'Game directory'} <ArrowRight className="h-4 w-4 rtl:rotate-180" /></Link>
@@ -120,11 +123,15 @@ export default async function MarketplacePage({ params }: { params: Promise<{ lo
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {categories[ar ? 'ar' : 'en'].map(([name, description, slug, accent], index) => (
-              <Link key={slug} href={`/categories/${slug}`} className="group rounded-2xl border border-border bg-card p-5 transition-colors hover:border-border">
-                <div className="flex items-center justify-between"><span className={`rounded-lg border px-3 py-2 font-mono text-xs font-black ${categoryAccent[accent]}`}>0{index + 1}</span><ArrowUpRight className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-primary" /></div>
-                <h3 className="mt-5 text-sm font-extrabold text-foreground">{name}</h3>
-                <p className="mt-2 text-xs leading-6 text-muted-foreground">{description}</p>
-                <span className="mt-5 inline-flex items-center gap-2 text-xs font-bold text-primary">{ar ? 'استكشف' : 'Explore'} <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" /></span>
+              <Link key={slug} href={`/categories/${slug}`} className="group block min-w-0">
+                <Card className="h-full rounded-xl py-4 transition-colors group-hover:bg-muted/50">
+                  <CardHeader className="gap-3 px-4">
+                    <div className="flex items-center justify-between"><span className={`rounded-md border px-3 py-2 font-mono text-xs font-black ${categoryAccent[accent]}`}>0{index + 1}</span><ArrowUpRight className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-foreground" /></div>
+                    <CardTitle className="text-sm font-extrabold">{name}</CardTitle>
+                    <CardDescription className="text-xs leading-6">{description}</CardDescription>
+                  </CardHeader>
+                  <CardContent className="mt-3 px-4"><span className="inline-flex items-center gap-2 text-xs font-bold text-primary">{ar ? 'استكشف' : 'Explore'} <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" /></span></CardContent>
+                </Card>
               </Link>
             ))}
           </div>
@@ -146,21 +153,23 @@ export default async function MarketplacePage({ params }: { params: Promise<{ lo
           ) : (
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {listings.map((item) => (
-                <Link key={item.id} href={`/products/${item.id}`} className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-primary/55">
-                  <div className="relative aspect-[16/9] overflow-hidden bg-muted">
-                    <GameCardImage src={gameArtworkBySlug.get(item.games?.slug ?? '') ?? ''} alt={item.games?.name ?? item.title} fit="cover" />
-                    <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
-                    <span className="absolute start-3 top-3 rounded-md border border-white/15 bg-background/85 px-2.5 py-1 text-[10px] font-bold text-foreground">{type(item.listing_type)}</span>
-                    <span className="absolute bottom-3 start-3 text-xs font-bold text-foreground">{item.games?.name}</span>
-                  </div>
-                  <div className="flex flex-1 flex-col p-4 sm:p-5">
-                    <h3 className="line-clamp-2 min-h-10 text-sm font-extrabold text-foreground transition-colors group-hover:text-primary">{item.title}</h3>
-                    <p className="mt-2 line-clamp-2 min-h-10 text-xs leading-6 text-muted-foreground">{item.description}</p>
-                    <div className="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4">
-                      <span className="text-base font-black text-primary">{price(item.price_minor, item.currency, ar)}</span>
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-primary">{ar ? 'التفاصيل' : 'Details'} <ArrowUpRight className="h-3.5 w-3.5" /></span>
+                <Link key={item.id} href={`/products/${item.id}`} className="group block min-w-0">
+                  <Card className="h-full overflow-hidden rounded-xl py-0 transition-colors group-hover:bg-muted/30">
+                    <div className="relative aspect-[16/9] overflow-hidden bg-muted">
+                      <GameCardImage src={gameArtworkBySlug.get(item.games?.slug ?? '') ?? ''} alt={item.games?.name ?? item.title} fit="cover" />
+                      <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                      <span className="absolute start-3 top-3 rounded-md border border-border bg-background/90 px-2.5 py-1 text-[10px] font-bold text-foreground">{type(item.listing_type)}</span>
+                      <span className="absolute bottom-3 start-3 text-xs font-bold text-white">{item.games?.name}</span>
                     </div>
-                  </div>
+                    <CardContent className="flex h-full flex-col p-4 sm:p-5">
+                      <h3 className="line-clamp-2 min-h-10 text-sm font-extrabold text-card-foreground transition-colors group-hover:text-primary">{item.title}</h3>
+                      <p className="mt-2 line-clamp-2 min-h-10 text-xs leading-6 text-muted-foreground">{item.description}</p>
+                      <div className="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4">
+                        <span className="text-base font-black text-primary">{price(item.price_minor, item.currency, ar)}</span>
+                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-primary">{ar ? 'التفاصيل' : 'Details'} <ArrowUpRight className="h-3.5 w-3.5" /></span>
+                      </div>
+                    </CardContent>
+                  </Card>
                 </Link>
               ))}
             </div>
