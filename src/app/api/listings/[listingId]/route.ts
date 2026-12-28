@@ -34,7 +34,7 @@ export async function PATCH(
   if (!context) {
     return NextResponse.json({ error: 'Authentication required.' }, { status: 401, headers: NO_STORE });
   }
-  if (context.role !== 'seller' && context.role !== 'admin') {
+  if (context.role !== 'seller') {
     return NextResponse.json({ error: 'Seller access is required.' }, { status: 403, headers: NO_STORE });
   }
 
