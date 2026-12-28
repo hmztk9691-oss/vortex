@@ -57,3 +57,34 @@ export async function POST(request: NextRequest, route: RouteContext) {
     return NextResponse.json({ error: 'Unable to request a refund right now.' }, { status: 503, headers: NO_STORE });
   }
 }
+
+export async function GET(request: NextRequest, route: RouteContext) {
+  const rate = await checkRateLimit(request, 'api');
+  if (!rate.allowed) return rateLimitResponse(rate.reason);
+  if (!isSupabaseConfigured()) return NextResponse.json({ error: 'Refund status is not configured.' }, { status: 503, headers: NO_STORE });
+  const auth = await getAuthorizationContext();
+  if (!auth) return NextResponse.json({ error: 'Authentication required.' }, { status: 401, headers: NO_STORE });
+  if (auth.role !== 'buyer') return NextResponse.json({ error: 'Buyer access required.' }, { status: 403, headers: NO_STORE });
+
+  const params = paramsSchema.safeParse(await route.params);
+  if (!params.success) return NextResponse.json({ error: 'Invalid order.' }, { status: 400, headers: NO_STORE });
+
+  try {
+    const supabase = await createClient();
+    const { data, error } = await supabase
+      .from('manual_refunds')
+      .select('id, order_id, dispute_id, amount_minor, currency, reason, status, created_at, updated_at, processed_at')
+      .eq('order_id', params.data.orderId)
+      .eq('requested_by', auth.userId)
+      .order('created_at', { ascending: false })
+      .limit(5);
+    if (error) {
+      console.error('[manual-refund.read] query failed', { code: error.code });
+      return NextResponse.json({ error: 'Unable to load refund status.' }, { status: 503, headers: NO_STORE });
+    }
+    return NextResponse.json({ data: data ?? [] }, { headers: NO_STORE });
+  } catch (error) {
+    console.error('[manual-refund.read] request failed', { name: error instanceof Error ? error.name : 'UnknownError' });
+    return NextResponse.json({ error: 'Unable to load refund status.' }, { status: 503, headers: NO_STORE });
+  }
+}
