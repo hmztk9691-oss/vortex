@@ -1,4 +1,3 @@
-import { getLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { ShieldCheck, ClipboardList } from 'lucide-react';
 import { SellerApplicationReview } from '@/components/admin/seller-application-review';

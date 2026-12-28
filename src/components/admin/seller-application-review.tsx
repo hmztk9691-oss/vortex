@@ -23,8 +23,6 @@ export function SellerApplicationReview({ locale }: Props) {
   const [activeId, setActiveId] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    setLoading(true);
-    setError('');
     try {
       const response = await fetch('/api/admin/seller-applications', { cache: 'no-store' });
       const result = await response.json();
@@ -38,7 +36,7 @@ export function SellerApplicationReview({ locale }: Props) {
   }, []);
 
   useEffect(() => {
-    void load();
+    void Promise.resolve().then(load);
   }, [load]);
 
   async function review(id: string, decision: 'APPROVE' | 'REJECT') {
@@ -80,7 +78,7 @@ export function SellerApplicationReview({ locale }: Props) {
     <section className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-vortex-muted">{ar ? `عدد الطلبات: ${items.length}` : `Applications: ${items.length}`}</p>
-        <button type="button" onClick={() => void load()} className="rounded-lg border border-white/15 px-3 py-2 text-xs font-semibold text-white hover:bg-white/5">
+        <button type="button" onClick={() => { setLoading(true); setError(''); void load(); }} className="rounded-lg border border-white/15 px-3 py-2 text-xs font-semibold text-white hover:bg-white/5">
           {ar ? 'تحديث القائمة' : 'Refresh list'}
         </button>
       </div>
