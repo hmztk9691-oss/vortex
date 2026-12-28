@@ -14,10 +14,10 @@ export default function StoreLayout({
         <StoreNavigation />
         <SidebarInset className="min-w-0 overflow-x-clip bg-background">
           <Header />
-          <main className="min-w-0 flex-1 pb-24 lg:pb-0">
+          <main className="min-w-0 flex-1">
             {children}
           </main>
-          <div className="pb-24 lg:pb-0">
+          <div>
             <Footer />
           </div>
         </SidebarInset>
