@@ -29,10 +29,10 @@ function formatPrice(value: number, currency: string, locale: 'ar' | 'en') {
 function ErrorPanel({ title, description, href, ar }: { title: string; description: string; href: string; ar: boolean }) {
   return (
     <main className="mx-auto flex min-h-[60vh] max-w-3xl items-center px-4 py-16">
-      <section role="alert" className="rounded-2xl border border-rose-200/15 bg-[#241722] w-full p-8 text-center">
+      <section role="alert" className="rounded-2xl border border-vortex-border bg-vortex-black-2 w-full p-8 text-center">
         <h1 className="text-xl font-bold text-white">{title}</h1>
-        <p className="mt-3 text-sm leading-6 text-[#c4aeba]">{description}</p>
-        <Link href={href} className="mt-6 inline-flex h-11 items-center justify-center rounded-xl border border-cyan-200/25 bg-cyan-200 px-5 text-sm font-bold text-[#08121a]">
+        <p className="mt-3 text-sm leading-6 text-vortex-muted">{description}</p>
+        <Link href={href} className="mt-6 inline-flex h-11 items-center justify-center rounded-xl border border-vortex-red/30 bg-vortex-red px-5 text-sm font-bold text-vortex-black">
           {ar ? 'العودة للألعاب' : 'Back to games'}
         </Link>
       </section>
@@ -134,27 +134,27 @@ export default async function GameDetailPage({
       : (ar ? 'خدمة ألعاب' : 'Gaming service');
 
   return (
-    <main className="min-h-[70vh] bg-[#080d16]">
-      <section className="relative overflow-hidden border-b border-white/10 bg-[#0d1724]">
-        <div aria-hidden="true" className="pointer-events-none absolute end-0 top-0 h-full w-[38%] border-s border-cyan-200/10 bg-[#10202d]" />
+    <main className="min-h-[70vh] bg-vortex-black">
+      <section className="relative overflow-hidden border-b border-vortex-border bg-vortex-black-2">
+        <div aria-hidden="true" className="pointer-events-none absolute end-0 top-0 h-full w-[38%] border-s border-vortex-border bg-vortex-black-3" />
         <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 md:py-12 lg:px-8">
-          <Link href="/games" className="mb-7 inline-flex items-center gap-2 text-xs font-bold text-[#9aacc0] transition-colors hover:text-cyan-100">
+          <Link href="/games" className="mb-7 inline-flex items-center gap-2 text-xs font-bold text-vortex-muted transition-colors hover:text-vortex-red">
             <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />{ar ? 'كل الألعاب' : 'All games'}
           </Link>
           <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(260px,.8fr)]">
             <div>
-              <p className="font-mono text-[10px] font-bold tracking-[0.2em] text-cyan-200">VORTEX / {ar ? 'مركز اللعبة' : 'GAME HUB'}</p>
+              <p className="font-mono text-[10px] font-bold tracking-[0.2em] text-vortex-red">VORTEX / {ar ? 'مركز اللعبة' : 'GAME HUB'}</p>
               <h1 className="vortex-section-title mt-4 text-4xl font-black text-white md:text-6xl">{game.name}</h1>
-              <p className="mt-4 max-w-2xl text-sm leading-7 text-[#a5b7ca]">{ar ? 'استكشف تصنيفات اللعبة والعروض المنشورة من البائعين. الأسعار المعروضة يحددها البائعون.' : "Explore this game's categories and seller-published offers. Sellers set the displayed prices."}</p>
+              <p className="mt-4 max-w-2xl text-sm leading-7 text-vortex-muted">{ar ? 'استكشف تصنيفات اللعبة والعروض المنشورة من البائعين. الأسعار المعروضة يحددها البائعون.' : "Explore this game's categories and seller-published offers. Sellers set the displayed prices."}</p>
               <div className="mt-6 flex flex-wrap gap-2 text-xs">
-                <span className="rounded-lg border border-violet-200/20 bg-[#211f37] px-3 py-2 font-semibold text-violet-100">{ar ? `${categoryList.length} تصنيفات` : `${categoryList.length} categories`}</span>
-                <span className="rounded-lg border border-lime-200/20 bg-[#1d281b] px-3 py-2 font-semibold text-lime-100">{ar ? `${listings.length} عروض منشورة` : `${listings.length} published offers`}</span>
+                <span className="rounded-lg border border-vortex-border-strong bg-vortex-black-3 px-3 py-2 font-semibold text-vortex-white">{ar ? `${categoryList.length} تصنيفات` : `${categoryList.length} categories`}</span>
+                <span className="rounded-lg border border-vortex-border-strong bg-vortex-black-3 px-3 py-2 font-semibold text-vortex-yellow">{ar ? `${listings.length} عروض منشورة` : `${listings.length} published offers`}</span>
               </div>
             </div>
-            <div className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-white/10 bg-[#101a27]">
-              <div className="absolute inset-0 flex items-center justify-center text-cyan-100"><Gamepad2 className="h-12 w-12" /></div>
+            <div className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-vortex-border bg-vortex-black-3">
+              <div className="absolute inset-0 flex items-center justify-center text-vortex-red"><Gamepad2 className="h-12 w-12" /></div>
               {game.imageUrl ? <GameCardImage src={game.imageUrl} alt={game.name} fit={game.imageFit} /> : null}
-              <span className="absolute bottom-3 start-3 rounded-md border border-white/15 bg-[#080d16]/85 px-2 py-1 font-mono text-[9px] font-bold tracking-[0.15em] text-cyan-100">VORTEX GAME HUB</span>
+              <span className="absolute bottom-3 start-3 rounded-md border border-vortex-border-strong bg-vortex-black/85 px-2 py-1 font-mono text-[9px] font-bold tracking-[0.15em] text-vortex-red">VORTEX GAME HUB</span>
             </div>
           </div>
         </div>
@@ -163,52 +163,52 @@ export default async function GameDetailPage({
       <div className="mx-auto max-w-7xl space-y-14 px-4 py-12 sm:px-6 md:py-16 lg:px-8">
         <section>
           <div className="mb-6 flex items-end justify-between gap-4">
-            <div><p className="font-mono text-[10px] font-bold tracking-[0.2em] text-cyan-200">{ar ? 'تصفح حسب النوع' : 'BROWSE BY TYPE'}</p><h2 className="mt-2 text-2xl font-black text-white">{ar ? 'تصنيفات اللعبة' : 'Game categories'}</h2></div>
-            <span className="rounded-lg border border-violet-200/15 bg-[#211f37] px-3 py-1.5 text-xs font-bold text-violet-100">{categoryList.length}</span>
+            <div><p className="font-mono text-[10px] font-bold tracking-[0.2em] text-vortex-red">{ar ? 'تصفح حسب النوع' : 'BROWSE BY TYPE'}</p><h2 className="mt-2 text-2xl font-black text-white">{ar ? 'تصنيفات اللعبة' : 'Game categories'}</h2></div>
+            <span className="rounded-lg border border-vortex-border bg-vortex-black-3 px-3 py-1.5 text-xs font-bold text-vortex-white">{categoryList.length}</span>
           </div>
           {categoryList.length ? (
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {categoryList.map((category, index) => (
-                <Link key={category.id} href={`/games/${game.slug}/${category.slug}`} className="group rounded-2xl border border-white/10 bg-[#111a27] p-5 transition-colors hover:border-cyan-200/35">
-                  <div className="flex items-center justify-between"><span className="flex h-10 w-10 items-center justify-center rounded-xl border border-violet-200/20 bg-[#211f37] text-violet-100"><Layers3 className="h-4 w-4" /></span><span className="font-mono text-xs font-bold text-[#62768d]">{String(index + 1).padStart(2, '0')}</span></div>
-                  <h3 className="mt-5 text-sm font-extrabold text-white group-hover:text-cyan-100">{category.name}</h3>
-                  <p className="mt-2 text-xs text-[#91a4b8]">{ar ? `${categoryCounts.get(category.id) ?? 0} عروض منشورة` : `${categoryCounts.get(category.id) ?? 0} published offers`}</p>
-                  <span className="mt-5 inline-flex items-center gap-1 text-[11px] font-bold text-cyan-100">{ar ? 'استكشف' : 'Explore'} <ArrowUpRight className="h-3 w-3 rtl:rotate-180" /></span>
+                <Link key={category.id} href={`/games/${game.slug}/${category.slug}`} className="group rounded-2xl border border-vortex-border bg-vortex-black-2 p-5 transition-colors hover:border-vortex-red/35">
+                  <div className="flex items-center justify-between"><span className="flex h-10 w-10 items-center justify-center rounded-xl border border-vortex-border-strong bg-vortex-black-3 text-vortex-white"><Layers3 className="h-4 w-4" /></span><span className="font-mono text-xs font-bold text-vortex-muted">{String(index + 1).padStart(2, '0')}</span></div>
+                  <h3 className="mt-5 text-sm font-extrabold text-white group-hover:text-vortex-red">{category.name}</h3>
+                  <p className="mt-2 text-xs text-vortex-muted">{ar ? `${categoryCounts.get(category.id) ?? 0} عروض منشورة` : `${categoryCounts.get(category.id) ?? 0} published offers`}</p>
+                  <span className="mt-5 inline-flex items-center gap-1 text-[11px] font-bold text-vortex-red">{ar ? 'استكشف' : 'Explore'} <ArrowUpRight className="h-3 w-3 rtl:rotate-180" /></span>
                 </Link>
               ))}
             </div>
           ) : (
-            <div className="rounded-2xl border border-white/10 bg-[#111a27] px-6 py-10 text-center text-sm text-[#91a4b8]">{ar ? 'لا توجد تصنيفات نشطة لهذه اللعبة حالياً.' : 'There are no active categories for this game yet.'}</div>
+            <div className="rounded-2xl border border-vortex-border bg-vortex-black-2 px-6 py-10 text-center text-sm text-vortex-muted">{ar ? 'لا توجد تصنيفات نشطة لهذه اللعبة حالياً.' : 'There are no active categories for this game yet.'}</div>
           )}
         </section>
 
         <section>
           <div className="mb-6 flex items-end justify-between gap-4">
-            <div><p className="font-mono text-[10px] font-bold tracking-[0.2em] text-violet-200">{ar ? 'عروض البائعين' : 'SELLER LISTINGS'}</p><h2 className="mt-2 text-2xl font-black text-white">{ar ? 'العروض المتاحة' : 'Available offers'}</h2><p className="mt-2 text-xs text-[#91a4b8]">{ar ? 'الأسعار بالجنيه المصري ويحددها كل بائع.' : 'Prices are in EGP and are set by each seller.'}</p></div>
-            <ShieldCheck className="hidden h-5 w-5 text-cyan-100 sm:block" aria-hidden="true" />
+            <div><p className="font-mono text-[10px] font-bold tracking-[0.2em] text-vortex-white">{ar ? 'عروض البائعين' : 'SELLER LISTINGS'}</p><h2 className="mt-2 text-2xl font-black text-white">{ar ? 'العروض المتاحة' : 'Available offers'}</h2><p className="mt-2 text-xs text-vortex-muted">{ar ? 'الأسعار بالجنيه المصري ويحددها كل بائع.' : 'Prices are in EGP and are set by each seller.'}</p></div>
+            <ShieldCheck className="hidden h-5 w-5 text-vortex-red sm:block" aria-hidden="true" />
           </div>
           {listings.length ? (
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {listings.map((listing) => (
-                <Link key={listing.id} href={`/products/${listing.id}`} className="group flex flex-col rounded-2xl border border-white/10 bg-[#111a27] p-5 transition-colors hover:border-cyan-200/35">
-                  <div className="flex items-center justify-between gap-3"><span className="rounded-md border border-cyan-200/20 bg-[#10232f] px-2.5 py-1 text-[10px] font-bold text-cyan-100">{listingTypeLabel(listing.listing_type)}</span><span className="truncate text-[11px] text-[#91a4b8]">{categoryNames.get(listing.category_id) ?? (ar ? 'اللعبة' : 'Game')}</span></div>
-                  <h3 className="mt-5 line-clamp-2 text-sm font-extrabold text-white group-hover:text-cyan-100">{listing.title}</h3>
-                  <p className="mt-2 line-clamp-2 min-h-10 text-xs leading-6 text-[#91a4b8]">{listing.description}</p>
-                  <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4"><span className="text-base font-black text-lime-100">{formatPrice(listing.price_minor, listing.currency, lang)}</span><span className="inline-flex items-center gap-1 text-[11px] font-bold text-cyan-100">{ar ? 'التفاصيل' : 'Details'} <ArrowUpRight className="h-3.5 w-3.5 rtl:rotate-180" /></span></div>
+                <Link key={listing.id} href={`/products/${listing.id}`} className="group flex flex-col rounded-2xl border border-vortex-border bg-vortex-black-2 p-5 transition-colors hover:border-vortex-red/35">
+                  <div className="flex items-center justify-between gap-3"><span className="rounded-md border border-vortex-border-strong bg-vortex-black-3 px-2.5 py-1 text-[10px] font-bold text-vortex-red">{listingTypeLabel(listing.listing_type)}</span><span className="truncate text-[11px] text-vortex-muted">{categoryNames.get(listing.category_id) ?? (ar ? 'اللعبة' : 'Game')}</span></div>
+                  <h3 className="mt-5 line-clamp-2 text-sm font-extrabold text-white group-hover:text-vortex-red">{listing.title}</h3>
+                  <p className="mt-2 line-clamp-2 min-h-10 text-xs leading-6 text-vortex-muted">{listing.description}</p>
+                  <div className="mt-5 flex items-center justify-between border-t border-vortex-border pt-4"><span className="text-base font-black text-vortex-yellow">{formatPrice(listing.price_minor, listing.currency, lang)}</span><span className="inline-flex items-center gap-1 text-[11px] font-bold text-vortex-red">{ar ? 'التفاصيل' : 'Details'} <ArrowUpRight className="h-3.5 w-3.5 rtl:rotate-180" /></span></div>
                 </Link>
               ))}
             </div>
           ) : (
-            <div className="rounded-2xl border border-white/10 bg-[#111a27] px-6 py-12 text-center">
+            <div className="rounded-2xl border border-vortex-border bg-vortex-black-2 px-6 py-12 text-center">
               <p className="text-sm font-bold text-white">{ar ? 'لا توجد عروض منشورة لهذه اللعبة حتى الآن' : 'No published offers for this game yet'}</p>
-              <p className="mx-auto mt-2 max-w-lg text-xs leading-6 text-[#91a4b8]">{ar ? 'ستظهر عروض البائعين بعد مراجعتها واعتماد نشرها. لن نعرض أسعاراً أو منتجات تجريبية.' : 'Seller offers will appear after review and approval. No sample products or prices are shown.'}</p>
+              <p className="mx-auto mt-2 max-w-lg text-xs leading-6 text-vortex-muted">{ar ? 'ستظهر عروض البائعين بعد مراجعتها واعتماد نشرها. لن نعرض أسعاراً أو منتجات تجريبية.' : 'Seller offers will appear after review and approval. No sample products or prices are shown.'}</p>
             </div>
           )}
         </section>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
-          <p className="max-w-xl text-xs leading-6 text-[#91a4b8]">{ar ? 'يتم عرض العروض النشطة فقط، وتظل الأسعار كما حددها البائع وقت العرض.' : 'Only active listings are shown; each price is the one set by its seller.'}</p>
-          <Link href="/games" className="inline-flex items-center gap-2 text-xs font-bold text-cyan-100 transition-colors hover:text-lime-100">{ar ? 'العودة إلى دليل الألعاب' : 'Back to game directory'} <ArrowUpRight className="h-4 w-4 rtl:rotate-180" /></Link>
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-vortex-border pt-6">
+          <p className="max-w-xl text-xs leading-6 text-vortex-muted">{ar ? 'يتم عرض العروض النشطة فقط، وتظل الأسعار كما حددها البائع وقت العرض.' : 'Only active listings are shown; each price is the one set by its seller.'}</p>
+          <Link href="/games" className="inline-flex items-center gap-2 text-xs font-bold text-vortex-red transition-colors hover:text-vortex-yellow">{ar ? 'العودة إلى دليل الألعاب' : 'Back to game directory'} <ArrowUpRight className="h-4 w-4 rtl:rotate-180" /></Link>
         </div>
       </div>
     </main>
