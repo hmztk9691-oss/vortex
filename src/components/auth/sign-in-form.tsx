@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from 'react';
 import { useLocale } from 'next-intl';
-import { useRouter } from '@/i18n/navigation';
+import { Link, useRouter } from '@/i18n/navigation';
 import { Eye, EyeOff, LockKeyhole, Mail } from 'lucide-react';
 
 type ApiError = { error?: string };
@@ -178,7 +178,11 @@ export function SignInForm() {
           </button>
         </form>
 
-        <p className="mt-6 text-center text-xs leading-6 text-vortex-muted">{copy.disabled}</p>
+        <div className="mt-6 space-y-3 text-center text-xs leading-6 text-vortex-muted">
+          <p><Link href="/forgot-password" className="font-semibold text-vortex-red">{isArabic ? 'نسيت كلمة المرور؟' : 'Forgot password?'}</Link></p>
+          <p>{isArabic ? 'ليس لديك حساب؟' : "Don't have an account?"} <Link href="/register" className="font-semibold text-vortex-red">{isArabic ? 'إنشاء حساب' : 'Create account'}</Link></p>
+          <p>{copy.disabled}</p>
+        </div>
       </section>
     </main>
   );

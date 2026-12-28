@@ -13,6 +13,7 @@ import { createClient } from '@/lib/supabase/server';
 const signUpSchema = z.object({
   email: z.string().trim().toLowerCase().email().max(254),
   password: z.string().min(12).max(72).refine((value) => new TextEncoder().encode(value).byteLength <= 72),
+  locale: z.enum(['ar', 'en']).default('en'),
 }).strict();
 
 export async function POST(request: NextRequest) {
@@ -46,9 +47,12 @@ export async function POST(request: NextRequest) {
 
   try {
     const supabase = await createClient();
+    const origin = process.env.APP_ORIGIN || request.nextUrl.origin;
+    const redirectTo = new URL('/auth/callback?next=' + encodeURIComponent('/' + parsed.data.locale + '/'), origin).toString();
     const { error } = await supabase.auth.signUp({
       email: parsed.data.email,
       password: parsed.data.password,
+      options: { emailRedirectTo: redirectTo },
     });
 
     if (error) {
