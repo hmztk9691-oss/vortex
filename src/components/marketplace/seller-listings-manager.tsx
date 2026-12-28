@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { Plus, Save, Tag } from 'lucide-react';
 
 type GameOption = { id: string; name: string };
-type CategoryOption = { id: string; game_id: string; name: string };
+type CategoryOption = { id: string; game_id: string; name: string; slug: string };
 type SellerListing = {
   id: string;
   title: string;
@@ -34,7 +34,6 @@ export function SellerListingsManager({ locale, games, categories, listings, lis
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [price, setPrice] = useState('');
-  const [listingType, setListingType] = useState<'GAME_TOPUP' | 'DIGITAL_ITEM' | 'SERVICE'>('GAME_TOPUP');
   const [busy, setBusy] = useState(false);
   const [editing, setEditing] = useState<string | null>(null);
   const [editPrice, setEditPrice] = useState('');
@@ -44,6 +43,12 @@ export function SellerListingsManager({ locale, games, categories, listings, lis
     () => categories.filter((category) => category.game_id === gameId),
     [categories, gameId],
   );
+  const listingType = useMemo(() => {
+    const slug = categories.find((category) => category.id === categoryId)?.slug;
+    if (slug === 'top-ups') return 'GAME_TOPUP' as const;
+    if (slug === 'gaming-services') return 'SERVICE' as const;
+    return 'DIGITAL_ITEM' as const;
+  }, [categories, categoryId]);
 
   const money = (minor: number, currency = 'EGP') =>
     new Intl.NumberFormat(ar ? 'ar-EG' : 'en-EG', {
@@ -156,11 +161,12 @@ export function SellerListingsManager({ locale, games, categories, listings, lis
           </label>
           <label className="block text-xs text-vortex-muted">
             {ar ? 'نوع العرض' : 'Listing type'}
-            <select value={listingType} onChange={(event) => setListingType(event.target.value as typeof listingType)} className="mt-2 h-11 w-full rounded-lg border border-white/10 bg-black/40 px-3 text-sm text-white">
+            <select value={listingType} disabled className="mt-2 h-11 w-full rounded-lg border border-white/10 bg-black/40 px-3 text-sm text-white disabled:opacity-70">
               <option value="GAME_TOPUP">{ar ? 'شحن ألعاب' : 'Game top-up'}</option>
-              <option value="DIGITAL_ITEM">{ar ? 'عنصر رقمي' : 'Digital item'}</option>
+              <option value="DIGITAL_ITEM">{ar ? 'منتج رقمي' : 'Digital product'}</option>
               <option value="SERVICE">{ar ? 'خدمة ألعاب' : 'Gaming service'}</option>
             </select>
+            <span className="mt-1 block text-[10px] text-vortex-muted">{ar ? 'يُحدد النوع تلقائياً حسب التصنيف المختار.' : 'Listing type is determined by the selected category.'}</span>
           </label>
           <label className="block text-xs text-vortex-muted">
             {ar ? 'السعر بالجنيه المصري' : 'Price in EGP'}
