@@ -47,7 +47,7 @@ export async function SellerCenterPage({ locale, section = 'dashboard' }: { loca
   const allowed = Boolean(auth && auth.role === 'seller');
 
   let games: { id: string; name: string }[] = [];
-  let categories: { id: string; game_id: string; name: string }[] = [];
+  let categories: { id: string; game_id: string; name: string; slug: string }[] = [];
   let listings: SellerListingRow[] = [];
   let listingsUnavailable = false;
   let sellerOrders: SellerOrderRow[] = [];
@@ -58,7 +58,7 @@ export async function SellerCenterPage({ locale, section = 'dashboard' }: { loca
     const supabase = await createClient();
     const [gameResult, categoryResult, listingResult] = await Promise.all([
       supabase.from('games').select('id, name').eq('is_active', true).order('name', { ascending: true }),
-      supabase.from('categories').select('id, game_id, name').eq('is_active', true).order('name', { ascending: true }),
+      supabase.from('categories').select('id, game_id, name, slug').eq('is_active', true).order('name', { ascending: true }),
       supabase.from('listings').select('id, title, description, price_minor, currency, status, created_at, games(name), categories(name)').eq('seller_id', auth.userId).order('created_at', { ascending: false }).limit(100),
     ]);
     if (!gameResult.error) games = gameResult.data ?? [];
