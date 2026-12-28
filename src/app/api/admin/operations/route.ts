@@ -66,7 +66,7 @@ export async function GET(request: NextRequest) {
         .from('payment_verification_events')
         .select('id, submission_id, reviewer_id, decision, received_amount_minor, currency, internal_note, created_at')
         .in('submission_id', ids)
-        .order('created_at', { ascending: true })
+        .order('created_at', { ascending: false })
         .limit(500);
       if (eventsError) {
         console.error('[admin.operations.payment_events] query failed', { code: eventsError.code });
@@ -85,7 +85,7 @@ export async function GET(request: NextRequest) {
           return {
             ...safeRecord,
             receipt_available: Boolean(receipt_object_path),
-            verification_events: bySubmission.get(String(record.id)) ?? [],
+            verification_events: (bySubmission.get(String(record.id)) ?? []).reverse(),
           };
         }),
       }, { headers: NO_STORE });
@@ -97,7 +97,7 @@ export async function GET(request: NextRequest) {
         .from('order_dispute_events')
         .select('id, dispute_id, event_type, visibility, actor_id, body, metadata, created_at')
         .in('dispute_id', ids)
-        .order('created_at', { ascending: true })
+        .order('created_at', { ascending: false })
         .limit(1000);
       if (eventsError) {
         console.error('[admin.operations.dispute_events] query failed', { code: eventsError.code });
@@ -114,7 +114,7 @@ export async function GET(request: NextRequest) {
           const record = item as Record<string, unknown>;
           return {
             ...record,
-            events: byDispute.get(String(record.id)) ?? [],
+            events: (byDispute.get(String(record.id)) ?? []).reverse(),
           };
         }),
       }, { headers: NO_STORE });
