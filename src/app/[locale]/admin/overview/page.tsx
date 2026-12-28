@@ -1,4 +1,5 @@
 import { getLocale } from 'next-intl/server';
+import { requireAdmin } from '@/lib/auth/authorization';
 import { Link } from '@/i18n/navigation';
 import { ArrowUpRight, ShieldCheck, Activity, Package, CreditCard, ShoppingBag, Users, Wallet } from 'lucide-react';
 
@@ -14,6 +15,7 @@ const destinations = [
 
 export default async function AdminOverviewPage() {
   const locale = await getLocale();
+  await requireAdmin(locale);
   const ar = locale === 'ar';
   const copy = ar ? {
     eyebrow: 'مساحة الإدارة / نظرة عامة',
