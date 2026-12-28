@@ -61,7 +61,7 @@ export async function PopularGames() {
           </div>
           <Link
             href="/games"
-            className="hidden items-center gap-2 rounded-lg border border-violet-300/20 bg-vortex-black-3 px-4 py-2.5 text-xs font-bold text-vortex-white transition-colors hover:border-vortex-red/40 sm:inline-flex"
+            className="hidden items-center gap-2 rounded-lg border border-vortex-border-strong bg-vortex-black-3 px-4 py-2.5 text-xs font-bold text-vortex-white transition-colors hover:border-vortex-red/40 sm:inline-flex"
           >
             {t('viewAll')} <ArrowRight className="h-4 w-4 rtl:rotate-180" />
           </Link>
@@ -81,7 +81,7 @@ export async function PopularGames() {
         )}
         <Link
           href="/games"
-          className="mt-6 inline-flex items-center gap-2 rounded-lg border border-violet-300/20 bg-vortex-black-3 px-4 py-3 text-xs font-bold text-vortex-white sm:hidden"
+          className="mt-6 inline-flex items-center gap-2 rounded-lg border border-vortex-border-strong bg-vortex-black-3 px-4 py-3 text-xs font-bold text-vortex-white sm:hidden"
         >
           {t('viewAll')} <ArrowRight className="h-4 w-4 rtl:rotate-180" />
         </Link>
