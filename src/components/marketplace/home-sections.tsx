@@ -64,10 +64,10 @@ const copy = {
 } as const;
 
 const accents = {
-  cyan: 'border-cyan-300/20 bg-vortex-black-3 text-vortex-red group-hover:border-vortex-red/50',
-  lime: 'border-lime-300/20 bg-vortex-black-3 text-vortex-yellow group-hover:border-vortex-border-strong50',
-  violet: 'border-violet-300/20 bg-vortex-black-3 text-vortex-white group-hover:border-vortex-border-strong50',
-  coral: 'border-rose-300/20 bg-vortex-black-2 text-vortex-red group-hover:border-vortex-red/50',
+  cyan: 'border-vortex-red/25 bg-vortex-black-3 text-vortex-red group-hover:border-vortex-red/50',
+  lime: 'border-vortex-border-strong bg-vortex-black-3 text-vortex-yellow group-hover:border-vortex-red/40',
+  violet: 'border-vortex-border-strong bg-vortex-black-3 text-vortex-white group-hover:border-vortex-red/40',
+  coral: 'border-vortex-red/20 bg-vortex-black-2 text-vortex-red group-hover:border-vortex-red/50',
 };
 
 function SectionHeader({ eyebrow, title, description }: { eyebrow: string; title: string; description: string }) {
@@ -162,7 +162,7 @@ export function HomeSections({ locale }: { locale: string }) {
             <CircleHelp className="h-6 w-6 text-vortex-white" aria-hidden="true" />
             <h2 className="mt-5 text-lg font-bold text-white">{t.help}</h2>
             <p className="mt-2 max-w-xl text-sm leading-7 text-vortex-muted">{t.helpDescription}</p>
-            <Link href="/help" className="mt-6 inline-flex h-11 items-center gap-2 rounded-xl border border-vortex-border-strong bg-vortex-black-2 px-5 text-sm font-semibold text-vortex-white transition-colors hover:border-violet-100/40">
+            <Link href="/help" className="mt-6 inline-flex h-11 items-center gap-2 rounded-xl border border-vortex-border-strong bg-vortex-black-2 px-5 text-sm font-semibold text-vortex-white transition-colors hover:border-vortex-red/40">
               {t.helpAction} <ArrowUpRight className="h-4 w-4 rtl:rotate-180" />
             </Link>
           </div>
