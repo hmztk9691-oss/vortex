@@ -162,26 +162,26 @@ function ListingCard({ listing, lang }: { listing: PublicListing; lang: 'ar' | '
       : (lang === 'ar' ? 'خدمة ألعاب' : 'Gaming service');
 
   return (
-    <Link href={`/products/${listing.id}`} className="vortex-card group block p-4 transition-colors hover:border-vortex-red/40">
+    <Link href={`/products/${listing.id}`} className="group block rounded-2xl border border-white/10 bg-[#111a27] p-5 transition-colors hover:border-cyan-200/35">
       <div className="flex items-center justify-between gap-3">
-        <span className="rounded-full border border-white/10 px-2.5 py-1 text-[10px] text-vortex-muted">{typeLabel}</span>
-        <span className="text-xs text-vortex-muted">{listing.games?.name ?? listing.categories?.name ?? 'VORTEX'}</span>
+        <span className="rounded-md border border-cyan-200/20 bg-[#10232f] px-2.5 py-1 text-[10px] font-bold text-cyan-100">{typeLabel}</span>
+        <span className="text-xs text-[#91a4b8]">{listing.games?.name ?? listing.categories?.name ?? 'VORTEX'}</span>
       </div>
-      <h3 className="mt-4 line-clamp-2 text-sm font-bold text-white group-hover:text-vortex-red">{listing.title}</h3>
-      <p className="mt-2 line-clamp-2 min-h-10 text-xs leading-5 text-vortex-muted">{listing.description}</p>
-      <div className="mt-4 flex items-center justify-between border-t border-white/[0.07] pt-3">
-        <span className="text-sm font-bold text-white">{price}</span>
-        <span className="text-[11px] font-semibold text-vortex-red">{lang === 'ar' ? 'عرض التفاصيل' : 'View details'}</span>
+      <h3 className="mt-5 line-clamp-2 text-sm font-extrabold text-white group-hover:text-cyan-100">{listing.title}</h3>
+      <p className="mt-2 line-clamp-2 min-h-10 text-xs leading-6 text-[#91a4b8]">{listing.description}</p>
+      <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
+        <span className="text-base font-black text-lime-100">{price}</span>
+        <span className="text-[11px] font-bold text-cyan-100">{lang === 'ar' ? 'عرض التفاصيل' : 'View details'}</span>
       </div>
     </Link>
   );
 }
 
 function SectionHeading({eyebrow,title,description}:{eyebrow:string;title:string;description:string}) {
-  return <div className="mb-5"><p className="tech-label text-vortex-red">{eyebrow}</p><h2 className="vortex-section-title mt-3 text-xl font-bold text-white">{title}</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-vortex-muted">{description}</p></div>;
+  return <div className="mb-5"><p className="font-mono text-[10px] font-bold tracking-[0.2em] text-cyan-200">{eyebrow}</p><h2 className="vortex-section-title mt-3 text-xl font-black text-white">{title}</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-[#9aacc0]">{description}</p></div>;
 }
 function EmptyPanel({title,description}:{title:string;description:string}) {
-  return <div className="vortex-card px-5 py-10 text-center"><div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-white/[0.04]"><ClipboardList className="h-5 w-5 text-vortex-muted"/></div><h3 className="text-sm font-semibold text-white">{title}</h3><p className="mx-auto mt-2 max-w-md text-xs leading-5 text-vortex-muted">{description}</p></div>;
+  return <div className="rounded-2xl border border-white/10 bg-[#111a27] px-5 py-10 text-center"><div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-white/[0.04]"><ClipboardList className="h-5 w-5 text-vortex-muted"/></div><h3 className="text-sm font-semibold text-white">{title}</h3><p className="mx-auto mt-2 max-w-md text-xs leading-5 text-vortex-muted">{description}</p></div>;
 }
 function Metric({label,help}:{label:string;help:string}) {
   return <div className="vortex-card p-4"><p className="text-xs text-vortex-muted">{label}</p><p className="mt-3 font-display text-2xl font-black text-white">—</p><p className="mt-2 text-[11px] leading-4 text-vortex-muted">{help}</p></div>;
@@ -334,15 +334,15 @@ export async function StoreSectionPage({locale,segments,searchQuery = ''}:Props)
     return <StorePageExperience locale={locale} segments={segments} />;
   }
 
-  return <div className="min-h-[70vh]">
-    <section className="page-intro bg-grid-dots">
+  return <div className="min-h-[70vh] bg-[#080d16]">
+    <section className="border-b border-white/10 bg-[#0d1724]">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
-        <p className="tech-label mb-3 text-vortex-red">{pageEyebrow}</p>
+        <p className="mb-3 font-mono text-[10px] font-bold tracking-[0.2em] text-cyan-200">{pageEyebrow}</p>
         <h1 className="vortex-section-title font-display text-4xl font-black text-white md:text-6xl">{title}</h1>
-        <p className="mt-4 max-w-2xl text-sm leading-7 text-vortex-muted md:text-base">{description}</p>
+        <p className="mt-4 max-w-2xl text-sm leading-7 text-[#a5b7ca] md:text-base">{description}</p>
         {['marketplace','search'].includes(key) && <form action={`/${lang}/search`} method="get" className="mt-7 flex max-w-xl gap-2">
-          <input name="q" defaultValue={isSearch ? normalizedQuery : undefined} maxLength={80} aria-label={tr('Search games, products or sellers','ابحث عن الألعاب أو المنتجات أو البائعين')} placeholder={tr('Search games, products or sellers','ابحث عن الألعاب أو المنتجات أو البائعين')} className="h-12 min-w-0 flex-1 rounded-lg border border-white/10 bg-black/40 px-4 text-sm text-white outline-none focus:border-vortex-red"/>
-          <button className="vortex-button-primary h-12"><Search className="me-2 inline h-4 w-4"/>{tr('Search','بحث')}</button>
+          <input name="q" defaultValue={isSearch ? normalizedQuery : undefined} maxLength={80} aria-label={tr('Search games, products or sellers','ابحث عن الألعاب أو المنتجات أو البائعين')} placeholder={tr('Search games, products or sellers','ابحث عن الألعاب أو المنتجات أو البائعين')} className="h-12 min-w-0 flex-1 rounded-xl border border-white/10 bg-[#111c2a] px-4 text-sm text-white outline-none placeholder:text-[#8295aa] focus:border-cyan-200/50"/>
+          <button className="h-12 rounded-xl border border-cyan-200/30 bg-cyan-200 px-5 text-sm font-extrabold text-[#08121a] transition-colors hover:bg-lime-200"><Search className="me-2 inline h-4 w-4"/>{tr('Search','بحث')}</button>
         </form>}
       </div>
     </section>
@@ -360,8 +360,8 @@ export async function StoreSectionPage({locale,segments,searchQuery = ''}:Props)
       </section>}
 
       {isCollection && <>
-        <div className="flex flex-wrap gap-2">{(ar ? [['الكل','/marketplace'],['الحسابات','/categories/digital-accounts'],['الشحن','/categories/top-ups'],['العناصر','/categories/items'],['الخدمات','/categories/gaming-services']] : [['All','/marketplace'],['Accounts','/categories/digital-accounts'],['Top-ups','/categories/top-ups'],['Items','/categories/items'],['Services','/categories/gaming-services']]).map(([item,href],index)=><Link key={href} href={href} className={`rounded-full border px-4 py-2 text-xs transition-colors ${index===0?'border-vortex-red/50 bg-vortex-red/10 text-white':'border-white/10 text-vortex-muted hover:border-vortex-red/40 hover:text-white'}`}>{item}</Link>)}</div>
-        <section><SectionHeading eyebrow={tr('BROWSE MARKETPLACE','تصفح السوق')} title={tr('Explore categories','استكشف التصنيفات')} description={tr('Browse real category groups and the active seller listings published within each one.','تصفح مجموعات التصنيفات وعروض البائعين النشطة المنشورة داخل كل تصنيف.')}/><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{categories[lang].map(([name,desc,slug],i)=><Link key={slug} href={`/categories/${slug}`} className="vortex-card group p-5"><span className="font-display text-sm font-bold text-vortex-red">0{i+1}</span><h2 className="mt-5 font-semibold text-white group-hover:text-vortex-red">{name}</h2><p className="mt-2 text-sm leading-6 text-vortex-muted">{desc}</p><p className="mt-5 tech-label text-vortex-muted">{tr('EXPLORE CATEGORY →','استكشف التصنيف ←')}</p></Link>)}</div></section>
+        <div className="flex flex-wrap gap-2">{(ar ? [['الكل','/marketplace'],['الحسابات','/categories/digital-accounts'],['الشحن','/categories/top-ups'],['العناصر','/categories/items'],['الخدمات','/categories/gaming-services']] : [['All','/marketplace'],['Accounts','/categories/digital-accounts'],['Top-ups','/categories/top-ups'],['Items','/categories/items'],['Services','/categories/gaming-services']]).map(([item,href],index)=><Link key={href} href={href} className={`rounded-lg border px-4 py-2 text-xs font-bold transition-colors ${index===0?'border-cyan-200/25 bg-[#10232f] text-cyan-100':'border-white/10 bg-[#111a27] text-[#9aacc0] hover:border-violet-200/30 hover:text-white'}`}>{item}</Link>)}</div>
+        <section><SectionHeading eyebrow={tr('BROWSE MARKETPLACE','تصفح السوق')} title={tr('Explore categories','استكشف التصنيفات')} description={tr('Browse real category groups and the active seller listings published within each one.','تصفح مجموعات التصنيفات وعروض البائعين النشطة المنشورة داخل كل تصنيف.')}/><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{categories[lang].map(([name,desc,slug],i)=><Link key={slug} href={`/categories/${slug}`} className="group rounded-2xl border border-white/10 bg-[#111a27] p-5 transition-colors hover:border-violet-200/30"><span className="font-display text-sm font-bold text-vortex-red">0{i+1}</span><h2 className="mt-5 font-semibold text-white group-hover:text-vortex-red">{name}</h2><p className="mt-2 text-sm leading-6 text-vortex-muted">{desc}</p><p className="mt-5 tech-label text-vortex-muted">{tr('EXPLORE CATEGORY →','استكشف التصنيف ←')}</p></Link>)}</div></section>
         {catalogFailed
           ? <div role="alert" className="vortex-card p-7 text-center text-sm leading-6 text-vortex-muted">{tr('Marketplace listings could not be loaded. Please try again later.','تعذر تحميل عروض السوق. حاول مرة أخرى لاحقاً.')}</div>
           : publicListings.length > 0
@@ -468,7 +468,7 @@ export async function StoreSectionPage({locale,segments,searchQuery = ''}:Props)
         {!['earnings','payouts','orders','products'].includes(sellerSection) && <EmptyPanel title={tr('Seller workspace ready','مساحة البائع جاهزة')} description={tr('This section will load seller-owned records and expose only actions authorized for your account.','سيعرض هذا القسم سجلات متجرك، ولن يتيح إلا الإجراءات المصرح بها لحسابك.')}/>}
       </>}
 
-      {isDetail && <div className="grid gap-4 lg:grid-cols-3"><article className="vortex-card p-6 lg:col-span-2"><p className="tech-label text-vortex-red">{tr('DETAIL PAGE','تفاصيل العنصر')}</p><h2 className="mt-3 text-xl font-bold text-white">{title}</h2><p className="mt-3 text-sm leading-7 text-vortex-muted">{tr('This route is prepared for a validated database record. Published content, seller identity, availability and purchase terms will be loaded from the server.','هذه الصفحة مجهزة لعرض سجل موثوق من قاعدة البيانات. سيتم تحميل المحتوى المنشور وهوية البائع والتوفر وشروط الشراء من الخادم.')}</p><div className="mt-6 grid gap-3 sm:grid-cols-2">{(ar?['نظرة عامة','تفاصيل العرض','بيانات البائع','الشروط والتنفيذ']:['Overview','Listing details','Seller information','Terms and fulfilment']).map(label=><div key={label} className="rounded-lg border border-white/10 p-4"><p className="text-sm font-semibold text-white">{label}</p><p className="mt-2 text-xs text-vortex-muted">{tr('Content section reserved','هذا القسم مخصص لبيانات العنصر')}</p></div>)}</div></article><aside className="vortex-card h-fit p-6"><ShieldCheck className="h-5 w-5 text-vortex-red"/><h3 className="mt-3 font-semibold text-white">{tr('Marketplace safeguards','ضوابط حماية السوق')}</h3><ul className="mt-4 space-y-3 text-xs leading-5 text-vortex-muted">{(ar?['العروض المنشورة فقط','التحقق من ملكية البائع','التحقق من الطلب على الخادم','تسجيل تغييرات الحالة']:['Published records only','Seller ownership checks','Server-side order validation','Audited status changes']).map(item=><li key={item}>— {item}</li>)}</ul></aside></div>}
+      {isDetail && <div className="grid gap-4 lg:grid-cols-3"><article className="vortex-card p-6 lg:col-span-2"><p className="font-mono text-[10px] font-bold tracking-[0.18em] text-cyan-200">{tr('DETAIL PAGE','تفاصيل العنصر')}</p><h2 className="mt-3 text-xl font-bold text-white">{title}</h2><p className="mt-3 text-sm leading-7 text-vortex-muted">{tr('This route is prepared for a validated database record. Published content, seller identity, availability and purchase terms will be loaded from the server.','هذه الصفحة مجهزة لعرض سجل موثوق من قاعدة البيانات. سيتم تحميل المحتوى المنشور وهوية البائع والتوفر وشروط الشراء من الخادم.')}</p><div className="mt-6 grid gap-3 sm:grid-cols-2">{(ar?['نظرة عامة','تفاصيل العرض','بيانات البائع','الشروط والتنفيذ']:['Overview','Listing details','Seller information','Terms and fulfilment']).map(label=><div key={label} className="rounded-lg border border-white/10 p-4"><p className="text-sm font-semibold text-white">{label}</p><p className="mt-2 text-xs text-vortex-muted">{tr('Content section reserved','هذا القسم مخصص لبيانات العنصر')}</p></div>)}</div></article><aside className="vortex-card h-fit p-6"><ShieldCheck className="h-5 w-5 text-vortex-red"/><h3 className="mt-3 font-semibold text-white">{tr('Marketplace safeguards','ضوابط حماية السوق')}</h3><ul className="mt-4 space-y-3 text-xs leading-5 text-vortex-muted">{(ar?['العروض المنشورة فقط','التحقق من ملكية البائع','التحقق من الطلب على الخادم','تسجيل تغييرات الحالة']:['Published records only','Seller ownership checks','Server-side order validation','Audited status changes']).map(item=><li key={item}>— {item}</li>)}</ul></aside></div>}
 
       {!isGames && !isCollection && !isAuth && !isCart && !isCheckout && !isBuyerArea && !isDetail && !isSellerArea && <div className="grid gap-3 md:grid-cols-3">{[[tr('Secure by design','مصمم مع مراعاة الأمان'),ShieldCheck],[tr('Built for gamers','صُمم للاعبين'),Users],[tr('Focused performance','أداء سريع'),Zap]].map(([label,Icon])=>{const Glyph=Icon as typeof ShieldCheck;return <div key={String(label)} className="vortex-card p-5"><Glyph className="h-5 w-5 text-vortex-red"/><h2 className="mt-4 font-semibold text-white">{String(label)}</h2><p className="mt-2 text-sm leading-6 text-vortex-muted">{tr('This section is prepared for its future data and authenticated workflow.','هذا القسم مجهز لبياناته المستقبلية وإجراءاته التي تتطلب تسجيل الدخول.')}</p></div>})}</div>}
 
