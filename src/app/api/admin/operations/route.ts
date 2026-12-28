@@ -58,7 +58,61 @@ export async function GET(request: NextRequest) {
       console.error('[admin.operations.read] query failed', { type, code: errorCode });
       return NextResponse.json({ error: 'Unable to load this operations queue.' }, { status: 503, headers: NO_STORE });
     }
-    return NextResponse.json({ data: data ?? [] }, { headers: NO_STORE });
+
+    const records = data ?? [];
+    if (type === 'payments' && records.length > 0) {
+      const ids = records.map((item) => (item as { id: string }).id);
+      const { data: events, error: eventsError } = await supabase
+        .from('payment_verification_events')
+        .select('id, submission_id, reviewer_id, decision, received_amount_minor, currency, internal_note, created_at')
+        .in('submission_id', ids)
+        .order('created_at', { ascending: true })
+        .limit(500);
+      if (eventsError) {
+        console.error('[admin.operations.payment_events] query failed', { code: eventsError.code });
+        return NextResponse.json({ error: 'Unable to load payment verification history.' }, { status: 503, headers: NO_STORE });
+      }
+      const bySubmission = new Map<string, typeof events>();
+      for (const event of events ?? []) {
+        const current = bySubmission.get(event.submission_id) ?? [];
+        current.push(event);
+        bySubmission.set(event.submission_id, current);
+      }
+      return NextResponse.json({
+        data: records.map((item) => ({
+          ...item,
+          verification_events: bySubmission.get((item as { id: string }).id) ?? [],
+        })),
+      }, { headers: NO_STORE });
+    }
+
+    if (type === 'disputes' && records.length > 0) {
+      const ids = records.map((item) => (item as { id: string }).id);
+      const { data: events, error: eventsError } = await supabase
+        .from('order_dispute_events')
+        .select('id, dispute_id, event_type, visibility, actor_id, body, metadata, created_at')
+        .in('dispute_id', ids)
+        .order('created_at', { ascending: true })
+        .limit(1000);
+      if (eventsError) {
+        console.error('[admin.operations.dispute_events] query failed', { code: eventsError.code });
+        return NextResponse.json({ error: 'Unable to load dispute history.' }, { status: 503, headers: NO_STORE });
+      }
+      const byDispute = new Map<string, typeof events>();
+      for (const event of events ?? []) {
+        const current = byDispute.get(event.dispute_id) ?? [];
+        current.push(event);
+        byDispute.set(event.dispute_id, current);
+      }
+      return NextResponse.json({
+        data: records.map((item) => ({
+          ...item,
+          events: byDispute.get((item as { id: string }).id) ?? [],
+        })),
+      }, { headers: NO_STORE });
+    }
+
+    return NextResponse.json({ data: records }, { headers: NO_STORE });
   } catch (error) {
     console.error('[admin.operations.read] request failed', { type, name: error instanceof Error ? error.name : 'UnknownError' });
     return NextResponse.json({ error: 'Unable to load this operations queue.' }, { status: 503, headers: NO_STORE });
