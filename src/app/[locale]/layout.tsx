@@ -29,6 +29,8 @@ export async function generateMetadata({
       template: `%s | ${t('appName')}`,
     },
     description: t('tagline'),
+    manifest: '/manifest.webmanifest',
+    appleWebApp: { capable: true, title: 'VORTEX', statusBarStyle: 'black-translucent' },
   };
 }
 
