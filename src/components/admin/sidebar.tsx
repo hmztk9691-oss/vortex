@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 import type { LucideIcon } from 'lucide-react';
 import {
   LayoutDashboard, Users, Store, FileText, Package, Tags,
-  Gamepad2, ShoppingCart, CreditCard, RotateCcw, AlertTriangle,
+  Gamepad2, ShoppingCart, CreditCard, RotateCcw, AlertTriangle, Star,
   Percent, Wallet, Ticket, ShieldCheck, Headset, ScrollText,
   BarChart3, Settings,
 } from 'lucide-react';
@@ -37,6 +37,7 @@ const sections: AdminNavSection[] = [
     group: 'transactions',
     items: [
       { key: 'orders', href: '/admin/orders', icon: ShoppingCart },
+      { key: 'reviews', href: '/admin/reviews', icon: Star },
       { key: 'payments', href: '/admin/payments', icon: CreditCard },
       { key: 'refunds', href: '/admin/refunds', icon: RotateCcw },
       { key: 'disputes', href: '/admin/disputes', icon: AlertTriangle },
