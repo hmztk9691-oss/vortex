@@ -141,7 +141,7 @@ export default async function OrderDetailPage({
             enabled={process.env.ORDER_CREATION_ENABLED === 'true'}
             locale={ar ? 'ar' : 'en'}
           />
-          {(isBuyer || isSeller) && <OrderDisputePanel orderId={order.id} userId={auth.userId} locale={ar ? 'ar' : 'en'} />}
+          {(isBuyer || isSeller) && <OrderDisputePanel orderId={order.id} userId={auth.userId} locale={ar ? 'ar' : 'en'} isBuyer={isBuyer} totalMinor={order.total_price_minor} currency={order.currency} />}
           {order.status === 'PENDING_PAYMENT' && isBuyer && (
             <ManualPaymentForm orderId={order.id} totalMinor={order.total_price_minor} locale={ar ? 'ar' : 'en'} />
           )}
