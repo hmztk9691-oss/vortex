@@ -29,7 +29,7 @@ export async function Hero() {
             {t('heroSubtitle')}
           </p>
 
-          <form action={`/${locale}/search`} method="get" className="mb-5 flex max-w-xl flex-col gap-2 sm:flex-row">
+          <form action={\`/\${locale}/search\`} method="get" className="mb-5 flex max-w-xl flex-col gap-2 sm:flex-row">
             <div className="glass relative min-w-0 flex-1 rounded-xl">
               <Search className="pointer-events-none absolute start-4 top-1/2 h-4 w-4 -translate-y-1/2 text-vortex-muted" />
               <input
@@ -69,14 +69,12 @@ export async function Hero() {
             </div>
 
             <div className="relative mb-5 overflow-hidden rounded-xl border border-white/10 bg-vortex-black-3">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="https://cdn.cloudflare.steamstatic.com/steam/apps/730/library_hero.jpg"
-                alt={locale === 'ar' ? 'صورة لعبة كاونتر سترايك ٢' : 'Counter-Strike 2 game artwork'}
-                className="aspect-[16/8] w-full object-cover"
-                loading="eager"
-                decoding="async"
-              />
+              <div
+                aria-hidden="true"
+                className="flex aspect-[16/8] w-full items-center justify-center bg-gradient-to-br from-vortex-red/20 via-vortex-black-3 to-vortex-black"
+              >
+                <span className="brand-wordmark text-4xl text-white/90 md:text-5xl">VORTEX</span>
+              </div>
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
               <div className="absolute inset-x-4 bottom-4">
                 <span className="text-[10px] font-bold tracking-[0.2em] text-vortex-red">{t("heroDiscoverGames")}</span>
