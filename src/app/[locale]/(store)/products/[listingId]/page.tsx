@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { ArrowLeft, BadgeCheck, Gamepad2, Layers3, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, BadgeCheck, Gamepad2, Layers3, ShieldCheck, Star } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/supabase/config';
@@ -104,6 +104,31 @@ export default async function ProductDetailPage({
     );
   }
   if (!game || !category) notFound();
+
+  const [{ count: reviewCount, error: reviewCountError }, { data: recentReviews, error: reviewsError }] = await Promise.all([
+    supabase
+      .from('reviews')
+      .select('id', { count: 'exact', head: true })
+      .eq('seller_id', row.seller_id)
+      .eq('is_published', true),
+    supabase
+      .from('reviews')
+      .select('id, rating, body, created_at')
+      .eq('seller_id', row.seller_id)
+      .eq('is_published', true)
+      .order('created_at', { ascending: false })
+      .limit(5),
+  ]);
+
+  if (reviewCountError || reviewsError) {
+    console.error('[product.detail] seller reviews query failed', {
+      countCode: reviewCountError?.code,
+      reviewsCode: reviewsError?.code,
+    });
+  }
+
+  const publishedReviewCount = reviewCountError ? null : (reviewCount ?? 0);
+  const sellerReviewRows = reviewsError ? [] : (recentReviews ?? []);
 
   const typeLabel =
     row.listing_type === 'GAME_TOPUP'
@@ -229,6 +254,63 @@ export default async function ProductDetailPage({
               <p className="mt-1 text-sm font-semibold text-white">{ar ? 'نشط' : 'Active'}</p>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Seller feedback */}
+      <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
+        <div className="vortex-card overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-5 sm:px-6">
+            <div>
+              <p className="tech-label text-vortex-red">{ar ? 'آراء المشترين' : 'CUSTOMER FEEDBACK'}</p>
+              <h2 className="mt-2 text-xl font-bold text-white">{ar ? 'تقييمات البائع' : 'Seller reviews'}</h2>
+            </div>
+            <span className="rounded-full border border-white/10 px-3 py-2 text-xs font-semibold text-vortex-muted">
+              {publishedReviewCount === null
+                ? (ar ? 'التقييمات غير متاحة' : 'Reviews unavailable')
+                : ar
+                  ? `${publishedReviewCount} تقييم`
+                  : `${publishedReviewCount} reviews`}
+            </span>
+          </div>
+
+          {sellerReviewRows.length > 0 ? (
+            <div className="divide-y divide-white/[0.06]">
+              {sellerReviewRows.map((review) => (
+                <article key={review.id} className="px-5 py-5 sm:px-6">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-1.5 text-vortex-red" aria-label={ar ? `التقييم ${review.rating} من 5` : `Rating: ${review.rating} out of 5`}>
+                      {Array.from({ length: 5 }, (_, index) => (
+                        <Star
+                          key={index}
+                          className={`h-3.5 w-3.5 ${index < review.rating ? 'fill-current' : 'text-white/20'}`}
+                          aria-hidden="true"
+                        />
+                      ))}
+                      <span className="ml-1 text-xs font-semibold text-white">{review.rating}/5</span>
+                    </div>
+                    <time dateTime={review.created_at} className="text-[11px] text-vortex-muted">
+                      {new Intl.DateTimeFormat(ar ? 'ar-EG' : 'en-EG', { dateStyle: 'medium' }).format(new Date(review.created_at))}
+                    </time>
+                  </div>
+                  <p className="mt-3 whitespace-pre-line text-sm leading-7 text-vortex-muted">{review.body}</p>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div className="px-5 py-10 text-center sm:px-6">
+              <p className="text-sm font-semibold text-white">
+                {reviewsError
+                  ? (ar ? 'تعذر تحميل التقييمات حالياً' : 'Reviews could not be loaded')
+                  : (ar ? 'لا توجد تقييمات منشورة بعد' : 'No published reviews yet')}
+              </p>
+              <p className="mt-2 text-xs leading-6 text-vortex-muted">
+                {ar
+                  ? 'تظهر هنا تقييمات المشترين بعد إتمام الطلبات ومراجعة نشرها.'
+                  : 'Buyer feedback appears here after completed orders and publication review.'}
+              </p>
+            </div>
+          )}
         </div>
       </section>
     </main>
