@@ -73,7 +73,23 @@ export default function AdminMfaPage() {
     if (active) setFactorId(active.id);
   }, []);
 
-  useEffect(() => { void load().catch((reason: unknown) => setError(reason instanceof Error ? reason.message : 'Unable to load MFA status.')); }, [load]);
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/auth/mfa', { credentials: 'same-origin', cache: 'no-store' })
+      .then(async (response) => {
+        const payload = await response.json().catch(() => ({})) as Status & ApiPayload;
+        if (!response.ok) throw new Error(payload.error || 'Unable to load MFA status.');
+        if (!cancelled) {
+          setStatus(payload);
+          const active = payload.factors.find((factor) => factor.status === 'unverified') ?? payload.factors.find((factor) => factor.status === 'verified');
+          if (active) setFactorId(active.id);
+        }
+      })
+      .catch((reason: unknown) => {
+        if (!cancelled) setError(reason instanceof Error ? reason.message : 'Unable to load MFA status.');
+      });
+    return () => { cancelled = true; };
+  }, []);
 
   async function post(body: Record<string, string>) {
     const response = await fetch('/api/auth/mfa', {
