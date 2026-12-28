@@ -43,7 +43,7 @@ export function ManualPaymentForm({ orderId, totalMinor, locale }: Props) {
       let id = submissionId;
       if (!id) {
         const amountText = amount.trim();
-        if (!/^\\d+(?:\\.\\d{1,2})?$/.test(amountText)) {
+        if (!/^\d+(?:\.\d{1,2})?$/.test(amountText)) {
           throw new Error(ar ? 'أدخل مبلغاً صحيحاً بالجنيه وبحد أقصى منزلتين عشريتين.' : 'Enter a valid EGP amount with at most two decimal places.');
         }
         const amountParts = amountText.split('.');
