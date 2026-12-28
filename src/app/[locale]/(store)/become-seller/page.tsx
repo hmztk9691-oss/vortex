@@ -89,7 +89,7 @@ export default async function BecomeSellerPage({
                 {ar ? 'أرسل بيانات المتجر لمراجعتها. لن تحصل على صلاحيات البائع قبل الموافقة.' : 'Submit your store details for review. Seller permissions are granted only after approval.'}
               </p>
             </div>
-            <SellerApplicationForm locale={ar ? 'ar' : 'en'} />
+            <SellerApplicationForm locale={ar ? 'ar' : 'en'} enabled={process.env.SELLER_APPLICATIONS_ENABLED === 'true'} />
           </aside>
         </section>
       </div>
