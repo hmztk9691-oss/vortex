@@ -8,11 +8,12 @@
 - Admin routes fail closed unless a verified JWT contains server-controlled `app_metadata.role = "admin"`.
 - Authorization never reads user-editable `user_metadata`.
 - Auth POST routes enforce exact configured origin, strict Zod validation, bounded JSON bodies, and Cloudflare rate limiting.
+- Supabase Data API schema usage is granted explicitly to `anon` and `authenticated`, never to `PUBLIC`; table grants and RLS continue to constrain access.
 - Public signup is disabled by default with `AUTH_SIGNUP_ENABLED=false`.
 
 ## Auth UUID/profile synchronization
 
-Migration `20261228113200_auth_profile_backfill_and_sync.sql` is applied to the production Supabase project.
+Migration `20261228113200_auth_profile_backfill_and_sync.sql` is applied to the production Supabase project. Migration `20261228114000_restore_public_schema_usage_for_supabase_api_roles.sql` restores only the schema-level access required by the app's Supabase Data API clients; it does not grant table access beyond existing grants and RLS.
 
 - Existing Auth users are backfilled idempotently into `public.users` using the immutable Auth UUID mapping.
 - Profile roles are mapped from server-controlled `auth.users.raw_app_meta_data.role` to the Prisma enum (`admin → ADMIN`, `seller → SELLER`, otherwise `BUYER`).
@@ -21,6 +22,7 @@ Migration `20261228113200_auth_profile_backfill_and_sync.sql` is applied to the 
 - Profile deletion continues to follow the existing `authUserId → auth.users(id) ON DELETE CASCADE` relationship.
 - Production verification confirmed one Auth user, one matching profile, zero missing profiles, zero orphan profiles, one ADMIN profile, and a verified email state.
 - A transactional trigger test created a temporary synthetic seller identity, verified INSERT role/email mapping, changed its trusted role and email-confirmation state, verified UPDATE synchronization, then deleted the test identity and confirmed cascade cleanup. No test identity was retained.
+- RLS checks passed after restoring schema usage: anonymous catalog access returns active games only; an authenticated test context sees only its own profile; `authenticated` cannot update profile role or email columns; `PUBLIC` still has no `public` schema usage. Tests ran inside rolled-back transactions.
 
 ## Required settings
 
