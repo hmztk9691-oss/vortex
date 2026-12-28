@@ -14,6 +14,8 @@ type Dispute = {
   updated_at: string;
 };
 
+type Refund = { id: string; amount_minor: number; currency: string; reason: string; status: string; created_at: string; updated_at: string; processed_at: string | null };
+
 type Event = {
   id: string;
   event_type: string;
@@ -28,12 +30,18 @@ type Props = {
   orderId: string;
   userId: string;
   locale: 'ar' | 'en';
+  isBuyer: boolean;
+  totalMinor: number;
+  currency: string;
 };
 
-export function OrderDisputePanel({ orderId, userId, locale }: Props) {
+export function OrderDisputePanel({ orderId, userId, locale, isBuyer, totalMinor, currency }: Props) {
   const ar = locale === 'ar';
   const [dispute, setDispute] = useState<Dispute | null>(null);
   const [events, setEvents] = useState<Event[]>([]);
+  const [refund, setRefund] = useState<Refund | null>(null);
+  const [refundReason, setRefundReason] = useState('');
+  const [refundBusy, setRefundBusy] = useState(false);
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
   const [body, setBody] = useState('');
@@ -50,14 +58,28 @@ export function OrderDisputePanel({ orderId, userId, locale }: Props) {
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || (ar ? 'تعذر تحميل النزاع.' : 'Unable to load dispute.'));
       setError('');
-      setDispute(result.data?.dispute ?? null);
+      const nextDispute = result.data?.dispute ?? null;
+      setDispute(nextDispute);
       setEvents(Array.isArray(result.data?.events) ? result.data.events : []);
+      if (isBuyer && nextDispute?.status === 'RESOLVED' && nextDispute?.resolution === 'BUYER_FAVOR') {
+        const refundResponse = await fetch('/api/orders/' + orderId + '/refunds', {
+          method: 'GET',
+          credentials: 'same-origin',
+          cache: 'no-store',
+          headers: { Accept: 'application/json' },
+        });
+        const refundResult = await refundResponse.json();
+        if (!refundResponse.ok) throw new Error(refundResult.error || (ar ? 'تعذر تحميل حالة الاسترداد.' : 'Unable to load refund status.'));
+        setRefund(Array.isArray(refundResult.data) ? (refundResult.data[0] ?? null) : null);
+      } else {
+        setRefund(null);
+      }
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : (ar ? 'حدث خطأ غير متوقع.' : 'An unexpected error occurred.'));
     } finally {
       setLoading(false);
     }
-  }, [orderId, ar]);
+  }, [orderId, ar, isBuyer]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => { void load(); }, 0);
@@ -88,6 +110,42 @@ export function OrderDisputePanel({ orderId, userId, locale }: Props) {
       setSending(false);
     }
   }
+
+  async function requestRefund(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const reason = refundReason.trim();
+    if (!dispute || reason.length < 5 || reason.length > 2000) return;
+    setRefundBusy(true);
+    setError('');
+    try {
+      const response = await fetch('/api/orders/' + orderId + '/refunds', {
+        method: 'POST',
+        credentials: 'same-origin',
+        cache: 'no-store',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ disputeId: dispute.id, amountMinor: totalMinor, reason }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || (ar ? 'تعذر إرسال طلب الاسترداد.' : 'Unable to submit refund request.'));
+      setRefundReason('');
+      await load();
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : (ar ? 'حدث خطأ غير متوقع.' : 'An unexpected error occurred.'));
+    } finally {
+      setRefundBusy(false);
+    }
+  }
+
+  const refundStatusLabel = (status: string) => {
+    const labels: Record<string, [string, string]> = {
+      REQUESTED: ['Requested', 'تم الإرسال'],
+      UNDER_REVIEW: ['Under review', 'قيد المراجعة'],
+      APPROVED: ['Approved — awaiting transfer', 'تمت الموافقة — في انتظار التحويل'],
+      PAID: ['Refund paid', 'تم تحويل المبلغ'],
+      REJECTED: ['Rejected', 'مرفوض'],
+    };
+    return labels[status]?.[ar ? 1 : 0] ?? status.replaceAll('_', ' ').toLowerCase();
+  };
 
   const statusLabel = (status: string) => {
     const labels: Record<string, [string, string]> = {
@@ -135,6 +193,28 @@ export function OrderDisputePanel({ orderId, userId, locale }: Props) {
               <div className="rounded-lg border border-white/10 p-3">
                 <p className="text-[10px] font-semibold text-vortex-red">{ar ? 'القرار' : 'RESOLUTION'}: {dispute.resolution.replaceAll('_', ' ')}</p>
                 {dispute.resolution_note && <p className="mt-2 whitespace-pre-wrap text-xs leading-5 text-white">{dispute.resolution_note}</p>}
+              </div>
+            )}
+            {isBuyer && dispute.status === 'RESOLVED' && dispute.resolution === 'BUYER_FAVOR' && (
+              <div className="rounded-xl border border-vortex-red/25 bg-black/20 p-4">
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-vortex-red">{ar ? 'استرداد المبلغ' : 'REFUND REQUEST'}</p>
+                {refund ? (
+                  <div className="mt-3 space-y-2">
+                    <p className="text-sm font-semibold text-white">{refundStatusLabel(refund.status)}</p>
+                    <p className="text-xs text-vortex-muted">{ar ? 'المبلغ الكامل' : 'Full amount'}: {new Intl.NumberFormat(ar ? 'ar-EG' : 'en-EG', { style: 'currency', currency: refund.currency, maximumFractionDigits: 2 }).format(refund.amount_minor / 100)}</p>
+                    <p className="whitespace-pre-wrap text-xs leading-5 text-vortex-muted">{refund.reason}</p>
+                    <p className="text-[10px] text-vortex-muted">{new Date(refund.updated_at).toLocaleString(ar ? 'ar-EG' : 'en-EG')}</p>
+                  </div>
+                ) : (
+                  <form onSubmit={requestRefund} className="mt-3 space-y-3">
+                    <p className="text-xs leading-5 text-vortex-muted">{ar ? 'القرار لصالحك. يمكنك طلب استرداد كامل قيمة الطلب، وسيُراجع المسؤول التحويل يدوياً.' : 'The decision is in your favor. You may request a full refund; an administrator will review and process the transfer manually.'}</p>
+                    <p className="text-sm font-bold text-white">{new Intl.NumberFormat(ar ? 'ar-EG' : 'en-EG', { style: 'currency', currency, maximumFractionDigits: 2 }).format(totalMinor / 100)}</p>
+                    <label htmlFor="refund-reason" className="block text-xs font-semibold text-white">{ar ? 'سبب طلب الاسترداد' : 'Refund reason'}</label>
+                    <textarea id="refund-reason" value={refundReason} onChange={event => setRefundReason(event.target.value)} minLength={5} maxLength={2000} rows={3} required className="w-full resize-y rounded-lg border border-white/10 bg-black/30 p-3 text-sm text-white outline-none focus:border-vortex-red/50" placeholder={ar ? 'اكتب سبب طلب الاسترداد...' : 'Explain why you are requesting the refund...'} />
+                    <button type="submit" disabled={refundBusy || refundReason.trim().length < 5} className="inline-flex h-10 items-center justify-center rounded-lg border border-vortex-red/40 bg-vortex-red/15 px-4 text-xs font-bold text-white disabled:opacity-40">{refundBusy ? (ar ? 'جارٍ الإرسال...' : 'Submitting...') : (ar ? 'طلب استرداد كامل' : 'Request full refund')}</button>
+                    <p className="text-[10px] leading-5 text-vortex-muted">{ar ? 'الطلب لا يعني أن التحويل تم. لن تتغير حالة الطلب إلى مسترد إلا بعد تأكيد المسؤول إتمام التحويل.' : 'Submitting does not mean money has been transferred. The order is marked refunded only after an administrator confirms the outgoing transfer.'}</p>
+                  </form>
+                )}
               </div>
             )}
           </div>
