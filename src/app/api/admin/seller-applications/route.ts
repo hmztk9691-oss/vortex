@@ -13,6 +13,7 @@ export async function GET(request: NextRequest) {
   const auth = await getAuthorizationContext();
   if (!auth) return NextResponse.json({ error: 'Authentication required.' }, { status: 401, headers: { 'Cache-Control': 'no-store' } });
   if (auth.role !== 'admin') return NextResponse.json({ error: 'Administrator access required.' }, { status: 403, headers: { 'Cache-Control': 'no-store' } });
+  if (auth.aal !== 'aal2') return NextResponse.json({ error: 'Multi-factor verification required.' }, { status: 403, headers: { 'Cache-Control': 'no-store' } });
 
   try {
     const supabase = await createClient();
