@@ -49,36 +49,42 @@ export async function PopularGames() {
   const gamesWithArtwork = await attachGameArtwork(featuredGames);
 
   return (
-    <section className="page-section border-t border-white/[0.06]">
+    <section className="border-y border-white/10 bg-[#0b121d] py-14 md:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="page-section-heading flex items-end justify-between gap-4">
+        <div className="mb-8 flex items-end justify-between gap-4 md:mb-10">
           <div>
-            <h2 className="vortex-section-title font-display text-3xl text-white md:text-4xl">
+            <p className="font-mono text-[10px] font-bold tracking-[0.22em] text-cyan-200">{'VORTEX / GAME SELECT'}</p>
+            <h2 className="vortex-section-title mt-3 font-display text-3xl font-black text-white md:text-4xl">
               {t('title')}
             </h2>
-            <p className="mt-1.5 text-sm text-vortex-muted">{t('subtitle')}</p>
+            <p className="mt-2 max-w-xl text-sm text-[#9aacc0]">{t('subtitle')}</p>
           </div>
           <Link
             href="/games"
-            className="hidden items-center gap-1 text-sm text-vortex-muted transition-colors hover:text-white sm:inline-flex"
+            className="hidden items-center gap-2 rounded-lg border border-violet-300/20 bg-[#201f37] px-4 py-2.5 text-xs font-bold text-violet-100 transition-colors hover:border-violet-200/40 sm:inline-flex"
           >
-            {t('viewAll')}
-            <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+            {t('viewAll')} <ArrowRight className="h-4 w-4 rtl:rotate-180" />
           </Link>
         </div>
 
         {gamesWithArtwork.length === 0 ? (
-          <div className="vortex-card p-8 text-center">
-            <Gamepad2 className="mx-auto h-7 w-7 text-vortex-red" />
-            <p className="mt-3 text-sm text-vortex-muted">{t('empty')}</p>
+          <div className="rounded-2xl border border-white/10 bg-[#111b29] p-8 text-center">
+            <Gamepad2 className="mx-auto h-7 w-7 text-cyan-200" />
+            <p className="mt-3 text-sm text-[#9aacc0]">{t('empty')}</p>
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-3.5 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
             {gamesWithArtwork.map((game) => (
               <GameCard key={game.id} game={game} />
             ))}
           </div>
         )}
+        <Link
+          href="/games"
+          className="mt-6 inline-flex items-center gap-2 rounded-lg border border-violet-300/20 bg-[#201f37] px-4 py-3 text-xs font-bold text-violet-100 sm:hidden"
+        >
+          {t('viewAll')} <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+        </Link>
       </div>
     </section>
   );
