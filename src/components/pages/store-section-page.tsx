@@ -138,11 +138,13 @@ const categories = {
 
 type PublicListing = {
   id: string;
+  seller_id: string;
   title: string;
   description: string;
   price_minor: number;
   currency: string;
   listing_type: string;
+  created_at: string;
   games: { name: string; slug: string } | null;
   categories: { name: string; slug: string } | null;
 };
@@ -220,26 +222,68 @@ export async function StoreSectionPage({locale,segments,searchQuery = ''}:Props)
           console.error('[catalog.read] games query failed', { code: gamesError.code });
         }
       }
-      let query = supabase
+      const listingSelection = 'id, seller_id, title, description, price_minor, currency, listing_type, created_at, games!inner(name, slug, is_active), categories!inner(name, slug, is_active)';
+      const buildListingsQuery = () => supabase
         .from('listings')
-        .select('id, title, description, price_minor, currency, listing_type, games!inner(name, slug, is_active), categories!inner(name, slug, is_active)')
+        .select(listingSelection)
         .eq('status', 'ACTIVE')
         .eq('games.is_active', true)
         .eq('categories.is_active', true)
         .order('created_at', { ascending: false })
         .limit(24);
 
-      if (key === 'categories' && sub) query = query.eq('categories.slug', sub);
-      if (isSearch && normalizedQuery) {
-        const safeQuery = normalizedQuery.replace(/[,%()\\]/g, ' ').replace(/\s+/g, ' ').trim();
-        if (safeQuery) query = query.or(`title.ilike.%${safeQuery}%,description.ilike.%${safeQuery}%`);
-      }
+      if (key === 'categories' && sub) {
+        const { data, error } = await buildListingsQuery().eq('categories.slug', sub);
+        if (!error && data) publicListings = data as unknown as PublicListing[];
+        if (error) {
+          catalogFailed = true;
+          console.error('[catalog.read] category listings query failed', { code: error.code });
+        }
+      } else if (isSearch && normalizedQuery) {
+        const safeQuery = normalizedQuery.replace(/[,%()\\]/g, ' ').replace(/\\s+/g, ' ').trim();
+        if (safeQuery) {
+          const [textResult, sellerResult] = await Promise.all([
+            buildListingsQuery().or(`title.ilike.%${safeQuery}%,description.ilike.%${safeQuery}%`),
+            supabase
+              .from('seller_public_profiles')
+              .select('seller_id')
+              .ilike('display_name', `%${safeQuery}%`)
+              .limit(24),
+          ]);
 
-      const { data, error } = await query;
-      if (!error && data) publicListings = data as unknown as PublicListing[];
-      if (error) {
-        catalogFailed = true;
-        console.error('[catalog.read] listings query failed', { code: error.code });
+          if (textResult.error || sellerResult.error) {
+            catalogFailed = true;
+            console.error('[catalog.read] search query failed', {
+              listingsCode: textResult.error?.code,
+              sellersCode: sellerResult.error?.code,
+            });
+          } else {
+            const sellerIds = (sellerResult.data ?? []).map((seller) => seller.seller_id);
+            const sellerListingsResult = sellerIds.length > 0
+              ? await buildListingsQuery().in('seller_id', sellerIds)
+              : { data: [], error: null };
+
+            if (sellerListingsResult.error) {
+              catalogFailed = true;
+              console.error('[catalog.read] seller listings query failed', { code: sellerListingsResult.error.code });
+            } else {
+              const merged = new Map<string, PublicListing>();
+              for (const listing of [...(textResult.data ?? []), ...(sellerListingsResult.data ?? [])]) {
+                merged.set(listing.id, listing as unknown as PublicListing);
+              }
+              publicListings = [...merged.values()]
+                .sort((left, right) => new Date(right.created_at).getTime() - new Date(left.created_at).getTime())
+                .slice(0, 24);
+            }
+          }
+        }
+      } else if (!isSearch) {
+        const { data, error } = await buildListingsQuery();
+        if (!error && data) publicListings = data as unknown as PublicListing[];
+        if (error) {
+          catalogFailed = true;
+          console.error('[catalog.read] listings query failed', { code: error.code });
+        }
       }
     } catch (error) {
       catalogFailed = true;
