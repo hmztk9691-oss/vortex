@@ -34,6 +34,15 @@ const googlePlayPackages: Record<string, string> = {
   'honor-of-kings': 'com.levelinfinite.sgameGlobal',
   'pokemon-go': 'com.nianticlabs.pokemongo',
   'subway-surfers': 'com.kiloo.subwaysurf',
+  'honkai-star-rail': 'com.HoYoverse.hkrpgoversea',
+  'zenless-zone-zero': 'com.HoYoverse.Nap',
+  'wuthering-waves': 'com.kurogame.wutheringwaves.global',
+  'identity-v': 'com.netease.idv.googleplay',
+  'lords-mobile': 'com.igg.android.lordsmobile',
+  'rise-of-kingdoms': 'com.lilithgame.roc.gp',
+  'whiteout-survival': 'com.gof.global',
+  'afk-journey': 'com.farlightgames.igame.gp',
+  'asphalt-legends-unite': 'com.gameloft.android.ANMP.GloftA9HM',
 };
 
 async function fetchGooglePlayArtwork(packageName: string): Promise<string> {
@@ -48,9 +57,11 @@ async function fetchGooglePlayArtwork(packageName: string): Promise<string> {
     );
     if (!response.ok) return '';
     const html = await response.text();
-    const match = html.match(/<meta property="og:image" content="([^"]+)"/i)
-      ?? html.match(/<meta content="([^"]+)" property="og:image"/i);
-    return match?.[1]?.replace(/&amp;/g, '&') ?? '';
+    const match = html.match(/<meta\\b[^>]*property=["']og:image["'][^>]*content=["']([^"']+)["']/i)
+      ?? html.match(/<meta\\b[^>]*content=["']([^"']+)["'][^>]*property=["']og:image["']/i)
+      ?? html.match(/<meta\\b[^>]*name=["']twitter:image["'][^>]*content=["']([^"']+)["']/i);
+    const image = match?.[1]?.replace(/&amp;/g, '&').replace(/\\u0026/g, '&') ?? '';
+    return image.startsWith('https://') ? image : '';
   } catch {
     return '';
   }
@@ -68,7 +79,7 @@ export async function attachGameArtwork(items: GameSeed[]): Promise<GameSeed[]> 
     if (appId) {
       return {
         slug: game.slug,
-        imageUrl: 'https://cdn.cloudflare.steamstatic.com/steam/apps/' + appId + '/library_hero.jpg',
+        imageUrl: 'https://cdn.cloudflare.steamstatic.com/steam/apps/' + appId + '/header.jpg',
         imageFit: 'cover' as const,
       };
     }
