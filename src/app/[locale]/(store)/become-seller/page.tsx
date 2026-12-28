@@ -1,5 +1,6 @@
 import { Link } from '@/i18n/navigation';
-import { ArrowRight, BadgeCheck, BarChart3, Headset, ShieldCheck, Wallet } from 'lucide-react';
+import { SellerApplicationForm } from '@/components/marketplace/seller-application-form';
+import { ArrowRight, BarChart3, Headset, ShieldCheck, Wallet } from 'lucide-react';
 
 export default async function BecomeSellerPage({
   params,
@@ -34,8 +35,8 @@ export default async function BecomeSellerPage({
           </h1>
           <p className="mt-6 max-w-2xl text-sm leading-7 text-vortex-muted md:text-base">
             {ar
-              ? 'جهّز ملف البائع وعروضك وطريقة تنفيذ الطلبات. طلبات الانضمام والنشر ستُفتح بعد تجهيز بيئة الاختبار ومراجعة إجراءات البائعين.'
-              : 'Prepare your seller profile, listings and fulfilment approach. Applications and publishing will open after the seller review workflow and isolated test environment are ready.'}
+              ? 'قدّم بيانات متجرك للمراجعة. بعد الاعتماد يمكنك تجهيز عروضك وإدارتها من مركز البائع.'
+              : 'Submit your store details for review. Once approved, you can prepare and manage listings from the seller center.'}
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <a href="#seller-requirements" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-vortex-red bg-vortex-red px-6 text-sm font-extrabold text-white transition-colors hover:bg-vortex-red-hover">
@@ -80,25 +81,16 @@ export default async function BecomeSellerPage({
             </ul>
           </div>
 
-          <aside className="vortex-card h-fit p-6">
-            <div className="flex items-center gap-3">
-              <BadgeCheck className="h-5 w-5 text-vortex-red" />
-              <p className="tech-label text-vortex-red">{ar ? 'حالة التقديم' : 'APPLICATION STATUS'}</p>
+          <aside className="vortex-card h-fit space-y-5 p-6">
+            <div>
+              <p className="tech-label text-vortex-red">{ar ? 'طلب الانضمام' : 'SELLER APPLICATION'}</p>
+              <h3 className="mt-3 text-xl font-bold text-white">{ar ? 'ابدأ طلب متجرك' : 'Apply to open your store'}</h3>
+              <p className="mt-2 text-sm leading-7 text-vortex-muted">
+                {ar ? 'أرسل بيانات المتجر لمراجعتها. لن تحصل على صلاحيات البائع قبل الموافقة.' : 'Submit your store details for review. Seller permissions are granted only after approval.'}
+              </p>
             </div>
-            <h3 className="mt-5 text-xl font-bold text-white">{ar ? 'التقديم غير متاح حالياً' : 'Applications are not open yet'}</h3>
-            <p className="mt-3 text-sm leading-7 text-vortex-muted">
-              {ar
-                ? 'هذه صفحة تعريفية وتجهيزية فقط. لا يتم إرسال بيانات أو إنشاء طلب بائع في المعاينة الحالية.'
-                : 'This is an informational preparation page only. No personal data is submitted and no seller application is created in this preview.'}
-            </p>
-            <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4">
-              <p className="text-xs text-vortex-muted">{ar ? 'الخطوة التالية' : 'NEXT STEP'}</p>
-              <p className="mt-2 text-sm font-semibold text-white">{ar ? 'تفعيل مراجعة البائعين بعد تجهيز بيئة الاختبار.' : 'Enable seller review after the isolated test environment is ready.'}</p>
-            </div>
-            <button disabled className="vortex-button-primary mt-5 w-full">
-              {ar ? 'التقديم قريباً' : 'Application opening soon'}
-            </button>
-          </aside>
+            <SellerApplicationForm locale={ar ? 'ar' : 'en'} />
+          </aside>  </aside>
         </section>
       </div>
     </div>
