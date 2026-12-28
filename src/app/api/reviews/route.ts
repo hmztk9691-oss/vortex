@@ -29,7 +29,7 @@ export async function GET(request: NextRequest) {
     const supabase = await createClient();
     let requestQuery = supabase
       .from('reviews')
-      .select('id, seller_id, buyer_id, rating, body, created_at')
+      .select('id, rating, body, created_at')
       .eq('is_published', true)
       .order('created_at', { ascending: false })
       .limit(query.data.limit);
