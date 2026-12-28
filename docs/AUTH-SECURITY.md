@@ -5,7 +5,7 @@
 - Supabase Auth owns password hashing, credential verification, JWT signing, and refresh-token rotation. New password hashes use bcrypt; application code never stores passwords.
 - Supabase SSR sessions use HttpOnly cookies, Secure in production, SameSite=Lax, Path=/, and a bounded cookie lifetime.
 - The Next.js 16 root `src/proxy.ts` refreshes sessions with `auth.getClaims()`.
-- Admin routes fail closed unless a verified JWT contains server-controlled `app_metadata.role = "admin"`.
+- Admin routes fail closed unless a verified JWT contains server-controlled `app_metadata.role = "admin"` and the signed `aal` claim is `aal2`. The MFA enrollment page remains reachable to an authenticated admin at AAL1 so a verified factor can be challenged after a fresh sign-in.
 - Authorization never reads user-editable `user_metadata`.
 - Auth POST routes enforce exact configured origin, strict Zod validation, bounded JSON bodies, and Cloudflare rate limiting.
 - Supabase Data API schema usage is granted explicitly to `anon` and `authenticated`, never to `PUBLIC`; table grants and RLS continue to constrain access.
@@ -33,7 +33,18 @@ Migration `20261228113200_auth_profile_backfill_and_sync.sql` is applied to the 
 - Enable email confirmation and configure the exact redirect URLs before opening public signup.
 - Configure a trusted custom SMTP provider and verify confirmation/recovery email delivery.
 - Enable leaked-password protection.
-- Decide and enforce MFA for privileged users before broad production access.
+- TOTP enrollment is enabled for the administrator account. Admin pages, admin read/review APIs, and privileged admin order transitions require AAL2.
+
+
+## MFA and AAL2 enforcement
+
+- Supabase TOTP factor support is enabled. The admin MFA page uses same-origin server routes and HttpOnly-cookie sessions; it does not expose a client-side Supabase Auth client.
+- `getAuthorizationContext()` reads the signed `aal` claim from verified Supabase JWT claims and fails closed to `aal1` when the claim is missing or unexpected.
+- The admin layout checks the trusted admin role only so the MFA challenge page remains reachable. The admin overview and catch-all admin workspaces call `requireAdmin()`, which redirects AAL1 sessions to the MFA page.
+- Admin listing and seller-application read/review APIs require AAL2. Admin order transitions are rejected at the API boundary for AAL1 sessions.
+- Database migration `enforce_aal2_for_admin_operations` adds a private, non-exposed `private.assert_admin_aal2()` guard to `review_listing`, `review_seller_application`, and the admin branch of `transition_order`. The order guard runs before order lookup to avoid disclosing record existence to an AAL1 admin.
+- The helper is not executable by `anon` or `authenticated` directly. Existing RPCs retain `SECURITY DEFINER` and an empty `search_path`.
+- Verification passed: TypeScript, lint, localization contract, Cloudflare production build, dependency security audit, and isolated SQL tests proving AAL1 rejection and AAL2 passage for both review RPCs. The order guard's source position was verified to precede order lookup.
 
 ## Role model
 
@@ -60,7 +71,7 @@ Roles are lower-case values matching `src/config/roles.ts`: `buyer`, `seller`, a
 2. Configure custom SMTP and test confirmation, recovery, and password-update emails end to end.
 3. Enable email confirmations and leaked-password protection.
 4. Verify JWT expiry, refresh-token rotation, session lifetime, and session termination behavior in Auth settings.
-5. Require MFA for admin access and verify the AAL2 gate in application authorization before enabling it.
+5. MFA/AAL2 enforcement is implemented. Verify a fresh admin sign-in is redirected to `/admin/security/mfa`, complete a TOTP challenge, and confirm admin access is restored only at AAL2.
 6. Use separate test identities for buyer, seller, and admin; verify forged cookies and edited `user_metadata.role` cannot gain access.
 7. Verify buyer/seller/admin and cross-account IDOR behavior against isolated test data.
 8. Confirm all exposed tables have RLS and all privileged RPCs enforce explicit role/ownership checks.
