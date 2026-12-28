@@ -34,6 +34,7 @@ export async function POST(
   if (auth.role !== 'admin') {
     return NextResponse.json({ error: 'Administrator access required.' }, { status: 403, headers: NO_STORE });
   }
+  if (auth.aal !== 'aal2') return NextResponse.json({ error: 'Multi-factor verification required.' }, { status: 403, headers: NO_STORE });
 
   const { applicationId } = await context.params;
   if (!z.string().uuid().safeParse(applicationId).success) {
