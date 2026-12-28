@@ -1,6 +1,7 @@
 import { getLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { ShieldCheck, ClipboardList } from 'lucide-react';
+import { SellerApplicationReview } from '@/components/admin/seller-application-review';
 
 const sections = ['users','sellers','seller-applications','products','categories','games','coupons','orders','payments','refunds','disputes','commissions','payouts','kyc','support','audit-logs','reports','settings'];
 
@@ -102,6 +103,14 @@ export default async function AdminSectionPage({params}:{params:Promise<{locale:
   const title=valid ? c.titles[key as keyof typeof c.titles] : (lang==='ar'?'قسم الإدارة':'Administration section');
   const description=valid ? c.descriptions[key as keyof typeof c.descriptions] : (lang==='ar'?'هذا القسم غير متاح.':'This administration section is not available.');
   const note=key==='payments'?c.paymentNote:key==='payouts'?c.payoutNote:key==='orders'?c.orderNote:key==='commissions'?c.commissionNote:null;
+  if (key === 'seller-applications') return <div className="space-y-6">
+    <header className="space-y-2">
+      <p className="tech-label text-vortex-red">{c.eyebrow}</p>
+      <h2 className="vortex-section-title text-2xl font-black text-white">{title}</h2>
+      <p className="max-w-2xl text-sm leading-6 text-vortex-muted">{description}</p>
+    </header>
+    <SellerApplicationReview locale={lang} />
+  </div>;
   return <div className="space-y-6">
     <header className="flex flex-wrap items-end justify-between gap-3">
       <div><p className="tech-label mb-2 text-vortex-red">{c.eyebrow}</p><h2 className="vortex-section-title text-2xl font-black text-white">{title}</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-vortex-muted">{description}</p></div>
