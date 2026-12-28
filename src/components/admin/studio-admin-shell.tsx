@@ -1,6 +1,6 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import type { ComponentType, CSSProperties, ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
 import {
@@ -15,7 +15,7 @@ import {
 } from '@/components/ui/sidebar';
 import { Separator } from '@/components/ui/separator';
 
-type Item = { key: string; href: string; icon: React.ComponentType<{ className?: string }> };
+type Item = { key: string; href: string; icon: ComponentType<{ className?: string }> };
 type Section = { group: string; items: Item[] };
 
 const sections: Section[] = [
@@ -60,7 +60,7 @@ export function StudioAdminShell({ children }: { children: ReactNode }) {
 
   return (
     <SidebarProvider
-      style={{ '--sidebar-width': '17rem', '--sidebar-width-icon': '3.25rem' } as React.CSSProperties}
+      style={{ '--sidebar-width': '17rem', '--sidebar-width-icon': '3.25rem' } as CSSProperties}
     >
       <Sidebar side={rtl ? 'right' : 'left'} variant="inset" collapsible="icon">
         <SidebarHeader className="px-4 py-4">
