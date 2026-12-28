@@ -95,7 +95,7 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
                     <span className="text-[11px] text-vortex-muted">{new Date(order.created_at).toLocaleDateString(ar ? 'ar-EG' : 'en-EG')}</span>
                   </div>
                   <p className="mt-3 text-xs text-vortex-muted">{ar ? 'رقم الطلب' : 'Order reference'}</p>
-                  <p className="mt-1 break-all font-mono text-xs text-white">{order.id}</p>
+                  <Link href={`/orders/${order.id}`} className="mt-1 inline-flex break-all font-mono text-xs text-white underline decoration-vortex-red/50 underline-offset-4 hover:text-vortex-red">{order.id} · {ar ? "عرض التفاصيل والمحادثة" : "View details & chat"}</Link>
                   <p className="mt-2 text-xs text-vortex-muted">{ar ? `الكمية: ${order.quantity}` : `Quantity: ${order.quantity}`}</p>
                 </div>
                 <div className="flex items-center justify-between gap-4 border-t border-white/[0.07] pt-3 sm:min-w-44 sm:flex-col sm:items-end sm:border-0 sm:pt-0">
