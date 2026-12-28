@@ -90,7 +90,7 @@ export default async function BecomeSellerPage({
               </p>
             </div>
             <SellerApplicationForm locale={ar ? 'ar' : 'en'} />
-          </aside>  </aside>
+          </aside>
         </section>
       </div>
     </div>
