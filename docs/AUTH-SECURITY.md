@@ -10,14 +10,28 @@
 - Auth POST routes enforce exact configured origin, strict Zod validation, bounded JSON bodies, and Cloudflare rate limiting.
 - Public signup is disabled by default with `AUTH_SIGNUP_ENABLED=false`.
 
+## Auth UUID/profile synchronization
+
+Migration `20261228113200_auth_profile_backfill_and_sync.sql` is applied to the production Supabase project.
+
+- Existing Auth users are backfilled idempotently into `public.users` using the immutable Auth UUID mapping.
+- Profile roles are mapped from server-controlled `auth.users.raw_app_meta_data.role` to the Prisma enum (`admin → ADMIN`, `seller → SELLER`, otherwise `BUYER`).
+- The Auth INSERT trigger provisions new profiles.
+- The Auth UPDATE trigger synchronizes email, email-confirmation state, and trusted app-metadata role changes.
+- Profile deletion continues to follow the existing `authUserId → auth.users(id) ON DELETE CASCADE` relationship.
+- Production verification confirmed one Auth user, one matching profile, zero missing profiles, zero orphan profiles, one ADMIN profile, and a verified email state.
+- A transactional trigger test created a temporary synthetic seller identity, verified INSERT role/email mapping, changed its trusted role and email-confirmation state, verified UPDATE synchronization, then deleted the test identity and confirmed cascade cleanup. No test identity was retained.
+
 ## Required settings
 
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
 - `APP_ORIGIN` set to the exact origin in each environment.
 - Set Supabase JWT expiry to 900 seconds and enable refresh-token rotation/session controls in Supabase Auth settings.
-- Configure email confirmation and password policy in Supabase Auth.
-- Production Worker is connected to the production Supabase project; public signup remains disabled pending end-to-end auth verification.
+- Enable email confirmation and configure the exact redirect URLs before opening public signup.
+- Configure a trusted custom SMTP provider and verify confirmation/recovery email delivery.
+- Enable leaked-password protection.
+- Decide and enforce MFA for privileged users before broad production access.
 
 ## Role model
 
@@ -28,28 +42,33 @@ Roles are lower-case values matching `src/config/roles.ts`: `buyer`, `seller`, a
 - Only a trusted operator/server-side process may set `app_metadata.role`.
 - Seller privileges require reviewed seller approval.
 - Admin privileges are assigned manually until an audited workflow exists.
-
-The existing `public.users` table has a text/CUID ID and needs a reviewed Auth UUID mapping. The Auth UUID mapping and profile trigger were applied in `supabase/migrations/20261227201315_vortex_marketplace_core_and_rls.sql`.
+- The profile table's uppercase Prisma enum is a separate representation and must remain synchronized only from trusted Auth app metadata.
 
 ## Endpoints
 
-- `POST /api/auth/sign-up`: disabled until identity mapping and RLS are deployed.
+- `POST /api/auth/sign-up`: disabled until identity mapping, RLS, email delivery, and the complete signup/session flow are verified.
 - `POST /api/auth/sign-in`: strict email/password schema, same-origin, rate-limited.
 - `POST /api/auth/sign-out`: requires a verified session and signs out the current session only.
 - `GET /api/auth/me`: returns verified user ID and trusted role.
 - Auth POST handlers use strict schemas, body byte limits, generic errors, and no-store responses.
 
-## Verification before enabling accounts
+## Verification still required before enabling public signup
 
-1. Use a separate staging project.
-2. Configure exact Auth redirect URLs.
-3. Test signed-out, buyer, seller, and admin sessions.
-4. Confirm forged cookies and edited `user_metadata.role` cannot gain access.
-5. Confirm buyers/sellers cannot access admin routes.
-6. Verify Auth UUID/profile mapping and ownership predicates.
-7. Enable and test RLS on every exposed table.
-8. Configure email delivery, abuse protection, and MFA for privileged users.
+1. Configure exact Auth redirect URLs for Production and any approved Preview environment.
+2. Configure custom SMTP and test confirmation, recovery, and password-update emails end to end.
+3. Enable email confirmations and leaked-password protection.
+4. Verify JWT expiry, refresh-token rotation, session lifetime, and session termination behavior in Auth settings.
+5. Require MFA for admin access and verify the AAL2 gate in application authorization before enabling it.
+6. Use separate test identities for buyer, seller, and admin; verify forged cookies and edited `user_metadata.role` cannot gain access.
+7. Verify buyer/seller/admin and cross-account IDOR behavior against isolated test data.
+8. Confirm all exposed tables have RLS and all privileged RPCs enforce explicit role/ownership checks.
 9. Keep service-role credentials server-only.
-10. Run database advisors and CI before production.
+10. Run database advisors and CI before production rollout.
 
-No hosted schema, Auth users, or RLS policies were changed by this work.
+## Current launch posture
+
+- Production Auth profile mapping is repaired and verified.
+- `AUTH_SIGNUP_ENABLED=false` remains set in the deployed Worker.
+- Seller application and order creation gates remain disabled.
+- No payment configuration or live payment path is enabled.
+- Do not open registration until the remaining Auth settings and end-to-end tests above pass.
