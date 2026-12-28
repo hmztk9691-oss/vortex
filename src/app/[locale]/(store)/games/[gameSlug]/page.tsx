@@ -165,10 +165,10 @@ export default async function GameDetailPage({
               </p>
               <div className="mt-6 flex flex-wrap gap-2 text-xs text-vortex-muted">
                 <span className="rounded-full border border-white/10 px-3 py-1.5">
-                  {ar ? \`\${categoryList.length} تصنيفات\` : \`\${categoryList.length} categories\`}
+                  {ar ? `${categoryList.length} تصنيفات` : `${categoryList.length} categories`}
                 </span>
                 <span className="rounded-full border border-vortex-red/25 bg-vortex-red/[0.07] px-3 py-1.5 text-vortex-red">
-                  {ar ? \`\${listings.length} عروض منشورة\` : \`\${listings.length} published offers\`}
+                  {ar ? `${listings.length} عروض منشورة` : `${listings.length} published offers`}
                 </span>
               </div>
             </div>
@@ -206,7 +206,7 @@ export default async function GameDetailPage({
               {categoryList.map((category, index) => (
                 <Link
                   key={category.id}
-                  href={\`/games/\${game.slug}/\${category.slug}\`}
+                  href={`/games/${game.slug}/${category.slug}`}
                   className="vortex-card group flex flex-col p-5 transition-colors hover:border-vortex-red/40"
                 >
                   <div className="flex items-center justify-between">
@@ -218,8 +218,8 @@ export default async function GameDetailPage({
                   <h3 className="mt-6 text-sm font-bold text-white transition-colors group-hover:text-vortex-red">{category.name}</h3>
                   <p className="mt-2 text-xs text-vortex-muted">
                     {ar
-                      ? \`\${categoryCounts.get(category.id) ?? 0} عروض منشورة\`
-                      : \`\${categoryCounts.get(category.id) ?? 0} published offers\`}
+                      ? `${categoryCounts.get(category.id) ?? 0} عروض منشورة`
+                      : `${categoryCounts.get(category.id) ?? 0} published offers`}
                   </p>
                   <span className="mt-5 inline-flex items-center gap-1 text-[11px] font-semibold text-vortex-red">
                     {ar ? 'استكشف' : 'Explore'} <ArrowUpRight className="h-3 w-3 rtl:rotate-180" />
@@ -252,7 +252,7 @@ export default async function GameDetailPage({
               {listings.map((listing) => (
                 <Link
                   key={listing.id}
-                  href={\`/products/\${listing.id}\`}
+                  href={`/products/${listing.id}`}
                   className="vortex-card group flex flex-col p-5 transition-colors hover:border-vortex-red/40"
                 >
                   <div className="flex items-center justify-between gap-3">
