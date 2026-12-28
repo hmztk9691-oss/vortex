@@ -3,6 +3,7 @@ import { Link } from '@/i18n/navigation';
 import { ArrowLeft, ClipboardList, ShieldCheck } from 'lucide-react';
 import { OrderConversation } from '@/components/orders/order-conversation';
 import { OrderReviewForm } from '@/components/orders/order-review-form';
+import { OrderActions } from '@/components/orders/order-actions';
 import { getAuthorizationContext } from '@/lib/auth/authorization';
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/supabase/config';
@@ -10,6 +11,7 @@ import { isSupabaseConfigured } from '@/lib/supabase/config';
 type OrderRow = {
   id: string;
   buyer_id: string;
+  seller_id: string;
   listing_id: string;
   quantity: number;
   unit_price_minor: number;
@@ -64,7 +66,7 @@ export default async function OrderDetailPage({
   const supabase = await createClient();
   const { data, error } = await supabase
     .from('orders')
-    .select('id, buyer_id, listing_id, quantity, unit_price_minor, total_price_minor, currency, status, created_at, updated_at')
+    .select('id, buyer_id, seller_id, listing_id, quantity, unit_price_minor, total_price_minor, currency, status, created_at, updated_at')
     .eq('id', orderId)
     .maybeSingle();
 
@@ -88,6 +90,7 @@ export default async function OrderDetailPage({
   const initialMessages = messagesError ? [] : (initialMessageRows ?? []).reverse();
 
   const isBuyer = order.buyer_id === auth.userId;
+  const isSeller = order.seller_id === auth.userId && auth.role === 'seller';
   let existingReview: { id: string; rating: number; body: string; created_at: string; is_published: boolean } | null = null;
   let reviewLookupFailed = false;
   if (order.status === 'COMPLETED' && isBuyer) {
@@ -128,6 +131,14 @@ export default async function OrderDetailPage({
               <div><p className="text-[10px] text-vortex-muted">{ar ? 'آخر تحديث' : 'Last updated'}</p><p className="mt-1 text-xs text-white">{new Date(order.updated_at).toLocaleString(ar ? 'ar-EG' : 'en-EG')}</p></div>
             </div>
           </article>
+          <OrderActions
+            orderId={order.id}
+            initialStatus={order.status}
+            isBuyer={isBuyer}
+            isSeller={isSeller}
+            enabled={process.env.ORDER_CREATION_ENABLED === 'true'}
+            locale={ar ? 'ar' : 'en'}
+          />
           {order.status === 'COMPLETED' && isBuyer && (
             reviewLookupFailed ? (
               <div role="alert" className="vortex-card p-5 text-xs leading-6 text-vortex-muted">
