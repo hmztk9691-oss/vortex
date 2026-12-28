@@ -106,32 +106,33 @@ export async function POST(request: NextRequest) {
 
   try {
     const supabase = await createClient();
-    const { data, error } = await supabase
-      .from('seller_applications')
-      .insert({
-        user_id: context.userId,
-        business_name: parsed.data.businessName,
-        about: parsed.data.about,
-      })
-      .select('id, business_name, status, submitted_at')
-      .single();
+    const { data: applicationId, error } = await supabase.rpc('submit_seller_application', {
+      p_business_name: parsed.data.businessName,
+      p_about: parsed.data.about,
+    });
 
-    if (error || !data) {
+    if (error || !applicationId) {
       if (error?.code === '23505') {
         return NextResponse.json(
           { error: 'A seller application already exists for this account.' },
           { status: 409, headers: NO_STORE },
         );
       }
+      if (error?.code === '55000') {
+        return NextResponse.json(
+          { error: 'Seller applications are not open yet.' },
+          { status: 503, headers: NO_STORE },
+        );
+      }
 
-      console.error('[seller-applications.create] database insert failed', { code: error?.code });
+      console.error('[seller-applications.create] secure submission function failed', { code: error?.code });
       return NextResponse.json(
         { error: 'Unable to submit seller application.' },
         { status: 400, headers: NO_STORE },
       );
     }
 
-    return NextResponse.json({ data }, { status: 201, headers: NO_STORE });
+    return NextResponse.json({ data: { id: applicationId, status: 'PENDING' } }, { status: 201, headers: NO_STORE });
   } catch (error) {
     console.error('[seller-applications.create] request failed', {
       name: error instanceof Error ? error.name : 'UnknownError',
