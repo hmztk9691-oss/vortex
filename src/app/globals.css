@@ -671,3 +671,16 @@ html { scroll-behavior: auto; }
 .pwa-install-help p,.pwa-install-help span{display:block;margin-top:8px;color:rgba(255,255,255,.7);font-size:11px;line-height:1.65}
 .pwa-install-close{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:24px;height:24px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#fff}
 @media(prefers-reduced-motion:reduce){.pwa-install-button{transition:none}}
+
+
+/* Keep the install shortcut clear of the fixed mobile navigation. */
+@media (max-width: 1023px) {
+  .pwa-install-wrap {
+    bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+}
+@media (min-width: 1024px) {
+  .pwa-install-wrap {
+    bottom: calc(18px + env(safe-area-inset-bottom));
+  }
+}
