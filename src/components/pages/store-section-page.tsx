@@ -240,7 +240,7 @@ export async function StoreSectionPage({locale,segments,searchQuery = ''}:Props)
           console.error('[catalog.read] category listings query failed', { code: error.code });
         }
       } else if (isSearch && normalizedQuery) {
-        const safeQuery = normalizedQuery.replace(/[,%()\\]/g, ' ').replace(/\\s+/g, ' ').trim();
+        const safeQuery = normalizedQuery.replace(/[,%()\\_]/g, ' ').replace(/\s+/g, ' ').trim();
         if (safeQuery) {
           const [textResult, sellerResult] = await Promise.all([
             buildListingsQuery().or(`title.ilike.%${safeQuery}%,description.ilike.%${safeQuery}%`),
