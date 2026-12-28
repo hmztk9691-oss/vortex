@@ -5,7 +5,7 @@ import { useLocale } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
 import {
   Home, Store, Gamepad2, ShoppingBag, Heart, LayoutDashboard,
-  Headset, UserRound, Package, Tags, ChevronRight,
+  Headset, UserRound, Package, Tags,
 } from 'lucide-react';
 import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent,
