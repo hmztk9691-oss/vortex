@@ -9,7 +9,7 @@ export async function GameCard({ game }: { game: GameSeed }) {
   const exploreLabel = locale === 'ar' ? 'استكشف اللعبة' : 'Explore game';
 
   return (
-    <Link href={\`/games/\${game.slug}\`} aria-label={game.name} className="group vortex-card game-card block text-start">
+    <Link href={`/games/${game.slug}`} aria-label={game.name} className="group vortex-card game-card block text-start">
       <div className="game-card-art relative aspect-[16/10] overflow-hidden">
         <div className="absolute inset-0 grid place-items-center text-vortex-muted">
           <Gamepad2 className="h-10 w-10" aria-hidden="true" />
