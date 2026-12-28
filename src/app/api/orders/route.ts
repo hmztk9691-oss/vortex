@@ -110,6 +110,13 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  if (process.env.ORDER_CREATION_ENABLED !== 'true') {
+    return NextResponse.json(
+      { error: 'Order placement is not enabled yet.' },
+      { status: 503, headers: NO_STORE },
+    );
+  }
+
   const context = await getAuthorizationContext();
   if (!context) {
     return NextResponse.json(
