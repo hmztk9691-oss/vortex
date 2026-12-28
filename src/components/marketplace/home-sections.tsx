@@ -90,7 +90,7 @@ export function HomeSections({ locale }: { locale: string }) {
             {t.items.map(([title, description, slug, Icon], index) => (
               <Link
                 key={slug}
-                href={\`/categories/\${slug}\`}
+                href={`/categories/${slug}`}
                 className="vortex-card group relative flex flex-col overflow-hidden p-5 transition-colors hover:border-vortex-red/40"
               >
                 <div className="flex items-center justify-between">
