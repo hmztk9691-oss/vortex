@@ -4,6 +4,7 @@ import { ShieldCheck, ClipboardList } from 'lucide-react';
 import { SellerApplicationReview } from '@/components/admin/seller-application-review';
 import { ListingModeration } from '@/components/admin/listing-moderation';
 import { ReviewModeration } from '@/components/admin/review-moderation';
+import { FinancialOperations } from '@/components/admin/financial-operations';
 
 const sections = ['users','sellers','seller-applications','products','categories','games','coupons','orders','reviews','payments','refunds','disputes','commissions','payouts','kyc','support','audit-logs','reports','settings'];
 
@@ -123,6 +124,14 @@ export default async function AdminSectionPage({params}:{params:Promise<{locale:
       <p className="max-w-2xl text-sm leading-6 text-vortex-muted">{description}</p>
     </header>
     <ReviewModeration locale={lang} />
+  </div>;
+  if (key === 'payments' || key === 'disputes' || key === 'refunds') return <div className="space-y-6">
+    <header className="space-y-2">
+      <p className="tech-label text-vortex-red">{c.eyebrow}</p>
+      <h2 className="vortex-section-title text-2xl font-black text-white">{title}</h2>
+      <p className="max-w-2xl text-sm leading-6 text-vortex-muted">{description}</p>
+    </header>
+    <FinancialOperations type={key} locale={lang} />
   </div>;
   if (key === 'products') return <div className="space-y-6">
     <header className="space-y-2">
