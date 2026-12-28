@@ -122,7 +122,7 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  if (context.role !== 'seller' && context.role !== 'admin') {
+  if (context.role !== 'seller') {
     return NextResponse.json(
       { error: 'Seller access is required.' },
       { status: 403, headers: NO_STORE },
