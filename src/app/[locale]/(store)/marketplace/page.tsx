@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/supabase/config';
 import { games } from '@/lib/mock-data';
 import { GameCardImage } from '@/components/marketplace/game-card-image';
+import { attachGameArtwork } from '@/lib/game-artwork';
 
 type Listing = {
   id: string; title: string; description: string; price_minor: number; currency: string; listing_type: string;
@@ -63,7 +64,8 @@ export default async function MarketplacePage({ params }: { params: Promise<{ lo
     failed = true;
   }
 
-  const gameArtworkBySlug = new Map(games.map((game) => [game.slug, game.imageUrl]));
+  const gamesWithArtwork = await attachGameArtwork(games);
+  const gameArtworkBySlug = new Map(gamesWithArtwork.map((game) => [game.slug, game.imageUrl]));
 
   const type = (value: string) => value === 'GAME_TOPUP'
     ? (ar ? 'شحن ألعاب' : 'Game top-up')
