@@ -22,7 +22,7 @@ async function adminClient() {
   const auth = await getAuthorizationContext();
   if (!auth) return { response: reply({ error: 'Authentication required.' }, 401) };
   if (auth.role !== 'admin') return { response: reply({ error: 'Administrator access required.' }, 403) };
-  return { supabase: await createClient() };
+  return { supabase: await createClient(), auth };
 }
 
 export async function GET(request: NextRequest) {
@@ -64,6 +64,14 @@ export async function POST(request: NextRequest) {
     if (result.response) return result.response;
     const supabase = result.supabase;
     if (parsed.data.action === 'enroll') {
+      if (result.auth.aal !== 'aal2') {
+        const { data: factors, error: factorsError } = await supabase.auth.mfa.listFactors();
+        if (factorsError) return reply({ error: 'Unable to verify existing authenticator status.' }, 503);
+        const hasVerifiedFactor = (factors.totp ?? []).some((factor) => factor.status === 'verified');
+        if (hasVerifiedFactor) {
+          return reply({ error: 'Verify your existing authenticator before adding another factor.' }, 403);
+        }
+      }
       const { data, error } = await supabase.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'VORTEX Admin' });
       if (error || !data?.id || !data.totp?.qr_code || !data.totp.secret) {
         console.error('[auth.mfa.enroll] failed', { code: error?.code });
