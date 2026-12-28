@@ -126,7 +126,7 @@ export default async function CategoryListingsPage({
             {listings.map((item) => (
               <Link
                 key={item.id}
-                href={\`/products/\${item.id}\`}
+                href={`/products/${item.id}`}
                 className="vortex-card group flex flex-col p-5 transition-colors hover:border-vortex-red/40"
               >
                 <div className="flex items-center justify-between gap-2">
