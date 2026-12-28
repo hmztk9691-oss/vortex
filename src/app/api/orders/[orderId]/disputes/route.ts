@@ -40,13 +40,14 @@ export async function GET(request: NextRequest, route: RouteContext) {
       .select('id, event_type, visibility, actor_id, body, metadata, created_at')
       .eq('order_id', params.data.orderId)
       .eq('dispute_id', dispute.id)
-      .order('created_at', { ascending: true })
+      .order('created_at', { ascending: false })
       .limit(100);
     if (eventsError) {
       console.error('[order-disputes.events] query failed', { code: eventsError.code });
       return NextResponse.json({ error: 'Unable to load dispute activity.' }, { status: 503, headers: NO_STORE });
     }
-    return NextResponse.json({ data: { dispute, events: events ?? [] } }, { headers: NO_STORE });
+    // Fetch the newest 100 events, then reverse them for chronological display.
+    return NextResponse.json({ data: { dispute, events: (events ?? []).reverse() } }, { headers: NO_STORE });
   } catch (error) {
     console.error('[order-disputes.read] request failed', { name: error instanceof Error ? error.name : 'UnknownError' });
     return NextResponse.json({ error: 'Unable to load the dispute.' }, { status: 503, headers: NO_STORE });
