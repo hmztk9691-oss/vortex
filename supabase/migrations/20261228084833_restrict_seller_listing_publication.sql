@@ -1,4 +1,4 @@
--- Sellers may submit draft listings, but cannot publish or change listing state directly.
+-- Version 20261228084833: sellers may submit drafts but cannot publish or change listing state directly.
 -- Only a privileged moderation function may move a listing into ACTIVE.
 begin;
 
