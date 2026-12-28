@@ -204,6 +204,20 @@ export function OrderDisputePanel({ orderId, userId, locale, isBuyer, totalMinor
                     <p className="text-xs text-vortex-muted">{ar ? 'المبلغ الكامل' : 'Full amount'}: {new Intl.NumberFormat(ar ? 'ar-EG' : 'en-EG', { style: 'currency', currency: refund.currency, maximumFractionDigits: 2 }).format(refund.amount_minor / 100)}</p>
                     <p className="whitespace-pre-wrap text-xs leading-5 text-vortex-muted">{refund.reason}</p>
                     <p className="text-[10px] text-vortex-muted">{new Date(refund.updated_at).toLocaleString(ar ? 'ar-EG' : 'en-EG')}</p>
+                    {refund.status === 'REJECTED' && (
+                      <div className="mt-4 space-y-3 border-t border-white/10 pt-4">
+                        <p className="text-xs leading-5 text-amber-200/90">
+                          {ar
+                            ? 'تم رفض طلب الاسترداد السابق، لكن ملف النزاع ما زال قيد المعالجة. يمكنك تقديم طلب جديد مع توضيح إضافي.'
+                            : 'The previous refund request was rejected, but the dispute remains open for refund processing. You may submit a new request with additional explanation.'}
+                        </p>
+                        <form onSubmit={requestRefund} className="space-y-3">
+                          <label htmlFor="refund-reason-retry" className="block text-xs font-semibold text-white">{ar ? 'سبب طلب الاسترداد الجديد' : 'Reason for the new refund request'}</label>
+                          <textarea id="refund-reason-retry" value={refundReason} onChange={event => setRefundReason(event.target.value)} minLength={5} maxLength={2000} rows={3} required className="w-full resize-y rounded-lg border border-white/10 bg-black/30 p-3 text-sm text-white outline-none focus:border-vortex-red/50" placeholder={ar ? 'أضف توضيحاً جديداً...' : 'Add further explanation...'} />
+                          <button type="submit" disabled={refundBusy || refundReason.trim().length < 5} className="inline-flex h-10 items-center justify-center rounded-lg border border-vortex-red/40 bg-vortex-red/15 px-4 text-xs font-bold text-white disabled:opacity-40">{refundBusy ? (ar ? 'جارٍ الإرسال...' : 'Submitting...') : (ar ? 'إعادة طلب الاسترداد' : 'Submit a new refund request')}</button>
+                        </form>
+                      </div>
+                    )}
                   </div>
                 ) : (
                   <form onSubmit={requestRefund} className="mt-3 space-y-3">
