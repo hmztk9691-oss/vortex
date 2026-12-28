@@ -1,6 +1,6 @@
 'use client';
 
-import { FormEvent, useCallback, useEffect, useState } from 'react';
+import { FormEvent, useCallback, useState } from 'react';
 import { MessageSquare, RefreshCw, Send, ShieldCheck } from 'lucide-react';
 
 type Message = {
@@ -11,15 +11,16 @@ type Message = {
   created_at: string;
 };
 
-export function OrderConversation({ orderId, userId, locale }: {
+export function OrderConversation({ orderId, userId, locale, initialMessages }: {
   orderId: string;
   userId: string;
   locale: string;
+  initialMessages: Message[];
 }) {
   const ar = locale === 'ar';
-  const [messages, setMessages] = useState<Message[]>([]);
+  const [messages, setMessages] = useState<Message[]>(initialMessages);
   const [body, setBody] = useState('');
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
 
@@ -40,8 +41,6 @@ export function OrderConversation({ orderId, userId, locale }: {
       setLoading(false);
     }
   }, [ar, orderId]);
-
-  useEffect(() => { void loadMessages(); }, [loadMessages]);
 
   async function sendMessage(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
